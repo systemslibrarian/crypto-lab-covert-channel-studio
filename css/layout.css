@@ -27,6 +27,9 @@
 }
 .brand-text h1 { font-size: 1.02rem; letter-spacing: -0.01em; }
 .brand-text p { font-size: var(--fs-xs); color: var(--text-faint); margin-top: 1px; }
+/* The way back to the Crypto Lab catalog. Underlined so it reads as a link
+   inside the line of text it sits in, not only by colour. */
+.brand-text p a.brand-home { color: var(--accent-2); text-decoration: underline; text-underline-offset: 2px; }
 
 .header-controls {
   display: flex;

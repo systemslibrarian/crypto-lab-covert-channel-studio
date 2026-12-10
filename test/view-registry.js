@@ -96,7 +96,9 @@ export async function loadChrome() {
           div({ class: 'brand-mark', attrs: { 'aria-hidden': 'true' }, text: 'CC' }),
           div({ class: 'brand-text' },
             el('h1', { text: 'Covert Channel Studio' }),
-            el('p', { text: 'Crypto-Lab · hidden communication in protocols, timing & media' }))),
+            el('p', {},
+              el('a', { class: 'brand-home', attrs: { href: 'https://crypto-lab.systemslibrarian.dev/' }, text: 'Crypto Lab' }),
+              ' · hidden communication in protocols, timing & media'))),
         div({ class: 'header-controls' }, ...headerControls({
           message: state.message,
           seed: state.seed,
