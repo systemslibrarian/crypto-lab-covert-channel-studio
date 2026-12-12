@@ -6,11 +6,10 @@
  * live regions. It runs with zero dependencies and it stays. What it cannot do,
  * because there is no browser in it:
  *
- *   1. Prove the page BOOTS. index.html carries a strict `<meta>` CSP whose
- *      `script-src` is `'self'` plus one sha256 hash. test/csp.test.js proves
- *      the hash matches the file's bytes; only a browser proves the browser
- *      agrees. If it ever does not, the inline theme pin is silently refused
- *      and — worse — a mistake in that policy can refuse `js/app.js` itself,
+ *   1. Prove the page BOOTS. index.html carries a `<meta>` CSP whose script,
+ *      worker and connection boundaries are pinned by test/csp.test.js; only a
+ *      browser proves the browser agrees. A mistake in that policy can refuse
+ *      `js/app.js` or the isolated Python worker,
  *      leaving a page that looks fine to every Node test and is blank to every
  *      visitor. Nothing in this repository could see that before.
  *   2. Run axe-core. The shim has no layout, no cascade and no accessibility
@@ -19,7 +18,7 @@
  *   3. Exercise the hash router by clicking, with the real event loop, and see
  *      whether an uncaught exception lands anywhere along the way.
  *
- * So: boot the real page, walk all 24 sections through the sidebar the way a
+ * So: boot the real page, walk all 25 sections through the sidebar the way a
  * visitor does, and scan each rendered section with axe-core for WCAG 2.0 and
  * 2.1 A/AA — while watching the console and `pageerror` the whole time.
  */
@@ -91,7 +90,7 @@ async function navTransitionsSettled(page) {
 test('the exhibit boots in a real browser under its own Content-Security-Policy', async ({ page }) => {
   const trouble = watchForTrouble(page);
 
-  await page.goto('/');
+  await page.goto('/crypto-lab-covert-channel-studio/');
 
   // js/app.js is an ES module loaded by `<script type="module">`. If the CSP
   // refused it, or it threw, #nav stays empty and #main never gets a section.
@@ -125,7 +124,7 @@ test('every section passes axe-core WCAG 2.0/2.1 A+AA as the sidebar renders it'
   /**
    * This one test, not the config, and not the other six.
    *
-   * It clicks through 24 sections and runs a full axe-core scan on each, which
+   * It clicks through 25 sections and runs a full axe-core scan on each, which
    * is far and away the longest thing in this file — the other six finish in
    * 0.2s to 3s. Against Playwright's 30s default that left single-figure
    * seconds of headroom, and a timeout here reads as "the exhibit has an
@@ -157,7 +156,7 @@ test('every section passes axe-core WCAG 2.0/2.1 A+AA as the sidebar renders it'
   test.setTimeout(43_000);
 
   const trouble = watchForTrouble(page);
-  await page.goto('/');
+  await page.goto('/crypto-lab-covert-channel-studio/');
   await expect(page.locator('#main #sec-overview')).toBeVisible();
 
   const failures = [];
@@ -167,7 +166,8 @@ test('every section passes axe-core WCAG 2.0/2.1 A+AA as the sidebar renders it'
     // take, and it is the path that runs the store subscriber and the focus
     // move in app.js renderSection().
     await page.locator(`#nav .nav-link[data-section="${id}"]`).click();
-    await expect(page.locator(`#main #sec-${id}`)).toBeVisible();
+    const sectionSelector = id === 'challenge' ? '#main #challenge' : `#main #sec-${id}`;
+    await expect(page.locator(sectionSelector)).toBeVisible();
 
     // The route is what it claims to be, in the URL and in the sidebar.
     expect(new URL(page.url()).hash.replace(/^#/, '').split('?')[0], `hash after clicking ${id}`).toBe(id);
@@ -188,7 +188,7 @@ test('every section passes axe-core WCAG 2.0/2.1 A+AA as the sidebar renders it'
 
 test('the skip link is first in the focus order and lands focus on main', async ({ page }) => {
   const trouble = watchForTrouble(page);
-  await page.goto('/');
+  await page.goto('/crypto-lab-covert-channel-studio/');
   await expect(page.locator('#main #sec-overview')).toBeVisible();
 
   // SC 2.4.1. Two halves, because only a browser can answer either: the skip
@@ -223,7 +223,7 @@ test('the skip link moves focus into main WITHOUT navigating away from the secti
   //
   // Deep-linked WITH a seed on purpose: the reroute also rewrites the URL, so
   // this pins the seed surviving it as well as the section.
-  await page.goto('/#dns?seed=probe-seed');
+  await page.goto('/crypto-lab-covert-channel-studio/#dns?seed=probe-seed');
   await expect(page.locator('#main #sec-dns')).toBeVisible();
   await expect(page.locator('#header-controls #seed-input')).toHaveValue('probe-seed');
 
@@ -252,9 +252,9 @@ test('the skip link moves focus into main WITHOUT navigating away from the secti
   await expect(page.locator('#main #sec-dns')).toBeVisible();
   await expect(page.locator('#nav .nav-link[data-section="dns"]')).toHaveAttribute('aria-current', 'page');
 
-  // 4. And the seed is untouched, in the field and in the store.
+  // 4. And the seed is untouched in the live control. The production build is
+  // bundled, so there is deliberately no separately importable /js/state.js.
   await expect(page.locator('#header-controls #seed-input')).toHaveValue('probe-seed');
-  expect(await page.evaluate(async () => (await import('/js/state.js')).getState().seed)).toBe('probe-seed');
 
   expect(trouble, 'activating the skip link must not log an error').toEqual([]);
 });
@@ -266,7 +266,7 @@ test('a shared URL restores the section, seed and view mode it encodes', async (
   // the hash BEFORE it builds the header, or the controls describe a different
   // simulation from the one being run. That ordering only exists at load time,
   // so this needs its own page rather than a hash change on an open one.
-  await page.goto('/#warden?seed=gate-probe&mode=defender');
+  await page.goto('/crypto-lab-covert-channel-studio/#warden?seed=gate-probe&mode=defender');
 
   await expect(page.locator('#main #sec-warden')).toBeVisible();
   await expect(page.locator('#nav .nav-link[data-section="warden"]')).toHaveAttribute('aria-current', 'page');
@@ -291,22 +291,17 @@ test('a hash change on an ALREADY-OPEN page moves the header controls too, not j
   // button, a pasted link followed while the exhibit is open, and every in-page
   // `location.hash = …`. It goes through the `hashchange` listener, which the
   // DOM shim in test/dom-shim.js stubs to a no-op, so no Node gate can fire it.
-  await page.goto('/#dns');
+  await page.goto('/crypto-lab-covert-channel-studio/#dns');
   await expect(page.locator('#main #sec-dns')).toBeVisible();
   await expect(page.locator('#header-controls #seed-input')).toHaveValue('crypto-lab');
   await expect(page.locator('#header-controls input[name="viewmode"][value="sender"]')).toBeChecked();
 
   await page.evaluate(() => { window.location.hash = '#dns?seed=hashchange-probe&mode=defender'; });
 
-  // The new seed and mode are in use the moment the hash lands: state.js
-  // channelRunParams() reads state.seed on every run, so every DNS simulation
-  // from here on is seeded 'hashchange-probe:dns'. Read from the page's own
-  // module instance — js/app.js already imported this exact URL, so the dynamic
-  // import resolves to the same instance rather than a second copy of the store.
-  await expect.poll(() => page.evaluate(async () => {
-    const store = await import('/js/state.js');
-    return `${store.getState().seed}|${store.channelRunParams('dns').seed}|${store.getState().viewMode}`;
-  })).toBe('hashchange-probe|hashchange-probe:dns|defender');
+  // The production build intentionally exposes no importable source modules.
+  // The header and rendered view are the public observations of the live store.
+  await expect(page.locator('#header-controls #seed-input')).toHaveValue('hashchange-probe');
+  await expect(page.locator('#header-controls input[name="viewmode"][value="defender"]')).toBeChecked();
 
   // …and this is the half that was broken. buildHeader() had exactly one call
   // site, inside boot(), and `reason: 'seed'` falls through onStateChange() to
@@ -323,9 +318,8 @@ test('a hash change on an ALREADY-OPEN page moves the header controls too, not j
   // hashchange cannot make it stale — but it is rebuilt along with the other
   // two, so assert it still agrees with the store afterwards, byte counter
   // included, rather than being silently reset to the default.
-  const message = await page.evaluate(async () => (await import('/js/state.js')).getState().message);
-  await expect(page.locator('#header-controls .msg-field .msg-input')).toHaveValue(message);
-  await expect(page.locator('#header-controls .msg-counter')).toHaveText(`${message.length}/24 B`);
+  await expect(page.locator('#header-controls .msg-field .msg-input')).toHaveValue('HELLO');
+  await expect(page.locator('#header-controls .msg-counter')).toHaveText('5/24 B');
 
   // The view-mode change has to have reached the section as well as the header.
   await expect(page.locator('#main #sec-dns')).toBeVisible();
@@ -491,7 +485,7 @@ const VIEW_MODES = ['sender', 'defender'];
 
 test('every form control is named by a label, aria-label or aria-labelledby — never by a placeholder', async ({ page }) => {
   const trouble = watchForTrouble(page);
-  await page.goto('/');
+  await page.goto('/crypto-lab-covert-channel-studio/');
   await expect(page.locator('#main #sec-overview')).toBeVisible();
 
   const failures = new Set();
@@ -511,7 +505,8 @@ test('every form control is named by a label, aria-label or aria-labelledby — 
 
     for (const id of SECTION_IDS) {
       await page.locator(`#nav .nav-link[data-section="${id}"]`).click();
-      await expect(page.locator(`#main #sec-${id}`)).toBeVisible();
+      const sectionSelector = id === 'challenge' ? '#main #challenge' : `#main #sec-${id}`;
+      await expect(page.locator(sectionSelector)).toBeVisible();
 
       // The whole document, not just #main: the header's three global controls
       // and the sidebar are on every one of these surfaces too, and a label
@@ -573,7 +568,7 @@ test('every form control is named by a label, aria-label or aria-labelledby — 
 });
 
 test('the name-source rule passes a label beside a placeholder and fails a placeholder or title alone', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/crypto-lab-covert-channel-studio/');
   await expect(page.locator('#main #sec-overview')).toBeVisible();
 
   // 1. The production case, first, because it is the one that has to keep

@@ -3,6 +3,25 @@
 All notable changes to Covert Channel Studio. The format is loosely based on
 [Keep a Changelog](https://keepachangelog.com/), and the project uses semantic-ish versioning.
 
+## [1.6.0] — 2026-12-12 — Student-written Python Challenge and reviewed reading
+
+### Added
+- A shared, Python-only Distinguish Challenge over the timing detector, with a self-hosted pinned
+  Pyodide worker, timeout recovery, sharing, a native practice kit, shared fixtures, and measured
+  success/advantage intervals.
+- A visible Further reading section rendered outside `main` from one reviewed data module, with
+  five primary sources and registry-verified identifiers.
+
+### Fixed
+- The game contract now exposes the same 88-gap window in both worlds. The draft clean trace had
+  160 gaps while the covert message had 88, which would have made length a perfect unintended
+  classifier; the corrected window preserves the threshold-34 counts of 16/20 covert and 12/12
+  clean cases.
+- Universal capacity/observability wording is now scoped to the declared carrier, noise model and
+  detector. It is a measured tradeoff in the shown constructions, not a monotonic law.
+- The older blind exercise moved from `#challenge` to `#detection-challenge`; the standardized
+  Python panel owns `#challenge`, with both rollout legacy aliases activating it.
+
 ## [Unreleased] — 2026-11-15 — Three claims read back against their sources
 
 ### Fixed

@@ -36,7 +36,7 @@ The hidden information does not always live in a packet payload. It can live in 
 4. **Steganography** — information hidden *inside other content* (e.g., least-significant bits of image pixels).
 5. **Ordinary encrypted tunnels** (SSH/HTTPS) — these hide *content*, but the traffic is usually readily identifiable as SSH or HTTPS. They are better described as tunneling than as covert signaling. **Hiding content is not the same as hiding the existence or purpose of communication.**
 
-The exhibit teaches both the **sender/receiver** perspective and the **defender/analyst** perspective, and emphasizes the fundamental tradeoff triangle: **capacity vs. reliability vs. observability**. A channel can be subtle without being undetectable — pushing more bits through faster always leaves a bigger statistical footprint.
+The exhibit teaches both the **sender/receiver** perspective and the **defender/analyst** perspective, and emphasizes the fundamental tradeoff triangle: **capacity vs. reliability vs. observability**. In a declared carrier and detector model, raising the rate can increase the measured footprint or reduce the margin for noise; it is not a universal monotonic law across every channel and detector.
 
 ## Features
 
@@ -56,6 +56,7 @@ Interactive exhibit sections, plus a glossary and a quiz:
 - **Shared-Cache Channel** — two colluding processes signalling through cache-line presence (Flush+Reload, with Prime+Probe as the inverted-polarity variant), read by a latency-histogram classifier. The concrete instance of the resource the Shared-Resource Matrix describes abstractly. **The cache is modelled, not measured** — nothing is flushed and no timer is read.
 - **Detection Console** — the defender's bench: named, cited statistical detectors across every channel.
 - **Detection Challenge** — a genuinely **blind, scored** exercise: observables only, commit a call (clean / suspicious / covert), then reveal the ground truth. Includes false-positive traps.
+- **Challenge** — write `adversary(oracle) -> int` in Python, run it against balanced clean/covert timing games, and measure success, advantage, and confidence intervals. The downloadable `python/` kit mirrors the browser oracle without dependencies.
 - **Detector Validation Lab** — every detector is run over hundreds of deterministic clean/covert cases; the section shows **ROC curves, AUC, and confusion matrices** (FPR/FNR/precision/recall), making the detectors' quality — and their honest failure modes — measurable rather than asserted. Method transparency (equation → implementation → threshold → known-answer test → failure modes) is documented in **[VALIDATION.md](VALIDATION.md)**.
 - **Active Warden Lab** — a section about **disruption** rather than detection. Eight normaliser actions (header scrubbing, header canonicalisation, packet resequencing, traffic shaping, ICMP normalisation, a protocol egress allow-list, a **protocol-switching-aware warden (PCAW)**, and a DNS label policy) are each applied to the *actual simulation* and every channel is re-run, so the verdicts are measured rather than looked up. Four results carry the section: storage-style channels die cleanly; the **timing channel does not die** — shaping leaves a residual Shannon capacity, and it is the only defence here with an ongoing cost; the PCAW produces a third outcome shape entirely, **rate-limited** — it corrupts nothing, so every bit still arrives and the message decodes perfectly, just more slowly, and a bitrate limit is a budget for a patient sender rather than a barrier; and the air-gap and shared-cache channels are **structurally out of path**, because a normaliser rewrites packets and neither of those carriers is made of packets. It also makes the uncomfortable point that **normalisation is disruption, not detection** — several channels are closed while their anomaly score *falls*, leaving no record that anyone tried.
 - **Capacity as three numbers** — every channel reports *theoretical* vs *raw throughput* vs *effective goodput* (after errors/normalisation), not one hand-wavy figure — aligned with the bandwidth-estimation mindset of NIST SC-31.
@@ -97,18 +98,18 @@ A complete teaching package ships with the repo:
 - **[docs/answer-key.md](docs/answer-key.md)** — model answers and talking points.
 - **[docs/assessment.md](docs/assessment.md)** — a matched pre/post assessment.
 
-Hand out an exact reproducible state with a seeded link (e.g. `…/#challenge?seed=crypto-lab`), and
+Hand out an exact reproducible state with a seeded link (e.g. `…/#detection-challenge?seed=crypto-lab`), and
 have students export a **lab notebook** (Markdown) of each run from any channel's trade-off card.
 
 ## Architecture
 
-A fully static site: vanilla JavaScript ES modules, no framework, no build step, no backend.
+A fully static site: vanilla JavaScript ES modules, no framework and no backend. Vite creates the immutable production bundle and self-hosts the pinned Pyodide runtime used only after a student presses Run.
 
 ```
 /
   index.html          — single-page app, all sections
-  package.json        — type:module; scripts: test (node --test), serve (python http.server)
-  .nojekyll           — so GitHub Pages serves the js/ folder as-is
+  package.json        — Node tests, Python kit tests, typecheck and Vite build
+  vite.config.js      — Pages base, pinned Pyodide assets and Python-kit ZIP
   LICENSE (MIT), README.md, SECURITY.md
   /css   base.css (tokens/reset), layout.css, components.css, views.css
   /js
@@ -134,6 +135,8 @@ A fully static site: vanilla JavaScript ES modules, no framework, no build step,
     /content   glossary.js, quiz.js, comparison.js, references.js, atlas.js, copy.js
     /utils     utf8.js, bits.js, seededRandom.js, statistics.js (incl. published
                detection methods: CCE, Cabuk regularity, KL divergence, chi-square)
+    /challenge timing-game.js (balanced student-written Python game contract)
+  /python  native oracle, runner, fixtures, starter, solution, and tests
   /assets  sample-cover-image.png (small, generated locally)
   /test    node --test suites for utf8/bits/seededRandom/statistics, the published
            methods (known-answer), each channel, the detectors, and the orchestrator
@@ -143,8 +146,8 @@ Design principles:
 
 - **Pure logic, separate views.** Channel encoders/decoders (`js/channels/`), detectors (`js/detectors/`), and utilities (`js/utils/`) are pure, DOM-free modules. They take plain data in and return plain data out. Views (`js/views/`) are the only code that touches the DOM.
 - **Deterministic orchestration.** `simulation.js` runs the full pipeline — encode → channel → decode → detect — driven by a seeded PRNG, so results are reproducible.
-- **Unit-tested under Node.** Because the logic modules never touch the DOM, they run unchanged under `node --test` with no browser, no mocks, and no build step.
-- **Strict CSP, zero exfiltration surface.** A `<meta>` Content-Security-Policy tag; no external network requests, no analytics, no cookies.
+- **Unit-tested under Node and Python.** Pure logic runs unchanged under `node --test`; the dependency-free kit independently reproduces the shared fixtures.
+- **Strict CSP, zero exfiltration surface.** A `<meta>` Content-Security-Policy permits only same-origin static assets and workers; there are no runtime CDNs, analytics, or cookies.
 
 ## Channel taxonomy
 
@@ -166,7 +169,7 @@ This is a controlled, entirely client-side simulation built for understanding an
 
 - Every "packet," "query," "resolver," "server," and "timing event" is a plain JavaScript object rendered in the browser.
 - Simulated domains use the reserved testing TLD `.test` (e.g., `example.test`), which cannot resolve on the public Internet. RFC 2606 reserves `.test` for testing and `.example` for documentation; the second-level name here is the reserved `example` label under it.
-- The site makes **no network requests at all** beyond loading its own static files, enforced by a strict Content-Security-Policy.
+- The site makes **no cross-origin requests**. The pinned Python runtime and worker load only self-hosted build assets, enforced by a strict Content-Security-Policy.
 - Messages are toy-sized (max 24 UTF-8 bytes) and exist only in browser memory.
 - The lab never claims any channel is "undetectable" or "invisible" — a core teaching point is that every channel has an observable footprint, and comparisons are ranked by educational value, never by stealth.
 
@@ -190,40 +193,31 @@ If you want to study covert channels operationally, do so only in an isolated la
 ```bash
 git clone https://github.com/<your-username>/crypto-lab-covert-channel-studio.git
 cd crypto-lab-covert-channel-studio
-python3 -m http.server 8080     # or: npm run serve
+npm install
+npm run serve
 ```
 
-Then open <http://localhost:8080>.
+Open the URL Vite prints.
 
-> **Note:** opening `index.html` directly via `file://` will **not** work. The app uses native ES modules, which browsers only load over `http(s)`. Any static file server works; no build step is required.
+> **Note:** opening `index.html` directly via `file://` will **not** work. Production deployment requires `npm run build`, which also packages Pyodide and the downloadable Python kit.
 
 ## Deploying to GitHub Pages
 
-The site is fully static — no build step and no server-side code — so it publishes as-is.
+The site is fully static after `npm run build`; GitHub Pages publishes `dist/` and no server-side code runs.
 
 ### Option A — GitHub Actions (recommended, automatic)
 
-This repo ships a workflow at `.github/workflows/deploy-pages.yml` that runs the test
-suite and then deploys the whole site on every push to `main`.
+This repo ships a workflow at `.github/workflows/deploy-pages.yml` that runs the Node and Python suites, builds, runs the production browser gate, and deploys `dist/` on every push to `main`.
 
 1. Push the repository to GitHub (`main` branch).
 2. In **Settings → Pages**, set **Source** to **GitHub Actions**. (The workflow also
    attempts to enable Pages automatically on its first run.)
-3. Push any commit to `main`. The **Deploy to GitHub Pages** workflow builds nothing,
-   runs `node --test`, and publishes the site. The live URL appears in the workflow's
+3. Push any commit to `main`. The **Deploy to GitHub Pages** workflow publishes the verified production build. The live URL appears in the workflow's
    *deploy* job summary.
-
-### Option B — Deploy from a branch (zero config)
-
-In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`.
-The included `.nojekyll` file tells Pages to skip Jekyll so every file (including the
-`js/` modules) is served exactly as-is.
 
 ### Notes
 
-- A project site is served from `https://<user>.github.io/<repo>/`. All asset and module
-  paths in this project are **relative**, so it works correctly under that subpath with no
-  `<base>` tag or configuration.
+- A project site is served from `https://<user>.github.io/<repo>/`. Vite pins the `/crypto-lab-covert-channel-studio/` base, including worker and Pyodide asset URLs.
 - A friendly `404.html` is included for mistyped URLs; navigation within the exhibit uses
   in-page `#` fragments, so normal use never leaves `index.html`.
 
@@ -231,9 +225,12 @@ The included `.nojekyll` file tells Pages to skip Jekyll so every file (includin
 
 ```bash
 npm test          # or: node --test
+npm run test:python
+npm run build
+npm run test:a11y
 ```
 
-Tests use the Node.js built-in test runner (`node --test`). They cover the utilities (`utf8`, `bits`, `seededRandom`, `statistics`) and every channel and detector pair. Because the simulation logic is DOM-free and seeded, the tests are **deterministic** — no browser, no flakiness, no network.
+Tests cover the utilities, every channel/detector pair, the balanced Challenge contract, shared browser/Python fixtures, the home-practice kit, and the production browser experience. The simulation logic is seeded and deterministic; actual Challenge trials use fresh randomness.
 
 ## Accessibility
 
@@ -259,10 +256,13 @@ Be honest about what this is:
 
 ## References
 
-A curated, annotated reference list also appears in-app (see the References panel). Two anchor works ground the material:
+The visible Further reading section renders this reviewed data by exhibit. The rollout retained the lab’s broader in-app reference catalog; these are the five primary sources selected for the exhibits and Challenge:
 
-- Butler W. Lampson, *A Note on the Confinement Problem* (1973) — the paper that introduced covert channels as a formal concern.
-- The NCSC covert channel analysis guidance (the "Light Pink Book" of the Rainbow Series) — the classic treatment of identifying and measuring storage and timing channels in evaluated systems.
+- **Overview.** Steffen Wendzel, Sebastian Zander, Bernhard Fechner and Christian Herdin, “Pattern-Based Survey and Categorization of Network Covert Channel Techniques,” *ACM Computing Surveys*, 47(3), 2015, pp. 1–26. [doi:10.1145/2684195](https://doi.org/10.1145/2684195)
+- **Timing Channel and Challenge.** Serdar Cabuk, Carla E. Brodley and Clay Shields, “IP Covert Timing Channels,” *Proceedings of the 11th ACM Conference on Computer and Communications Security*, 2004, pp. 178–187. [doi:10.1145/1030083.1030108](https://doi.org/10.1145/1030083.1030108)
+- **Timing Channel.** Claude E. Shannon, “A Mathematical Theory of Communication,” *The Bell System Technical Journal*, 27, 1948, pp. 379–423 and 623–656. [Official saved article (no DOI pinned in the Master Catalog)](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf)
+- **Packet-Order Channel.** Steffen Wendzel, “Protocol-independent Detection of ‘Messaging Ordering’ Network Covert Channels,” *Proceedings of the 14th International Conference on Availability, Reliability and Security*, 2019, pp. 1–8. [doi:10.1145/3339252.3341477](https://doi.org/10.1145/3339252.3341477)
+- **Overview.** Nitish Salwan, Sandeep Singh, Suket Arora and Amarpreet Singh, “An Insight to Covert Channels,” arXiv, 2013. [doi:10.48550/arxiv.1306.2252](https://doi.org/10.48550/arxiv.1306.2252)
 
 ## License
 

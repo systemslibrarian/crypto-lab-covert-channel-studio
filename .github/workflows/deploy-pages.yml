@@ -1,9 +1,8 @@
 name: Deploy to GitHub Pages
 
-# This project is a static site with no build step, so the whole repository is
-# published as-is. Two gates stand in front of every publish: the deterministic
-# Node suite, which still needs nothing installed, and the browser gate, which
-# boots the real page in Chromium and scans it with axe-core.
+# Vite builds the static site, pinned Python runtime and kit. Two gates stand in
+# front of every publish: the deterministic Node/Python suites and the browser
+# gate against that production build.
 
 on:
   push:
@@ -64,9 +63,9 @@ jobs:
           fi
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
-          # No dependency installation or npm cache is needed: tests use only
-          # Node built-ins. The tracked lock records the dependency-free manifest.
+          node-version: 24
+          cache: npm
+      - run: npm ci
       # `npm test` carries --test-timeout=60000. Read that as partial cover, not a
       # hang guard: node's test timeout only fires for a test that YIELDS to the
       # macrotask queue. Measured here — a synchronous busy-loop ran 2034ms under a
@@ -75,6 +74,14 @@ jobs:
       # which is the shape the opt-in CSP_CHECK_URL fetch could take.
       - name: Run the simulation test suite
         run: npm test
+      - name: Run the native Python Challenge kit
+        run: npm run test:python
+      - name: Build the production Pages artifact
+        run: npm run build
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
 
   # The browser gate. Separate from `test` on purpose: the simulation suite
   # above is dependency-free and stays that way, so a broken or unreachable
@@ -100,16 +107,13 @@ jobs:
       - run: npm ci
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
-      # Playwright starts the web server itself: `python3 -m http.server` on
-      # the repository root (see playwright.config.js). There is no build output
-      # to serve here, and serving the repo as-is is exactly what the deploy
-      # job below publishes -- which matters, because the CSP hash is computed
-      # over the bytes that are served.
+      # Playwright builds first and serves dist/ under the real Pages base path
+      # (see playwright.config.js), including the worker and Pyodide assets.
       #
       # The reporter is `list`, not `html`: the run log is the evidence, so the
       # test names and the pass/fail count have to be legible in this job's
       # output rather than zipped into an artifact nobody opens.
-      - name: Accessibility gate (axe-core, WCAG A/AA, all 24 sections)
+      - name: Accessibility gate (axe-core, WCAG A/AA, all 25 sections)
         run: npm run test:a11y
 
   deploy:
@@ -125,15 +129,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
-      - name: Configure Pages
-        uses: actions/configure-pages@v6
-        with:
-          enablement: true
-      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

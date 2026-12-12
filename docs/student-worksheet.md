@@ -42,10 +42,12 @@ Two more definitions you will use throughout:
 
 And the fact you should be able to defend by the end:
 
-> **No channel here is "undetectable."** Every one leaves a statistical
-> footprint. Pushing more bits through, faster, always leaves a *bigger* one.
-> That tension is the **capacity ↔ reliability ↔ observability** trade-off
-> triangle, and you will measure all three sides.
+> **No channel here is labelled "undetectable."** Each detector measures a
+> declared signal on a declared toy traffic model. In several exhibits, raising
+> the rate increases that measured footprint or reduces the margin for noise;
+> the relationship is not a universal monotonic law. That tension is the
+> **capacity ↔ reliability ↔ observability** trade-off triangle, and you will
+> measure all three sides.
 
 **Metrics you will record**
 
@@ -260,7 +262,7 @@ ____________________________________________________________________________
 
 ### 2.6 Detection Challenge — you are the analyst (BLIND)
 
-Open: `#challenge` · e.g. `#challenge?seed=crypto-lab`
+Open: `#detection-challenge` · e.g. `#detection-challenge?seed=crypto-lab`
 
 Each case shows **only what a monitor would see** — no message, no bits, no
 label. For each case you: (1) name **the tell** you'd investigate, (2) commit a

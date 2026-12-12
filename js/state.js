@@ -12,7 +12,7 @@ import { MAX_MESSAGE_BYTES } from './utils/utf8.js';
 export { MAX_MESSAGE_BYTES };
 
 /** Displayed in the footer; keep in sync with package.json and CHANGELOG.md. */
-export const VERSION = '1.5.1';
+export const VERSION = '1.6.0';
 
 /** View modes (never labelled "attacker" — neutral, educational framing). */
 export const VIEW_MODES = { SENDER: 'sender', DEFENDER: 'defender' };
@@ -34,7 +34,7 @@ export const SECTIONS = [
   { id: 'physical', label: 'Air-Gap Optical Channel', group: 'Channels', icon: '\u{1F4A1}' },
   { id: 'cache', label: 'Shared-Cache Channel', group: 'Channels', icon: '\u{1F5C4}' },
   { id: 'detection', label: 'Detection Console', group: 'Analysis' },
-  { id: 'challenge', label: 'Detection Challenge', group: 'Analysis' },
+  { id: 'detection-challenge', label: 'Detection Challenge', group: 'Analysis' },
   { id: 'validation', label: 'Detector Validation Lab', group: 'Analysis' },
   { id: 'warden', label: 'Active Warden Lab', group: 'Analysis' },
   { id: 'compare', label: 'Compare Channels', group: 'Analysis' },
@@ -45,6 +45,7 @@ export const SECTIONS = [
   { id: 'defense', label: 'Defensive Takeaways', group: 'Analysis' },
   { id: 'glossary', label: 'Glossary', group: 'Reference' },
   { id: 'quiz', label: 'Knowledge Check', group: 'Reference' },
+  { id: 'challenge', label: 'Challenge', group: 'Challenge', icon: '\u{1F3AF}' },
 ];
 
 const DEFAULT_STATE = {

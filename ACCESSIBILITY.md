@@ -19,7 +19,7 @@ that is being carried rather than fixed.
 | `test/contrast.test.js` | Every text/background pairing the stylesheets can produce, against 4.5:1 / 3:1 as the text size and weight require |
 | `test/target-size.test.js` | SC 2.5.8 pointer target sizes |
 | `test/disclosure.test.js` | Disclosure widgets' exposed state |
-| `e2e/a11y.spec.js` | The real browser: axe-core WCAG 2.0/2.1 A+AA over all 24 sections, the skip link's focus order, and every form control's accessible name coming from a real labelling mechanism rather than a `placeholder` |
+| `e2e/a11y.spec.js` | The real browser: axe-core WCAG 2.0/2.1 A+AA over all 25 sections, the skip link's focus order, and every form control's accessible name coming from a real labelling mechanism rather than a `placeholder` |
 
 All of those measure **settled** states. The finding below is the one place where a state
 that is neither settled nor designed can be measured at all.

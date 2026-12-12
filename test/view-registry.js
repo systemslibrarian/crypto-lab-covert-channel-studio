@@ -22,7 +22,7 @@ export const VIEW_MODULES = {
   physical: ['physicalView', 'renderPhysicalView'],
   cache: ['cacheView', 'renderCacheView'],
   detection: ['detectionView', 'renderDetectionView'],
-  challenge: ['challengeView', 'renderChallengeView'],
+  'detection-challenge': ['challengeView', 'renderDetectionChallengeView'],
   validation: ['validationView', 'renderValidationView'],
   warden: ['wardenView', 'renderWardenView'],
   compare: ['comparisonView', 'renderComparisonView'],
@@ -33,6 +33,10 @@ export const VIEW_MODULES = {
   defense: ['defenseView', 'renderDefenseView'],
   glossary: ['glossaryView', 'renderGlossaryView'],
   quiz: ['quizView', 'renderQuizView'],
+  // The shared package publishes TypeScript source. Vite exercises this view in
+  // the production browser gate; Node intentionally skips type-stripping code
+  // inside node_modules.
+  challenge: [null, null],
 };
 
 /**
@@ -42,6 +46,7 @@ export const VIEW_MODULES = {
 export async function loadViews() {
   const out = [];
   for (const [id, [mod, fn]] of Object.entries(VIEW_MODULES)) {
+    if (!mod || !fn) continue;
     const factory = (await import(`../js/views/${mod}.js`))[fn];
     if (typeof factory !== 'function') throw new Error(`js/views/${mod}.js does not export ${fn}`);
     out.push([id, factory]);
@@ -50,7 +55,10 @@ export async function loadViews() {
 }
 
 /* ---- the app chrome -------------------------------------------------------
- * The 24 section views are only the middle of the page. The header controls,
+ * The ordinary section views are only the middle of the page. The shared
+ * Python Challenge is exercised against the production build in Playwright;
+ * Node cannot type-strip the pinned package's TypeScript inside node_modules.
+ * The header controls,
  * the sidebar links and the footer are built by js/views/chromeView.js and
  * mounted by js/app.js into containers index.html declares — so until this
  * existed, the two most-visited components in the exhibit were measured by no

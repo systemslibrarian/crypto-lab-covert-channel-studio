@@ -1,8 +1,11 @@
 /**
  * app.js — bootstrap: builds the global controls, the section navigation, and
  * drives the build/refresh lifecycle as the store changes. Hash-based routing
- * keeps sections linkable. Everything runs client-side; no network is used.
+ * keeps sections linkable. Everything runs client-side; no student code or
+ * simulation data is sent over the network.
  */
+
+import 'crypto-lab-hidden-bit/experiments/style.css';
 
 import {
   getState, subscribe, setSection, setMessage, setSeed, setViewMode,
@@ -24,7 +27,9 @@ import { renderMetadataView } from './views/metadataView.js';
 import { renderPhysicalView } from './views/physicalView.js';
 import { renderCacheView } from './views/cacheView.js';
 import { renderDetectionView } from './views/detectionView.js';
-import { renderChallengeView } from './views/challengeView.js';
+import { renderDetectionChallengeView } from './views/challengeView.js';
+import { renderStudentChallengeView } from './views/studentChallengeView.js';
+import { readingSectionMarkup } from './reading.js';
 import { renderValidationView } from './views/validationView.js';
 import { renderWardenView } from './views/wardenView.js';
 import { renderComparisonView } from './views/comparisonView.js';
@@ -50,7 +55,7 @@ const VIEWS = {
   physical: renderPhysicalView,
   cache: renderCacheView,
   detection: renderDetectionView,
-  challenge: renderChallengeView,
+  'detection-challenge': renderDetectionChallengeView,
   validation: renderValidationView,
   warden: renderWardenView,
   compare: renderComparisonView,
@@ -61,6 +66,7 @@ const VIEWS = {
   defense: renderDefenseView,
   glossary: renderGlossaryView,
   quiz: renderQuizView,
+  challenge: renderStudentChallengeView,
 };
 
 const VALID = new Set(SECTIONS.map((s) => s.id));
@@ -99,6 +105,13 @@ function buildNav() {
 function buildFooter() {
   clear(footerEl);
   append(footerEl, footerContent(VERSION));
+}
+
+function buildReading() {
+  const reading = document.getElementById('lecture-reading');
+  if (!reading) return;
+  const parsed = new DOMParser().parseFromString(`<body>${readingSectionMarkup()}</body>`, 'text/html');
+  reading.replaceChildren(...Array.from(parsed.body.childNodes));
 }
 
 /**
@@ -160,7 +173,9 @@ function parseHash() {
   const [sec, query] = raw.split('?');
   const params = new URLSearchParams(query || '');
   return {
-    section: VALID.has(sec) ? sec : 'overview',
+    section: sec.startsWith('share=') || sec === 'student-adversary' || sec === 'attack-challenge'
+      ? 'challenge'
+      : VALID.has(sec) ? sec : 'overview',
     seed: params.get('seed'),
     mode: params.get('mode'),
   };
@@ -174,7 +189,8 @@ function syncUrl() {
     if (st.viewMode === VIEW_MODES.DEFENDER) params.set('mode', 'defender');
     const qs = params.toString();
     const hash = `#${st.section}${qs ? `?${qs}` : ''}`;
-    if (location.hash !== hash) history.replaceState(null, '', hash);
+    const sharedChallenge = st.section === 'challenge' && location.hash.startsWith('#share=');
+    if (!sharedChallenge && location.hash !== hash) history.replaceState(null, '', hash);
   } catch { /* replaceState can throw in exotic contexts; ignore */ }
 }
 
@@ -206,6 +222,7 @@ function applyHash() {
   // button, a followed link and an explicit `location.hash = …` do.
   if (headerIsStale) buildHeader();
   if (section !== current.id) setSection(section);
+  else syncUrl();
 }
 
 // Sections whose layout actually depends on the Sender/Defender view mode.
@@ -254,6 +271,7 @@ function boot() {
   buildHeader();
   buildNav();
   buildFooter();
+  buildReading();
   wireSkipLink();
   subscribe(onStateChange);
   window.addEventListener('hashchange', applyHash);

@@ -7,7 +7,7 @@
  * This trains analysis, not recognition of a labelled example.
  *
  * Deterministic from a master seed, so an instructor can share a case set with
- * `#challenge?seed=...`. Pure logic (no DOM).
+ * `#detection-challenge?seed=...`. Pure logic (no DOM).
  */
 
 import { createRng } from '../utils/seededRandom.js';

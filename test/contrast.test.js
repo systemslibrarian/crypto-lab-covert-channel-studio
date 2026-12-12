@@ -627,7 +627,8 @@ test('contrast: accent-filled controls stay legible under every section accent',
     http: ['httpView', 'renderHttpView'], stego: ['stegoView', 'renderStegoView'],
     metadata: ['metadataView', 'renderMetadataView'], physical: ['physicalView', 'renderPhysicalView'],
     cache: ['cacheView', 'renderCacheView'], warden: ['wardenView', 'renderWardenView'],
-    cases: ['caseStudiesView', 'renderCaseStudiesView'], challenge: ['challengeView', 'renderChallengeView'],
+    cases: ['caseStudiesView', 'renderCaseStudiesView'],
+    'detection-challenge': ['challengeView', 'renderDetectionChallengeView'],
   };
 
   const failures = [];

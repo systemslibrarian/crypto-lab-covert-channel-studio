@@ -43,7 +43,7 @@ key points to look for. Partial credit is reasonable when a student names some b
 | 6 | A carrier transformation that breaks a channel | Q6 | Q6 | `#storage`, `#stego?seed=crypto-lab` |
 | 7 | The capacity/reliability/observability trade-off & detectors | Q7 | Q7 | `#concepts`, `#detection` |
 | 8 | Channel fragility / inference channels & minimisation | Q8 | Q8 | `#timing`, `#metadata` |
-| 9 | DNS detection signal / blind analysis & false positives | Q9 | Q9 | `#dns?seed=crypto-lab&mode=defender`, `#challenge` |
+| 9 | DNS detection signal / blind analysis & false positives | Q9 | Q9 | `#dns?seed=crypto-lab&mode=defender`, `#detection-challenge` |
 | 10 | Detection is probabilistic / stating the trade-off | Q10 | Q10 | `#detection`, `#concepts` |
 
 ---
@@ -232,7 +232,7 @@ exact wording. One-line rationales below tie each item back to the exhibit.
 | 4 | **B** | Parity is a property of a stored *value*, recoverable from a single packet with no reference to time or order — a covert **storage** channel, and a subtle one (the field still looks valid). |
 | 5 | *Short answer* | **Any two of:** DNS label length / entropy (character-frequency divergence), unique-name ratio, query volume or cadence, inter-arrival timing regularity, header field-value distributions, header-order regularity. (Defenders watch the *shape*, not the plaintext.) |
 | 6 | **B** | A storage channel needs its exact field value to arrive unchanged; a NAT/middlebox that rewrites that field overwrites the carrier and destroys the bits — the reliability corner of the triangle. |
-| 7 | **B** | Cramming more bits makes traffic deviate further from normal (raising observability) and leaves less slack to absorb noise (lowering reliability) — there is no free lunch. |
+| 7 | **B** | In the toy channel and detector named by the question, cramming more bits makes traffic deviate further from its baseline and leaves less slack to absorb noise. Other carriers and detectors can trade these quantities differently. |
 | 8 | *Short answer* | **Key idea (any one):** real paths add jitter, buffering, congestion, scheduling delay, or packet loss, which smear the precise inter-arrival gaps so the receiver misreads bits. |
 | 9 | **B** | Encoded data packed into query names produces labels longer and more random-looking than human-chosen hostnames, often at high volume — a *probabilistic* clue, not proof (some legitimate services also use random names). |
 | 10 | *Short answer* | **False.** An anomaly score is *evidence to investigate*, not a probability of a covert channel; benign traffic can trip the same indicators, so detection is probabilistic — "worth a look," never "proven." |
@@ -268,7 +268,7 @@ onto those outcomes so growth can be tied to specific modules:
 | Q6 | Explain why lossy re-compression destroys an LSB payload. | Image Steganography (`#stego`) |
 | Q7 | Read the chi-square steganalysis attack and its limits on small payloads. | Image Steganography (`#stego`), Detection Console (`#detection`) |
 | Q8 | Apply data minimisation as a defence that removes an inference channel and its exposure. | Library Records (`#metadata`) |
-| Q9 | Explain why detection is probabilistic — what fired, why, and what else could cause it. | Detection Console (`#detection`), Detection Challenge (`#challenge`) |
+| Q9 | Explain why detection is probabilistic — what fired, why, and what else could cause it. | Detection Console (`#detection`), Detection Challenge (`#detection-challenge`) |
 | Q10 | Reason about the capacity ↔ reliability ↔ observability trade-off. | What Makes a Channel Covert? (`#concepts`) |
 
 ## Extending the assessment with the lab itself
@@ -281,7 +281,7 @@ exported lab notebook:
   showing the bit-error rate climbing.
 - **Header capacity (Post Q4).** From `#http?seed=crypto-lab`, have students confirm the
   `⌊log₂ n!⌋` figure the section computes and export it.
-- **Blind analysis (Post Q9).** Assign `#challenge?seed=crypto-lab&mode=defender`, require a
+- **Blind analysis (Post Q9).** Assign `#detection-challenge?seed=crypto-lab&mode=defender`, require a
   committed call (clean / suspicious / covert) *before* the reveal, and grade the reasoning,
   not just the outcome — the false-positive traps are the point.
 

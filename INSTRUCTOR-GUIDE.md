@@ -198,7 +198,7 @@ Challenge** → What Makes a Channel Covert?
 | 0–5 min | Frame the thesis and the taxonomy. | `#overview` |
 | 5–18 min | **Build & break — DNS.** In Sender view, encode a message into query labels. Then flip to Defender view: label length, character-frequency divergence, unique-name ratio, cadence. Export the lab notebook. | `#dns?seed=crypto-lab` → add `&mode=defender` |
 | 18–30 min | **Middlebox experiment — Storage.** Encode bits in IP-ID parity / TTL / TCP-seq low bit. Predict what a NAT / normaliser / proxy will do, then toggle it and confirm. Note the bit-error rate jump. | `#storage?seed=crypto-lab` |
-| 30–50 min | **Blind Detection Challenge.** Assign each group a distinct seed. Students see observables only, commit a call (clean / suspicious / covert), name the tell, then reveal. Includes benign-but-busy false-positive traps. | `#challenge?seed=group-1`, `…group-2`, … |
+| 30–50 min | **Blind Detection Challenge.** Assign each group a distinct seed. Students see observables only, commit a call (clean / suspicious / covert), name the tell, then reveal. Includes benign-but-busy false-positive traps. | `#detection-challenge?seed=group-1`, `…group-2`, … |
 | 50–58 min | **Consolidate.** Walk the three core distinctions and the trade-off triangle computed live. | `#concepts` |
 | 58–60 min | Assign the take-home reflection (see [Rubric 2](#rubric-2--written-reflection)). | — |
 
@@ -233,7 +233,7 @@ Library Records → Shared-Resource Matrix → Carrier Atlas → Detection Chall
 | 30–42 min | **Media & metadata.** Image Steganography: embed, view the bit-plane and the chi-square attack, then note lossy re-compression destroys the payload. Library Records: routine metadata as an unintended inference channel, and **data minimisation** as the defence. | `#stego`, `#metadata` |
 | 42–55 min | **Systematic method.** Work the **Shared-Resource Matrix** (Kemmerer 1983) as an interactive exercise — read/alter relationships that reveal storage and timing channels. | `#srm` |
 | 55–63 min | **Carrier Atlas.** Map each module either to a named hiding pattern from the eleven-pattern catalog (Wendzel et al., 2015) **or to an explicit statement of why it has none** — over half the modules land in the second group, and that is the single most valuable thing on the screen. Start with the scope callout: the survey excludes payload-carrying channels by its own sentence, so "no pattern" is the correct answer for DNS and the ICMP data area rather than a missing one; protocol switching is in scope but is not one of the eleven; and the air-gap, cache and library-records carriers have no network PDU at all. Then read the fidelity cards for carriers the lab only *describes* (VoIP/RTP, Wi-Fi / link layer, history channels, and the text/linguistic family, which links out to the sibling Ghost-Ink exhibit). Good moment to note that **ICMP and protocol hopping used to be on that list** and are now built — a described-only card is a backlog item, not a verdict. | `#atlas` |
-| 63–80 min | **Blind Detection Challenge**, distinct seeds per group; then compare tallies as a class. | `#challenge?seed=team-a`, `…team-b`, … |
+| 63–80 min | **Blind Detection Challenge**, distinct seeds per group; then compare tallies as a class. | `#detection-challenge?seed=team-a`, `…team-b`, … |
 | 80–86 min | **Active Warden Lab** — flip one normaliser at a time and predict the verdict before revealing it. Land the four results: storage channels die cleanly; the timing channel only degrades to a residual; the PCAW switch produces a third outcome shape, **rate-limited** — nothing is corrupted, the message still decodes perfectly, it just takes four times as long, and a bitrate cap is a budget for a patient sender rather than a barrier; and two carriers are structurally out of path. Then point at the observability column: several channels are closed *while their anomaly score falls*. | `#warden` |
 | 86–88 min | **Defensive Takeaways** — combine weak indicators, respect false positives, know your middleboxes, understand the limits. | `#defense` |
 | Optional / take-home | **Case Studies** — five publicly documented incidents mapped onto the modules that model their carriers, each naming the statistic in this lab that speaks to it and the `caveat` saying what that statistic would *not* have told you. Pairs well with the Atlas: not one of the five carriers has a pattern number, for exactly the reasons the Atlas scope callout gives — which is a useful jolt after an hour spent learning the catalog. Close on `CASE_GAPS` — timing, ordering and hopping have a large research literature and almost no incident record, which is a statement about capacity and reliability rather than about stealth. | `#cases` |
@@ -311,7 +311,7 @@ where they are assessed. Section links use the hash ids from the [appendix](#app
 | **Air-Gap Optical Channel** (`#physical`) | Explain that removing the network does not remove the carrier; apply a matched filter and see the √N processing gain; separate random noise (which averaging removes) from systematic drift (which it cannot); read a measured BER against the Shannon capacity of the same channel. | Noise-then-samples-per-bit demo; drift-at-zero-noise demo; exported lab notebook. |
 | **Shared-Cache Channel** (`#cache`) | Explain how two processes that cannot address each other still share the cache; describe Flush+Reload and Prime+Probe and why their polarities invert; recognise that a bimodal latency histogram is *normal* and that balance is the real indicator; connect a concrete channel back to the Shared-Resource Matrix. | Probe-protocol swap (polarity inverts); balance-vs-shape reading in Defender view. |
 | **Detection Console** (`#detection`) | Read named, cited detector metrics across channels; explain why detection is probabilistic (what fired, why, what else could cause it). | Guided reading; quiz `detection-probabilistic`. |
-| **Detection Challenge** (`#challenge`) | Make a clean/suspicious/covert call from **observables alone**; name the indicator to investigate; weigh false positives against misses. | Scored blind challenge — [Rubric 1](#rubric-1--blind-detection-challenge). |
+| **Detection Challenge** (`#detection-challenge`) | Make a clean/suspicious/covert call from **observables alone**; name the indicator to investigate; weigh false positives against misses. | Scored blind challenge — [Rubric 1](#rubric-1--blind-detection-challenge). |
 | **Detector Validation Lab** (`#validation`) | Read a ROC curve, AUC, and a confusion matrix for a detector; explain why a perfect AUC can coexist with a 29% false-positive rate, and what each measure actually asks; explain why an anomaly score is not a probability of a covert channel; distinguish a *structural* feature that survives distribution shift from a *correlational* one that does not. | Threshold-comparison exercise (FPR/FNR at 34 vs 67); the "should you alert on this?" prompt; reflection prompt on measurement. |
 | **Active Warden Lab** (`#warden`) | Distinguish **detection** from **disruption**; predict which channels a normaliser closes, which it only degrades, and which it merely **throttles**; explain why a rate limit is a different kind of outcome from a residual and must not be scored as a close; read a residual channel as Shannon capacity rather than surviving goodput; name the channels a network warden cannot reach and say why. | Predict-then-flip exercise (one switch at a time); silent-kill discussion; reflection prompt on defence-in-depth. |
 | **Compare Channels** (`#compare`) | Compare channels by teaching value, reliability, and what a defender looks for — never by stealth. | Discussion; reflection prompt on trade-offs. |
@@ -400,7 +400,7 @@ Overview callout "Covert channel ≠ encryption ≠ tunnelling."
 **2. "Regular / metronomic timing proves a covert timing channel."**
 *Why it's wrong:* regularity is a **clue**, not a verdict. Plenty of benign systems beacon on a timer
 — health-check pollers, scheduled jobs, keepalives.
-*Correction move:* in the Detection Challenge (`#challenge`), the *health-check poller* case is a
+*Correction move:* in the Detection Challenge (`#detection-challenge`), the *health-check poller* case is a
 regular-but-clean trap. Have students commit a call, then reveal — the note literally reads "regular
 does not mean covert."
 
@@ -590,7 +590,7 @@ If you find a security concern with the exhibit itself, see [SECURITY.md](SECURI
 | Channels | Air-Gap Optical Channel | `physical` |
 | Channels | Shared-Cache Channel | `cache` |
 | Analysis | Detection Console | `detection` |
-| Analysis | Detection Challenge | `challenge` |
+| Analysis | Detection Challenge | `detection-challenge` |
 | Analysis | Detector Validation Lab | `validation` |
 | Analysis | Active Warden Lab | `warden` |
 | Analysis | Compare Channels | `compare` |
@@ -616,7 +616,7 @@ If you find a security concern with the exhibit itself, see [SECURITY.md](SECURI
 - Three groups, three storage runs:
   `…/#storage?seed=team-a` · `…/#storage?seed=team-b` · `…/#storage?seed=team-c`
 - A blind challenge set unique to your section:
-  `…/#challenge?seed=fall2026-sec2`
+  `…/#detection-challenge?seed=fall2026-sec2`
 
 **Lab notebook** — available on the nine channel sections that carry the trade-off instrument
 (`dns`, `icmp`, `timing`, `storage`, `ordering`, `http`, `hopping`, `physical`, `cache`) under

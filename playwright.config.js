@@ -3,13 +3,8 @@ import { defineConfig } from '@playwright/test';
 /**
  * The browser gate.
  *
- * This lab has no build step, so there is nothing for `vite preview` to serve
- * the way the rest of the fleet does it. The web server here is the same
- * `python3 -m http.server` that `npm run serve` runs, pointed at the repository
- * root — which is byte-for-byte what GitHub Pages publishes. That matters more
- * than usual: index.html allows its one inline script by sha256 hash, so the
- * bytes the browser hashes have to be the bytes in git, with no bundler in
- * between rewriting them.
+ * The browser gate serves the production Vite build, including the self-hosted
+ * worker, Pyodide assets and Python-kit ZIP under the Pages project base.
  *
  * `retries: 0`, unlike the fleet's `retries: 1` in CI. The exhibit is a seeded,
  * fully offline simulation — nothing here is allowed to be flaky, and a retry
@@ -23,12 +18,13 @@ export default defineConfig({
   retries: 0,
   reporter: 'list',
   webServer: {
-    command: 'python3 -m http.server 4173 --bind 127.0.0.1',
-    url: 'http://127.0.0.1:4173/index.html',
+    command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 4606 --strictPort',
+    url: 'http://127.0.0.1:4606/crypto-lab-covert-channel-studio/',
     reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
   },
   use: {
-    baseURL: 'http://127.0.0.1:4173/',
+    baseURL: 'http://127.0.0.1:4606',
     // index.html pins dark as the only theme; scan what visitors actually get.
     colorScheme: 'dark',
   },

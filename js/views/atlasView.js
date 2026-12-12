@@ -111,7 +111,7 @@ function carrierCard(c, isBuilt) {
 
 /** Described-only carriers keep their safety mark; some also point at a sibling
  *  exhibit that covers the family properly. The outbound link is a plain anchor
- *  — no fetch, so it stays within the page's connect-src 'none' policy. */
+ *  — no fetch, so it stays within the page's same-origin-only connection policy. */
 function conceptFooter(c) {
   const mark = span({ class: 'atlas-conceptmark', text: 'Concept only — nothing here is sent or executed' });
   if (!c.deepDive) return mark;

@@ -451,7 +451,7 @@
 /* ---- Packet cards (retired) -----------------------------------------------
    The `.packet` / `.packet-head` / `.packet-field` / `.packet-bit` block that
    used to live here styled markup no view builds any more — verified by
-   collecting every class name rendered by all 24 sections in both view modes.
+   collecting every class name rendered by all 24 original sections in both view modes.
    Recorded rather than silently deleted because it also carried a
    `content: "DROPPED"` pseudo-element, which reads exactly like the live
    `.sim-note::before` case and would otherwise cost the next audit a 1.3.1 fix

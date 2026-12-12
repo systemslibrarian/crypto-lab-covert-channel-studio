@@ -51,6 +51,38 @@
   align-items: start;
 }
 
+.challenge-callout {
+  display: block;
+  max-width: var(--maxw);
+  margin: var(--sp-3) auto 0;
+  padding: var(--sp-2) var(--sp-5);
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, var(--border));
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface-0));
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: none;
+}
+.challenge-callout:hover { border-color: var(--accent); text-decoration: underline; }
+
+.lecture-reading-host {
+  max-width: min(1120px, calc(100% - 2 * var(--sp-5)));
+  margin: 0 auto var(--sp-7);
+  padding: var(--sp-6);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+}
+.lecture-reading-host h2 { margin-bottom: var(--sp-2); }
+.lecture-reading-host > p { max-width: 72ch; }
+.reading-list { display: grid; gap: var(--sp-4); margin-top: var(--sp-4); }
+.reading-list li { padding-left: var(--sp-2); }
+.reading-list a { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 2px; }
+.reading-refs { color: var(--text); font-weight: 700; }
+.reading-why { margin-top: var(--sp-1); font-size: var(--fs-sm); }
+
+.student-workspace-host { max-width: 1180px; }
+
 /* ---- Sidebar nav ---------------------------------------------------------- */
 .sidebar {
   position: sticky;
@@ -191,6 +223,8 @@
   .app-header { position: static; }
 
   .app-body { grid-template-columns: 1fr; }
+  .challenge-callout { margin-inline: var(--sp-4); }
+  .lecture-reading-host { max-width: calc(100% - 2 * var(--sp-4)); padding: var(--sp-4); }
 
   /* The desktop nav is four vertical columns. Laying those columns out
      side-by-side and panning them horizontally (the old `overflow-x: auto` +

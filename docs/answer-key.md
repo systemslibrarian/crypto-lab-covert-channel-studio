@@ -145,9 +145,10 @@ by **combining** them (Lesson 2), and the discriminating signals are the **conte
 character divergence), not raw **volume**.
 
 **Task — Describe the capacity ↔ observability tension for this channel.**
-*Model answer:* Packing more data per query means longer, denser, more random-looking labels — which is exactly
-what a monitor measures. Higher capacity directly raises observability. You cannot push more bits per query
-without enlarging the statistical footprint (Lesson 5).
+*Model answer:* In this toy DNS encoder and its declared detector, packing more data per query means longer,
+denser, more random-looking labels — exactly the signals the monitor measures. Under those fixed settings,
+raising per-query capacity raises the displayed observability score; this is not a claim about every carrier
+or detector (Lesson 5).
 
 ### Reflection
 
@@ -552,7 +553,7 @@ subtle **without** being undetectable (Lesson 5), and why the defender's job is 
 
 ## Detection Challenge — the blind exercise (deep dive)
 
-Reproduce a specific set: `#challenge?seed=crypto-lab`. The seed fixes the case set deterministically, so every
+Reproduce a specific set: `#detection-challenge?seed=crypto-lab`. The seed fixes the case set deterministically, so every
 student who uses the same seed sees the same cases and you can grade a shared answer sheet.
 
 ### How the exercise scores a call
@@ -698,7 +699,7 @@ When a student picks one, the remediation is Lesson 5.
 
 - **Reproduce any state:** `#<section>?seed=<seed>&mode=<sender|defender>`. Examples:
   `#dns?seed=crypto-lab&mode=defender`, `#timing?seed=crypto-lab&mode=defender`,
-  `#challenge?seed=crypto-lab`.
+  `#detection-challenge?seed=crypto-lab`.
 - **Grade against the student's own run:** have them export the section's **lab notebook** (Markdown) — it
   records the link, seed, settings, decoded result, capacity/BER/observability, and the detector methods that
   fired. It is the ground truth for any answer that cites a measured number.

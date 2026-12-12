@@ -20,7 +20,7 @@
  * `.notebook-md` — a genuinely unreachable scroller — passed CI, and nothing
  * asserted anything about focus, so four self-destroying buttons were invisible
  * to a suite that ran on every commit. (6) closes the third: the gate rendered
- * the 24 section views and nothing else, so the header and the navigation — the
+ * the 24 original section views and nothing else, so the header and the navigation — the
  * two components every visitor uses — were measured by no gate at all.
  */
 import { test } from 'node:test';
@@ -236,7 +236,7 @@ test('a11y: the focus gate itself catches a self-destroying button', () => {
 });
 
 /* ---- 6: the app chrome ------------------------------------------------------
- * The 24 section views are only the middle of the page. The header's global
+ * The 24 original section views are only the middle of the page. The header's global
  * controls, the sidebar's 24 links and the footer are built by
  * js/views/chromeView.js and were, until this test, measured by nothing — which
  * is the systemic reason a colour-only current-page indicator survived a full

@@ -21,20 +21,24 @@ not "the most channels."
 
 ## Development
 
-No build step and no runtime dependencies — it is vanilla ES modules served as static files.
+The application remains vanilla ES modules, but Vite builds the production Pages bundle and self-hosted Python runtime.
 
 ```bash
 git clone https://github.com/systemslibrarian/crypto-lab-covert-channel-studio.git
 cd crypto-lab-covert-channel-studio
-python3 -m http.server 8080   # or: npm run serve   — then open http://localhost:8080
-npm test                       # or: node --test     — the full deterministic suite
+npm install
+npm run serve
+npm test
+npm run test:python
+npm run build
+npm run test:a11y
 ```
 
 `file://` will not work (ES modules need http(s)).
 
 ## What CI enforces
 
-Every push runs `node --test`. Your change should keep the suite green. The suite includes:
+Every push runs the Node suite, Python kit, production build and browser gate. Your change should keep all of them green. The suite includes:
 
 - **Logic + known-answer tests** for the utilities, channels, detectors, and the published
   statistical methods (`test/methods.test.js`, `test/validation.test.js`). If you add or change a
@@ -45,14 +49,14 @@ Every push runs `node --test`. Your change should keep the suite green. The suit
 
 ## Code conventions
 
-- **No dependencies.** Standard library / browser APIs only. Vendor nothing unless discussed.
+- **Keep dependencies pinned and minimal.** The shared Challenge package uses an immutable Git SHA and packages its exact Python runtime through Vite.
 - **Keep simulation logic DOM-free.** `js/channels`, `js/detectors`, `js/analysis`, and `js/utils`
   must run under Node with no DOM so they stay unit-testable; only `js/views` touches the DOM.
 - **Determinism.** All randomness goes through the seeded PRNG (`js/utils/seededRandom.js`). Do
   not use `Date.now()` or `Math.random()` in simulation or detector code.
-- **Security hygiene.** No `innerHTML` with dynamic data (build DOM with `views/dom.js`), no `eval`,
-  no inline event handlers or inline styles in HTML, no external network requests. The strict CSP
-  must keep passing.
+- **Security hygiene.** No `innerHTML` with dynamic data (build DOM with `views/dom.js`), no
+  inline event handlers or external runtime origins. Dynamic Python execution stays in the
+  shared opaque-origin worker and its CSP tests must keep passing.
 - **Honesty over polish.** Detectors are *educational indicators, not verdicts*. Every detector
   observation states what was observed, why it may matter, and what else could cause it. Do not
   tune a detector to look good on the Validation Lab benchmark; report the honest result.

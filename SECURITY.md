@@ -44,27 +44,29 @@ Its attack surface is deliberately minimal:
   theme pin writes `theme=dark` to `localStorage` on load, to overwrite any `light` a
   visitor kept from the retired theme toggle. It is a display preference, it is the only
   write the page makes, and `test/csp.test.js` asserts that it stays the only one.
-- **Strict Content-Security-Policy** delivered via a `<meta http-equiv>` tag, restricting
-  scripts, styles, and connections to the site's own origin (`connect-src 'none'`, no
-  `unsafe-inline`/`eval`). One inline script exists — the theme pin — and it is permitted by
-  its **sha256 hash** rather than by relaxing the policy, so no other inline script can run.
-  That hash is a silent failure mode: edit the script by a single byte and the browser
-  refuses to execute it while the page still loads and every other test still passes.
-  `test/csp.test.js` therefore recomputes the hash from the file on every run, and also
-  fails if an inline `on*=` handler appears, since a hash cannot authorise one. Note a documented limitation: a `<meta>` CSP cannot enforce
+- **Content-Security-Policy** delivered via a `<meta http-equiv>` tag restricts
+  downloads to the site's own origin and workers to same-origin or blob URLs. The shared
+  Python runner uses an opaque-origin `srcdoc` frame, so the inherited outer policy permits
+  its inline bootstrap, blob worker, Pyodide eval and WebAssembly compilation. Inside that
+  frame, a second stricter CSP sets `connect-src 'none'`; the page fetches the exact pinned,
+  self-hosted runtime bytes and passes them into the sandbox. `test/csp.test.js` pins this
+  boundary, forbids remote script/runtime origins and fails on inline `on*=` handlers.
+  Note a documented limitation: a `<meta>` CSP cannot enforce
   `frame-ancestors` (it requires a real HTTP response header, which static GitHub Pages
   hosting does not let us set), so that directive is intentionally omitted rather than listed
   and silently ignored. The page has no login, payment, or state-changing actions, so
   clickjacking risk is negligible; a deployment that needs framing protection should serve the
   CSP as an HTTP header from infrastructure that permits custom headers.
-- **No `eval` or dynamic script execution.** No `eval()`, no `new Function()`, no
-  string-based timers, no runtime script injection.
+- **Dynamic execution is isolated.** The application does not evaluate page content.
+  Student Python and Pyodide execute only in the opaque-origin worker described above,
+  with an external deadline that terminates and recreates the worker on timeout.
 - **No inline event handlers.** All event wiring uses `addEventListener` in ES modules.
 - **Safe rendering of user-supplied text.** Anything a visitor types (messages to encode,
   quiz answers, etc.) is rendered via `textContent` and programmatic DOM construction —
   never via unsafe `innerHTML`.
-- **No third-party dependencies.** The site has no package dependencies to audit or keep
-  patched; everything it runs is part of this repository.
+- **Pinned runtime dependencies.** The shared Challenge component is pinned to an immutable
+  Git commit and identifies release `2026.12.10.1`; Pyodide is pinned at `314.0.8` and its
+  assets are included in the Vite build rather than loaded from a CDN.
 
 ## Responsible use
 

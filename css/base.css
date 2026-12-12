@@ -45,6 +45,8 @@
   /* Brand accents */
   --accent:        #2dd4bf;   /* teal — primary signal */
   --accent-deep:   #14b8a6;
+  --accent-hover:  #6ee7d8;
+  --accent-ink:    #071713;
   --accent-2:      #60a5fa;   /* blue — secondary / receiver */
   --accent-2-deep: #3b82f6;
 
@@ -54,6 +56,15 @@
   --danger:        #f87171;   /* high anomaly / errors */
   --warn:          #fbbf24;   /* moderate anomaly */
   --ok:            #34d399;   /* low anomaly / clean */
+  --ok-bg:         #10291f;
+  --ok-ink:        #c9f8df;
+  --warning:       #fbbf24;
+  --warning-bg:    #302510;
+  --alarm:         #f87171;
+  --alarm-bg:      #321815;
+  --alarm-ink:     #ffd9d5;
+  --neutral:       #a8b8c8;
+  --neutral-bg:    #1a2330;
   --info:          #818cf8;
 
   /* Bit palette (do not rely on colour alone — always pair with a glyph) */
@@ -165,6 +176,15 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   min-height: 100vh;
+}
+
+.student-workspace {
+  --bg-raised: var(--surface-1);
+  --surface: var(--surface-1);
+  --text-muted: var(--text-faint);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
 }
 
 /* Subtle grid backdrop — decorative only */

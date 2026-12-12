@@ -16,14 +16,14 @@ import { generateChallengeSet, scoreCall, INDICATORS } from '../analysis/challen
 let nonce = 0;
 let answers = {}; // caseId -> { call, indicator }
 
-export function renderChallengeView(state) {
+export function renderDetectionChallengeView(state) {
   const tally = div({ class: 'challenge-tally' });
   const listArea = div({ class: 'challenge-list' });
   const status = statusRegion();
   let currentSet = [];
   let cur = state;
 
-  const node = el('section', { class: 'section', id: 'sec-challenge' },
+  const node = el('section', { class: 'section', id: 'sec-detection-challenge' },
     status.node,
     sectionHeader({
       title: 'Detection Challenge', eyebrow: 'Analysis',
