@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test:python": "python3 -m unittest discover -s python/tests -v",
+    "test:student-mutations": "node mutations/check-student-challenge.mjs",
     "test:a11y": "playwright test",
     "serve": "vite"
   },

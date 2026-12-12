@@ -43,6 +43,11 @@ test('threshold 34 has exact balanced success 0.9 and the constant control is 0.
 });
 
 test('oracle is one-shot, immutable, typed and fail-closed', async () => {
+  const malformedValues = [0, 0];
+  const malformed = createTimingChallenge({ randomUint32: () => malformedValues.shift() });
+  await assert.rejects(malformed.oracles.sample(1), /Call sample\(None\)/);
+  await assert.rejects(malformed.oracles.sample(null), /Call sample\(None\)/);
+
   const values = [1, 0];
   const game = createTimingChallenge({ randomUint32: () => values.shift() });
   const view = await game.oracles.sample(null);
@@ -56,4 +61,18 @@ test('oracle is one-shot, immutable, typed and fail-closed', async () => {
   const closed = createTimingChallenge({ randomUint32: () => closedValues.shift() });
   assert.equal((await closed.finish(0)).won, true);
   await assert.rejects(closed.oracles.sample(null), /already closed/);
+});
+
+test('checker and rendered title agree for correct and incorrect answers', async () => {
+  const correctValues = [0, 0];
+  const correct = createTimingChallenge({ randomUint32: () => correctValues.shift() });
+  const accepted = await correct.finish(0);
+  assert.equal(accepted.won, true);
+  assert.equal(accepted.title, 'Correct timing class');
+
+  const wrongValues = [1, 0];
+  const wrong = createTimingChallenge({ randomUint32: () => wrongValues.shift() });
+  const rejected = await wrong.finish(0);
+  assert.equal(rejected.won, false);
+  assert.equal(rejected.title, 'Incorrect timing class');
 });

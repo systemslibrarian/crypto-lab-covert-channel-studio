@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "generatedUtc": "2026-12-12T08:32:01.903Z",
+  "baselineCommit": "f20bdaa6b50b2908affe5c2698d30e257f1c73b8",
+  "baseline": {
+    "command": "npm run build",
+    "status": 0,
+    "output": "\n> covert-channel-studio@1.6.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 109 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json                   0.11 kB │ gzip:     0.11 kB\ndist/404.html                                    2.64 kB │ gzip:     1.45 kB\ndist/index.html                                  3.45 kB │ gzip:     1.53 kB\ndist/assets/sample-cover-image-BC_EAfsq.png     12.84 kB\ndist/pyodide/pyodide.mjs                        17.72 kB\ndist/covert-channel-studio-python-kit.zip       20.60 kB\ndist/pyodide/pyodide.asm.mjs                 1,250.25 kB\ndist/pyodide/python_stdlib.zip               2,545.55 kB\ndist/pyodide/pyodide.asm.wasm                9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-DgiQZDlO.css                  74.24 kB │ gzip:    13.95 kB\ndist/assets/runtime-B1ZH_GaV.js                 26.34 kB │ gzip:     9.43 kB │ map:    34.57 kB\ndist/assets/index-CI-JhFv3.js                  471.35 kB │ gzip:   159.72 kB │ map: 1,235.96 kB\n\n✓ built in 190ms\n",
+    "entry": "index-CI-JhFv3.js",
+    "sha256": "5ce9481934934f92359d215f2e824c5fe3f12ddd45563387d43b0a789e50c57e"
+  },
+  "mutations": [
+    {
+      "id": "invert-win-check",
+      "from": "won: guess === bit,",
+      "to": "won: guess !== bit,",
+      "owner": "checker and rendered title agree for correct and incorrect answers",
+      "source": "js/challenge/timing-game.js",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> covert-channel-studio@1.6.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 109 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json                   0.11 kB │ gzip:     0.11 kB\ndist/404.html                                    2.64 kB │ gzip:     1.45 kB\ndist/index.html                                  3.45 kB │ gzip:     1.53 kB\ndist/assets/sample-cover-image-BC_EAfsq.png     12.84 kB\ndist/pyodide/pyodide.mjs                        17.72 kB\ndist/covert-channel-studio-python-kit.zip       20.60 kB\ndist/pyodide/pyodide.asm.mjs                 1,250.25 kB\ndist/pyodide/python_stdlib.zip               2,545.55 kB\ndist/pyodide/pyodide.asm.wasm                9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-DgiQZDlO.css                  74.24 kB │ gzip:    13.95 kB\ndist/assets/runtime-C_Q3eyso.js                 26.34 kB │ gzip:     9.42 kB │ map:    34.57 kB\ndist/assets/index-BDAlPhUd.js                  471.35 kB │ gzip:   159.72 kB │ map: 1,235.96 kB\n\n✓ built in 186ms\n",
+        "entry": "index-BDAlPhUd.js",
+        "sha256": "c812ea14102c89d81af469146187cf72d61ffb0918cd4f4a646edbf09779f43c"
+      },
+      "test": {
+        "command": "node --test test/student-challenge.test.js",
+        "status": 1,
+        "output": "✔ browser oracle independently reproduces every shared browser/Python fixture (3.29775ms)\n✔ equal windows remove the trivial trace-length class leak (1.062458ms)\n✔ threshold 34 has exact balanced success 0.9 and the constant control is 0.5 (2.910125ms)\n✖ oracle is one-shot, immutable, typed and fail-closed (0.973541ms)\n✖ checker and rendered title agree for correct and incorrect answers (0.1025ms)\nℹ tests 5\nℹ suites 0\nℹ pass 3\nℹ fail 2\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 57.662709\n\n✖ failing tests:\n\ntest at test/student-challenge.test.js:45:1\n✖ oracle is one-shot, immutable, typed and fail-closed (0.973541ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (file:///Users/gmcas/repos/crypto-lab-covert-channel-studio/test/student-challenge.test.js:62:10)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test/student-challenge.test.js:66:1\n✖ checker and rendered title agree for correct and incorrect answers (0.1025ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (file:///Users/gmcas/repos/crypto-lab-covert-channel-studio/test/student-challenge.test.js:70:10)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> covert-channel-studio@1.6.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 109 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json                   0.11 kB │ gzip:     0.11 kB\ndist/404.html                                    2.64 kB │ gzip:     1.45 kB\ndist/index.html                                  3.45 kB │ gzip:     1.53 kB\ndist/assets/sample-cover-image-BC_EAfsq.png     12.84 kB\ndist/pyodide/pyodide.mjs                        17.72 kB\ndist/covert-channel-studio-python-kit.zip       20.60 kB\ndist/pyodide/pyodide.asm.mjs                 1,250.25 kB\ndist/pyodide/python_stdlib.zip               2,545.55 kB\ndist/pyodide/pyodide.asm.wasm                9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-DgiQZDlO.css                  74.24 kB │ gzip:    13.95 kB\ndist/assets/runtime-B1ZH_GaV.js                 26.34 kB │ gzip:     9.43 kB │ map:    34.57 kB\ndist/assets/index-CI-JhFv3.js                  471.35 kB │ gzip:   159.72 kB │ map: 1,235.96 kB\n\n✓ built in 164ms\n",
+        "entry": "index-CI-JhFv3.js",
+        "sha256": "5ce9481934934f92359d215f2e824c5fe3f12ddd45563387d43b0a789e50c57e"
+      },
+      "restoredTest": {
+        "command": "node --test test/student-challenge.test.js",
+        "status": 0,
+        "output": "✔ browser oracle independently reproduces every shared browser/Python fixture (3.056458ms)\n✔ equal windows remove the trivial trace-length class leak (1.125375ms)\n✔ threshold 34 has exact balanced success 0.9 and the constant control is 0.5 (2.947375ms)\n✔ oracle is one-shot, immutable, typed and fail-closed (0.395375ms)\n✔ checker and rendered title agree for correct and incorrect answers (0.079416ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 55.585708\n"
+      }
+    },
+    {
+      "id": "invert-result-title-check",
+      "from": "title: guess === bit ? 'Correct timing class' : 'Incorrect timing class',",
+      "to": "title: guess !== bit ? 'Correct timing class' : 'Incorrect timing class',",
+      "owner": "checker and rendered title agree for correct and incorrect answers",
+      "source": "js/challenge/timing-game.js",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> covert-channel-studio@1.6.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 109 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json                   0.11 kB │ gzip:     0.11 kB\ndist/404.html                                    2.64 kB │ gzip:     1.45 kB\ndist/index.html                                  3.45 kB │ gzip:     1.53 kB\ndist/assets/sample-cover-image-BC_EAfsq.png     12.84 kB\ndist/pyodide/pyodide.mjs                        17.72 kB\ndist/covert-channel-studio-python-kit.zip       20.60 kB\ndist/pyodide/pyodide.asm.mjs                 1,250.25 kB\ndist/pyodide/python_stdlib.zip               2,545.55 kB\ndist/pyodide/pyodide.asm.wasm                9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-DgiQZDlO.css                  74.24 kB │ gzip:    13.95 kB\ndist/assets/runtime-BVLQv9UN.js                 26.34 kB │ gzip:     9.43 kB │ map:    34.57 kB\ndist/assets/index-DpEBtH8O.js                  471.35 kB │ gzip:   159.72 kB │ map: 1,235.96 kB\n\n✓ built in 173ms\n",
+        "entry": "index-DpEBtH8O.js",
+        "sha256": "222f08bcab93e86c5ea0b5f456caa3a1efa4529fadc9e0d8b97dc99885e7d44f"
+      },
+      "test": {
+        "command": "node --test test/student-challenge.test.js",
+        "status": 1,
+        "output": "✔ browser oracle independently reproduces every shared browser/Python fixture (2.973375ms)\n✔ equal windows remove the trivial trace-length class leak (1.056625ms)\n✔ threshold 34 has exact balanced success 0.9 and the constant control is 0.5 (2.930875ms)\n✔ oracle is one-shot, immutable, typed and fail-closed (0.376916ms)\n✖ checker and rendered title agree for correct and incorrect answers (0.382959ms)\nℹ tests 5\nℹ suites 0\nℹ pass 4\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 56.981959\n\n✖ failing tests:\n\ntest at test/student-challenge.test.js:66:1\n✖ checker and rendered title agree for correct and incorrect answers (0.382959ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + 'Incorrect timing class'\n  - 'Correct timing class'\n  \n      at TestContext.<anonymous> (file:///Users/gmcas/repos/crypto-lab-covert-channel-studio/test/student-challenge.test.js:71:10)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'Incorrect timing class',\n    expected: 'Correct timing class',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> covert-channel-studio@1.6.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 109 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json                   0.11 kB │ gzip:     0.11 kB\ndist/404.html                                    2.64 kB │ gzip:     1.45 kB\ndist/index.html                                  3.45 kB │ gzip:     1.53 kB\ndist/assets/sample-cover-image-BC_EAfsq.png     12.84 kB\ndist/pyodide/pyodide.mjs                        17.72 kB\ndist/covert-channel-studio-python-kit.zip       20.60 kB\ndist/pyodide/pyodide.asm.mjs                 1,250.25 kB\ndist/pyodide/python_stdlib.zip               2,545.55 kB\ndist/pyodide/pyodide.asm.wasm                9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-DgiQZDlO.css                  74.24 kB │ gzip:    13.95 kB\ndist/assets/runtime-B1ZH_GaV.js                 26.34 kB │ gzip:     9.43 kB │ map:    34.57 kB\ndist/assets/index-CI-JhFv3.js                  471.35 kB │ gzip:   159.72 kB │ map: 1,235.96 kB\n\n✓ built in 160ms\n",
+        "entry": "index-CI-JhFv3.js",
+        "sha256": "5ce9481934934f92359d215f2e824c5fe3f12ddd45563387d43b0a789e50c57e"
+      },
+      "restoredTest": {
+        "command": "node --test test/student-challenge.test.js",
+        "status": 0,
+        "output": "✔ browser oracle independently reproduces every shared browser/Python fixture (3.033125ms)\n✔ equal windows remove the trivial trace-length class leak (1.114ms)\n✔ threshold 34 has exact balanced success 0.9 and the constant control is 0.5 (2.831167ms)\n✔ oracle is one-shot, immutable, typed and fail-closed (0.377708ms)\n✔ checker and rendered title agree for correct and incorrect answers (0.082ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 57.239625\n"
+      }
+    },
+    {
+      "id": "reject-valid-result-type",
+      "from": "if (raw === 0 || raw === 1) return raw;",
+      "to": "if (raw === 0 && raw === 1) return raw;",
+      "owner": "oracle is one-shot, immutable, typed and fail-closed",
+      "source": "js/challenge/timing-game.js",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> covert-channel-studio@1.6.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 109 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json                   0.11 kB │ gzip:     0.11 kB\ndist/404.html                                    2.64 kB │ gzip:     1.45 kB\ndist/index.html                                  3.45 kB │ gzip:     1.53 kB\ndist/assets/sample-cover-image-BC_EAfsq.png     12.84 kB\ndist/pyodide/pyodide.mjs                        17.72 kB\ndist/covert-channel-studio-python-kit.zip       20.60 kB\ndist/pyodide/pyodide.asm.mjs                 1,250.25 kB\ndist/pyodide/python_stdlib.zip               2,545.55 kB\ndist/pyodide/pyodide.asm.wasm                9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-DgiQZDlO.css                  74.24 kB │ gzip:    13.95 kB\ndist/assets/runtime-Clu6_i_F.js                 26.34 kB │ gzip:     9.43 kB │ map:    34.57 kB\ndist/assets/index-CKQ6h6H9.js                  471.35 kB │ gzip:   159.72 kB │ map: 1,235.96 kB\n\n✓ built in 170ms\n",
+        "entry": "index-CKQ6h6H9.js",
+        "sha256": "6aa7c45c97e3f79c03cb394ca68f6e829c9f4eab85fa23c18d15d3f78d8e4eff"
+      },
+      "test": {
+        "command": "node --test test/student-challenge.test.js",
+        "status": 1,
+        "output": "✔ browser oracle independently reproduces every shared browser/Python fixture (3.099041ms)\n✔ equal windows remove the trivial trace-length class leak (1.063417ms)\n✔ threshold 34 has exact balanced success 0.9 and the constant control is 0.5 (2.944208ms)\n✖ oracle is one-shot, immutable, typed and fail-closed (0.415584ms)\n✖ checker and rendered title agree for correct and incorrect answers (0.075625ms)\nℹ tests 5\nℹ suites 0\nℹ pass 3\nℹ fail 2\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 56.52225\n\n✖ failing tests:\n\ntest at test/student-challenge.test.js:45:1\n✖ oracle is one-shot, immutable, typed and fail-closed (0.415584ms)\n  TypeError [Error]: adversary(oracle) must return the integer 0 or 1.\n      at readGuess (file:///Users/gmcas/repos/crypto-lab-covert-channel-studio/js/challenge/timing-game.js:64:9)\n      at Object.finish (file:///Users/gmcas/repos/crypto-lab-covert-channel-studio/js/challenge/timing-game.js:104:21)\n      at TestContext.<anonymous> (file:///Users/gmcas/repos/crypto-lab-covert-channel-studio/test/student-challenge.test.js:62:30)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)\n\ntest at test/student-challenge.test.js:66:1\n✖ checker and rendered title agree for correct and incorrect answers (0.075625ms)\n  TypeError [Error]: adversary(oracle) must return the integer 0 or 1.\n      at readGuess (file:///Users/gmcas/repos/crypto-lab-covert-channel-studio/js/challenge/timing-game.js:64:9)\n      at Object.finish (file:///Users/gmcas/repos/crypto-lab-covert-channel-studio/js/challenge/timing-game.js:104:21)\n      at TestContext.<anonymous> (file:///Users/gmcas/repos/crypto-lab-covert-channel-studio/test/student-challenge.test.js:69:34)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> covert-channel-studio@1.6.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 109 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json                   0.11 kB │ gzip:     0.11 kB\ndist/404.html                                    2.64 kB │ gzip:     1.45 kB\ndist/index.html                                  3.45 kB │ gzip:     1.53 kB\ndist/assets/sample-cover-image-BC_EAfsq.png     12.84 kB\ndist/pyodide/pyodide.mjs                        17.72 kB\ndist/covert-channel-studio-python-kit.zip       20.60 kB\ndist/pyodide/pyodide.asm.mjs                 1,250.25 kB\ndist/pyodide/python_stdlib.zip               2,545.55 kB\ndist/pyodide/pyodide.asm.wasm                9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-DgiQZDlO.css                  74.24 kB │ gzip:    13.95 kB\ndist/assets/runtime-B1ZH_GaV.js                 26.34 kB │ gzip:     9.43 kB │ map:    34.57 kB\ndist/assets/index-CI-JhFv3.js                  471.35 kB │ gzip:   159.72 kB │ map: 1,235.96 kB\n\n✓ built in 172ms\n",
+        "entry": "index-CI-JhFv3.js",
+        "sha256": "5ce9481934934f92359d215f2e824c5fe3f12ddd45563387d43b0a789e50c57e"
+      },
+      "restoredTest": {
+        "command": "node --test test/student-challenge.test.js",
+        "status": 0,
+        "output": "✔ browser oracle independently reproduces every shared browser/Python fixture (2.994667ms)\n✔ equal windows remove the trivial trace-length class leak (1.07075ms)\n✔ threshold 34 has exact balanced success 0.9 and the constant control is 0.5 (2.962292ms)\n✔ oracle is one-shot, immutable, typed and fail-closed (0.380583ms)\n✔ checker and rendered title agree for correct and incorrect answers (0.081708ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 55.762125\n"
+      }
+    },
+    {
+      "id": "invert-sample-argument-guard",
+      "from": "if (argument !== null) return fail(new TypeError('Call sample(None).'));",
+      "to": "if (argument === null) return fail(new TypeError('Call sample(None).'));",
+      "owner": "oracle is one-shot, immutable, typed and fail-closed",
+      "source": "js/challenge/timing-game.js",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> covert-channel-studio@1.6.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 109 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json                   0.11 kB │ gzip:     0.11 kB\ndist/404.html                                    2.64 kB │ gzip:     1.45 kB\ndist/index.html                                  3.45 kB │ gzip:     1.53 kB\ndist/assets/sample-cover-image-BC_EAfsq.png     12.84 kB\ndist/pyodide/pyodide.mjs                        17.72 kB\ndist/covert-channel-studio-python-kit.zip       20.60 kB\ndist/pyodide/pyodide.asm.mjs                 1,250.25 kB\ndist/pyodide/python_stdlib.zip               2,545.55 kB\ndist/pyodide/pyodide.asm.wasm                9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-DgiQZDlO.css                  74.24 kB │ gzip:    13.95 kB\ndist/assets/runtime-BupzsYlc.js                 26.34 kB │ gzip:     9.43 kB │ map:    34.57 kB\ndist/assets/index-By35KmV3.js                  471.35 kB │ gzip:   159.72 kB │ map: 1,235.96 kB\n\n✓ built in 170ms\n",
+        "entry": "index-By35KmV3.js",
+        "sha256": "eef23bd91bd57d0f92301a26a35ffdc80078d9fdee24c22ad00177be99616925"
+      },
+      "test": {
+        "command": "node --test test/student-challenge.test.js",
+        "status": 1,
+        "output": "✔ browser oracle independently reproduces every shared browser/Python fixture (2.999625ms)\n✔ equal windows remove the trivial trace-length class leak (1.069584ms)\n✔ threshold 34 has exact balanced success 0.9 and the constant control is 0.5 (2.894833ms)\n✖ oracle is one-shot, immutable, typed and fail-closed (0.410167ms)\n✔ checker and rendered title agree for correct and incorrect answers (0.106167ms)\nℹ tests 5\nℹ suites 0\nℹ pass 4\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 57.715584\n\n✖ failing tests:\n\ntest at test/student-challenge.test.js:45:1\n✖ oracle is one-shot, immutable, typed and fail-closed (0.410167ms)\n  AssertionError [ERR_ASSERTION]: Missing expected rejection.\n      at async TestContext.<anonymous> (file:///Users/gmcas/repos/crypto-lab-covert-channel-studio/test/student-challenge.test.js:48:3)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /Call sample\\(None\\)/,\n    operator: 'rejects',\n    diff: 'simple'\n  }\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> covert-channel-studio@1.6.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 109 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json                   0.11 kB │ gzip:     0.11 kB\ndist/404.html                                    2.64 kB │ gzip:     1.45 kB\ndist/index.html                                  3.45 kB │ gzip:     1.53 kB\ndist/assets/sample-cover-image-BC_EAfsq.png     12.84 kB\ndist/pyodide/pyodide.mjs                        17.72 kB\ndist/covert-channel-studio-python-kit.zip       20.60 kB\ndist/pyodide/pyodide.asm.mjs                 1,250.25 kB\ndist/pyodide/python_stdlib.zip               2,545.55 kB\ndist/pyodide/pyodide.asm.wasm                9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-DgiQZDlO.css                  74.24 kB │ gzip:    13.95 kB\ndist/assets/runtime-B1ZH_GaV.js                 26.34 kB │ gzip:     9.43 kB │ map:    34.57 kB\ndist/assets/index-CI-JhFv3.js                  471.35 kB │ gzip:   159.72 kB │ map: 1,235.96 kB\n\n✓ built in 163ms\n",
+        "entry": "index-CI-JhFv3.js",
+        "sha256": "5ce9481934934f92359d215f2e824c5fe3f12ddd45563387d43b0a789e50c57e"
+      },
+      "restoredTest": {
+        "command": "node --test test/student-challenge.test.js",
+        "status": 0,
+        "output": "✔ browser oracle independently reproduces every shared browser/Python fixture (3.060792ms)\n✔ equal windows remove the trivial trace-length class leak (1.072916ms)\n✔ threshold 34 has exact balanced success 0.9 and the constant control is 0.5 (3.128166ms)\n✔ oracle is one-shot, immutable, typed and fail-closed (0.4325ms)\n✔ checker and rendered title agree for correct and incorrect answers (0.090041ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 55.638667\n"
+      }
+    },
+    {
+      "id": "invert-one-query-budget",
+      "from": "if (sampled) return fail(new Error('This game allows one sample(None) call.'));",
+      "to": "if (!sampled) return fail(new Error('This game allows one sample(None) call.'));",
+      "owner": "oracle is one-shot, immutable, typed and fail-closed",
+      "source": "js/challenge/timing-game.js",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> covert-channel-studio@1.6.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 109 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json                   0.11 kB │ gzip:     0.11 kB\ndist/404.html                                    2.64 kB │ gzip:     1.45 kB\ndist/index.html                                  3.45 kB │ gzip:     1.53 kB\ndist/assets/sample-cover-image-BC_EAfsq.png     12.84 kB\ndist/pyodide/pyodide.mjs                        17.72 kB\ndist/covert-channel-studio-python-kit.zip       20.60 kB\ndist/pyodide/pyodide.asm.mjs                 1,250.25 kB\ndist/pyodide/python_stdlib.zip               2,545.55 kB\ndist/pyodide/pyodide.asm.wasm                9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-DgiQZDlO.css                  74.24 kB │ gzip:    13.95 kB\ndist/assets/runtime-Ccg846JZ.js                 26.34 kB │ gzip:     9.43 kB │ map:    34.57 kB\ndist/assets/index-CSYNVaGA.js                  471.35 kB │ gzip:   159.72 kB │ map: 1,235.96 kB\n\n✓ built in 164ms\n",
+        "entry": "index-CSYNVaGA.js",
+        "sha256": "42202866f3d036e8116b979b1d1d7d92f78cd48f52c921a918819334503105bf"
+      },
+      "test": {
+        "command": "node --test test/student-challenge.test.js",
+        "status": 1,
+        "output": "✔ browser oracle independently reproduces every shared browser/Python fixture (3.069625ms)\n✔ equal windows remove the trivial trace-length class leak (1.100416ms)\n✔ threshold 34 has exact balanced success 0.9 and the constant control is 0.5 (2.834666ms)\n✖ oracle is one-shot, immutable, typed and fail-closed (0.33275ms)\n✔ checker and rendered title agree for correct and incorrect answers (0.108417ms)\nℹ tests 5\nℹ suites 0\nℹ pass 4\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 56.708\n\n✖ failing tests:\n\ntest at test/student-challenge.test.js:45:1\n✖ oracle is one-shot, immutable, typed and fail-closed (0.33275ms)\n  Error: This game allows one sample(None) call.\n      at Object.sample (file:///Users/gmcas/repos/crypto-lab-covert-channel-studio/js/challenge/timing-game.js:91:35)\n      at TestContext.<anonymous> (file:///Users/gmcas/repos/crypto-lab-covert-channel-studio/test/student-challenge.test.js:53:35)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> covert-channel-studio@1.6.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 109 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json                   0.11 kB │ gzip:     0.11 kB\ndist/404.html                                    2.64 kB │ gzip:     1.45 kB\ndist/index.html                                  3.45 kB │ gzip:     1.53 kB\ndist/assets/sample-cover-image-BC_EAfsq.png     12.84 kB\ndist/pyodide/pyodide.mjs                        17.72 kB\ndist/covert-channel-studio-python-kit.zip       20.60 kB\ndist/pyodide/pyodide.asm.mjs                 1,250.25 kB\ndist/pyodide/python_stdlib.zip               2,545.55 kB\ndist/pyodide/pyodide.asm.wasm                9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-DgiQZDlO.css                  74.24 kB │ gzip:    13.95 kB\ndist/assets/runtime-B1ZH_GaV.js                 26.34 kB │ gzip:     9.43 kB │ map:    34.57 kB\ndist/assets/index-CI-JhFv3.js                  471.35 kB │ gzip:   159.72 kB │ map: 1,235.96 kB\n\n✓ built in 165ms\n",
+        "entry": "index-CI-JhFv3.js",
+        "sha256": "5ce9481934934f92359d215f2e824c5fe3f12ddd45563387d43b0a789e50c57e"
+      },
+      "restoredTest": {
+        "command": "node --test test/student-challenge.test.js",
+        "status": 0,
+        "output": "✔ browser oracle independently reproduces every shared browser/Python fixture (3.078666ms)\n✔ equal windows remove the trivial trace-length class leak (1.04075ms)\n✔ threshold 34 has exact balanced success 0.9 and the constant control is 0.5 (2.898208ms)\n✔ oracle is one-shot, immutable, typed and fail-closed (0.422042ms)\n✔ checker and rendered title agree for correct and incorrect answers (0.091375ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 58.058041\n"
+      }
+    },
+    {
+      "id": "remove-equal-observation-window",
+      "from": "    }).slice(0, 88);",
+      "to": "    });",
+      "owner": "equal windows remove the trivial trace-length class leak",
+      "source": "js/challenge/timing-game.js",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> covert-channel-studio@1.6.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 109 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json                   0.11 kB │ gzip:     0.11 kB\ndist/404.html                                    2.64 kB │ gzip:     1.45 kB\ndist/index.html                                  3.45 kB │ gzip:     1.53 kB\ndist/assets/sample-cover-image-BC_EAfsq.png     12.84 kB\ndist/pyodide/pyodide.mjs                        17.72 kB\ndist/covert-channel-studio-python-kit.zip       20.60 kB\ndist/pyodide/pyodide.asm.mjs                 1,250.25 kB\ndist/pyodide/python_stdlib.zip               2,545.55 kB\ndist/pyodide/pyodide.asm.wasm                9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-DgiQZDlO.css                  74.24 kB │ gzip:    13.95 kB\ndist/assets/runtime-C5xDIwrh.js                 26.34 kB │ gzip:     9.43 kB │ map:    34.57 kB\ndist/assets/index-BT_cfuTO.js                  471.34 kB │ gzip:   159.71 kB │ map: 1,235.92 kB\n\n✓ built in 166ms\n",
+        "entry": "index-BT_cfuTO.js",
+        "sha256": "3dc1653bb123a071ee9455fbff64b00f87a229138c99d870ccbb3c463a0357ca"
+      },
+      "test": {
+        "command": "node --test test/student-challenge.test.js",
+        "status": 1,
+        "output": "✖ browser oracle independently reproduces every shared browser/Python fixture (0.639917ms)\n✖ equal windows remove the trivial trace-length class leak (1.885916ms)\n✔ threshold 34 has exact balanced success 0.9 and the constant control is 0.5 (5.340334ms)\n✔ oracle is one-shot, immutable, typed and fail-closed (0.396417ms)\n✔ checker and rendered title agree for correct and incorrect answers (0.081125ms)\nℹ tests 5\nℹ suites 0\nℹ pass 3\nℹ fail 2\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 58.390542\n\n✖ failing tests:\n\ntest at test/student-challenge.test.js:16:1\n✖ browser oracle independently reproduces every shared browser/Python fixture (0.639917ms)\n  AssertionError [ERR_ASSERTION]: clean-low-mean-a\n  \n  160 !== 88\n  \n      at TestContext.<anonymous> (file:///Users/gmcas/repos/crypto-lab-covert-channel-studio/test/student-challenge.test.js:20:12)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.start (node:internal/test_runner/test:1262:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 160,\n    expected: 88,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test/student-challenge.test.js:29:1\n✖ equal windows remove the trivial trace-length class leak (1.885916ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n  + actual - expected\n  \n    [\n  +   160,\n      88\n    ]\n  \n      at TestContext.<anonymous> (file:///Users/gmcas/repos/crypto-lab-covert-channel-studio/test/student-challenge.test.js:34:10)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: [ 160, 88 ],\n    expected: [ 88 ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> covert-channel-studio@1.6.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 109 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json                   0.11 kB │ gzip:     0.11 kB\ndist/404.html                                    2.64 kB │ gzip:     1.45 kB\ndist/index.html                                  3.45 kB │ gzip:     1.53 kB\ndist/assets/sample-cover-image-BC_EAfsq.png     12.84 kB\ndist/pyodide/pyodide.mjs                        17.72 kB\ndist/covert-channel-studio-python-kit.zip       20.60 kB\ndist/pyodide/pyodide.asm.mjs                 1,250.25 kB\ndist/pyodide/python_stdlib.zip               2,545.55 kB\ndist/pyodide/pyodide.asm.wasm                9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-DgiQZDlO.css                  74.24 kB │ gzip:    13.95 kB\ndist/assets/runtime-B1ZH_GaV.js                 26.34 kB │ gzip:     9.43 kB │ map:    34.57 kB\ndist/assets/index-CI-JhFv3.js                  471.35 kB │ gzip:   159.72 kB │ map: 1,235.96 kB\n\n✓ built in 168ms\n",
+        "entry": "index-CI-JhFv3.js",
+        "sha256": "5ce9481934934f92359d215f2e824c5fe3f12ddd45563387d43b0a789e50c57e"
+      },
+      "restoredTest": {
+        "command": "node --test test/student-challenge.test.js",
+        "status": 0,
+        "output": "✔ browser oracle independently reproduces every shared browser/Python fixture (3.051125ms)\n✔ equal windows remove the trivial trace-length class leak (1.050791ms)\n✔ threshold 34 has exact balanced success 0.9 and the constant control is 0.5 (2.809541ms)\n✔ oracle is one-shot, immutable, typed and fail-closed (0.361917ms)\n✔ checker and rendered title agree for correct and incorrect answers (0.077459ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 55.927834\n"
+      }
+    }
+  ],
+  "final": {
+    "restored": true,
+    "build": {
+      "command": "npm run build",
+      "status": 0,
+      "output": "\n> covert-channel-studio@1.6.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 109 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json                   0.11 kB │ gzip:     0.11 kB\ndist/404.html                                    2.64 kB │ gzip:     1.45 kB\ndist/index.html                                  3.45 kB │ gzip:     1.53 kB\ndist/assets/sample-cover-image-BC_EAfsq.png     12.84 kB\ndist/pyodide/pyodide.mjs                        17.72 kB\ndist/covert-channel-studio-python-kit.zip       20.60 kB\ndist/pyodide/pyodide.asm.mjs                 1,250.25 kB\ndist/pyodide/python_stdlib.zip               2,545.55 kB\ndist/pyodide/pyodide.asm.wasm                9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-DgiQZDlO.css                  74.24 kB │ gzip:    13.95 kB\ndist/assets/runtime-B1ZH_GaV.js                 26.34 kB │ gzip:     9.43 kB │ map:    34.57 kB\ndist/assets/index-CI-JhFv3.js                  471.35 kB │ gzip:   159.72 kB │ map: 1,235.96 kB\n\n✓ built in 166ms\n",
+      "entry": "index-CI-JhFv3.js",
+      "sha256": "5ce9481934934f92359d215f2e824c5fe3f12ddd45563387d43b0a789e50c57e"
+    },
+    "test": {
+      "command": "node --test test/student-challenge.test.js",
+      "status": 0,
+      "output": "✔ browser oracle independently reproduces every shared browser/Python fixture (3.136833ms)\n✔ equal windows remove the trivial trace-length class leak (1.055792ms)\n✔ threshold 34 has exact balanced success 0.9 and the constant control is 0.5 (2.952708ms)\n✔ oracle is one-shot, immutable, typed and fail-closed (0.407292ms)\n✔ checker and rendered title agree for correct and incorrect answers (0.089792ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 56.187083\n"
+    }
+  }
+}
