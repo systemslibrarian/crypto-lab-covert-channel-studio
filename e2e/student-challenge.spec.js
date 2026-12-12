@@ -31,7 +31,7 @@ test.describe.serial('Python timing Challenge', () => {
       if (request.url().includes('/pyodide/')) runtimeRequests.push(request.url());
     });
     await page.goto(HOME);
-    const callout = page.locator('a.challenge-callout');
+    const callout = page.locator('.challenge-callout > a');
     await expect(callout).toHaveText('🎯 Challenge — write your own attack in Python and measure it →');
     await expect(page.locator('#nav .nav-link').last()).toHaveAttribute('data-section', 'challenge');
     await callout.click();
