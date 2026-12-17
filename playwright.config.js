@@ -18,13 +18,13 @@ export default defineConfig({
   retries: 0,
   reporter: 'list',
   webServer: {
-    command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 4606 --strictPort',
-    url: 'http://127.0.0.1:4606/crypto-lab-covert-channel-studio/',
+    command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 4266 --strictPort',
+    url: 'http://127.0.0.1:4266/crypto-lab-covert-channel-studio/',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
   use: {
-    baseURL: 'http://127.0.0.1:4606',
+    baseURL: 'http://127.0.0.1:4266',
     // index.html pins dark as the only theme; scan what visitors actually get.
     colorScheme: 'dark',
   },
