@@ -237,13 +237,13 @@ export const QUIZ = [
       'A traffic shaper is applied to a covert timing channel. Its bit-error rate rises sharply but does not reach a coin flip. How should the defender describe the result?',
     choices: [
       'The channel is closed, because the error rate is now too high to be usable',
-      'The channel is degraded but not closed — a residual channel remains, with real Shannon capacity C = 1 - H2(p) that ideal coding could still use',
+      'The channel is degraded but not closed — the classroom model reports a nonzero residual capacity estimate',
       'The channel is unaffected, because shaping only changes latency',
       'The channel has become a storage channel, since timing no longer carries information'
     ],
     answerIndex: 1,
     explanation:
-      'A shaper cannot delete a gap between packets, only blur it, so it raises the error rate without erasing the signal. Measuring what survives as Shannon capacity rather than as surviving goodput is the honest framing: the question is how much information could still cross with ideal coding, not how many bits happen to arrive intact. Timing channels degrade gracefully for this reason, and buying more suppression means buying more buffering and more latency for everyone — the one defence in the warden lab with an ongoing cost, and it still does not reach zero.'
+      'A shaper cannot delete a gap between packets, only blur it, so it raises the error rate without erasing the signal. The estimate applies the binary symmetric channel formula to the observed error rate. That model assumes independent symmetric bit flips. BER alone does not establish capacity for a channel with other impairments. Timing channels degrade gracefully for this reason, and buying more suppression means buying more buffering and more latency for everyone — the one defence in the warden lab with an ongoing cost, and it still does not reach zero.'
   },
   {
     id: 'learned-detector-overfit',

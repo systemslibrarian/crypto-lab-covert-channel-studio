@@ -53,6 +53,7 @@ And the fact you should be able to defend by the end:
 
 - **Capacity** — how much the channel can carry (bits per event, bits/request, or total bytes).
 - **BER (bit error rate)** — the fraction of decoded bits that came out wrong (shown as *bit errors* / *error rate* / *decode confidence*).
+- **Modeled capacity** (Active Warden) — the table uses an idealized binary symmetric channel to interpret simulated BER, with a classroom cutoff at BER ≥ 0.5. BER alone cannot establish the capacity of other channel models.
 - **Observability** — how loudly the channel shows up to a defender (the *educational anomaly indicator* and its named detectors).
 
 ---
@@ -222,6 +223,9 @@ ____________________________________________________________________________
 ---
 
 ### 2.5 Image Steganography — hidden in the least-significant bits
+
+Interpret the detector’s upper-tail p-value under its equalised-pairs model.
+A large value can occur in an image that carries no hidden message.
 
 Open: `#stego` · e.g. `#stego?seed=crypto-lab`
 

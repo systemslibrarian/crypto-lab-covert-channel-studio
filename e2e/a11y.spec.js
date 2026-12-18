@@ -644,3 +644,16 @@ test('the name-source rule passes a label beside a placeholder and fails a place
 
   await page.evaluate(() => document.getElementById('name-source-probe')?.remove());
 });
+
+test('the default Active Warden view labels the estimate and exposes its limits', async ({ page }) => {
+  await page.goto('/crypto-lab-covert-channel-studio/');
+  await page.getByRole('button', { name: /Active Warden Lab/ }).click();
+  await expect(page.getByRole('heading', { name: 'The Active Warden' })).toBeVisible();
+  await expect(page.getByText('An observed BER alone cannot determine channel capacity.', { exact: false }))
+    .toBeVisible();
+  await expect(page.getByText('idealized binary symmetric channel model')).toBeVisible();
+
+  await navTransitionsSettled(page);
+  const { violations } = await new AxeBuilder({ page }).include('#main').withTags(WCAG_AA).analyze();
+  expect(violations, describeViolations('Active Warden default', violations)).toEqual([]);
+});

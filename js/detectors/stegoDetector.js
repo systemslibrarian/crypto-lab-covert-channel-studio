@@ -25,8 +25,8 @@ function binaryEntropy(p) {
  * Westfeld & Pfitzmann chi-square "pairs of values" attack (IH 1999). LSB
  * embedding of near-random data equalises the counts of each adjacent value
  * pair (2i, 2i+1). We measure how close the observed histogram is to that
- * equalised expectation; a small chi-square (well-equalised) yields a HIGH
- * probability-of-embedding via the upper-tail chi-square distribution.
+ * equalised expectation; a small chi-square (well-equalised) gives a high
+ * upper-tail p-value under the equalised-pairs model.
  * @param {Int32Array|number[]} hist256 histogram of byte values 0..255
  * @returns {{ chiSquare:number, dof:number, pEmbed:number }}
  */
@@ -125,8 +125,8 @@ export function analyzeStego(raster, opts = {}) {
     {
       key: 'chiSquare', name: 'Chi-square pairs-of-values attack',
       citation: 'Westfeld & Pfitzmann, IH 1999',
-      value: `p(embed) ≤ ${round(chiBlock.pEmbed, 2)} in worst block`,
-      interpretation: 'LSB embedding equalises adjacent value pairs; a high probability in some region indicates embedded data.',
+      value: `Largest block p-value ≈ ${round(chiBlock.pEmbed, 2)}`,
+      interpretation: 'The upper-tail p-value measures how compatible the counts are with the equalised-pairs model. It is a heuristic input and cannot give the probability that a hidden message exists.',
     },
     {
       key: 'blockContrast', name: 'LSB block-entropy contrast',
@@ -136,7 +136,7 @@ export function analyzeStego(raster, opts = {}) {
     },
   ];
 
-  // Signals: (1) chi-square probability of embedding in the worst block
+  // Signals: (1) upper-tail p-value under the equalised-pairs model
   // (sensitive to LARGE embedding fractions), and (2) LSB entropy contrast
   // (sensitive to a small payload localised in a smooth carrier). EITHER firing
   // is suspicious, so the score takes the stronger of the two with a small boost
@@ -150,7 +150,7 @@ export function analyzeStego(raster, opts = {}) {
 
   if (chiBlock.pEmbed > 0.5) {
     observations.push(observation(
-      `Chi-square attack flags block (${chiBlock.bx}, ${chiBlock.by}): probability of embedding ≈ ${round(chiBlock.pEmbed, 2)}.`,
+      `Chi-square indicator for block (${chiBlock.bx}, ${chiBlock.by}): upper-tail p-value ≈ ${round(chiBlock.pEmbed, 2)}.`,
       'The value pairs in that region are equalised the way LSB embedding of near-random data leaves them (Westfeld & Pfitzmann, 1999).',
       'Dithering and some image processing can also equalise value pairs; the attack is strongest on sequential LSB embedding.',
       { weight: 1.0 },
@@ -168,7 +168,7 @@ export function analyzeStego(raster, opts = {}) {
 
   if (observations.length === 0) {
     observations.push(observation(
-      `Neither the chi-square attack nor the LSB-contrast sweep flags a region (worst-block p ≈ ${round(chiBlock.pEmbed, 2)}, contrast ${contrast.toFixed(2)}).`,
+      `Neither the chi-square attack nor the LSB-contrast sweep flags a region (largest block p-value ≈ ${round(chiBlock.pEmbed, 2)}, contrast ${contrast.toFixed(2)}).`,
       'On these measures the image looks like an ordinary carrier.',
       'A small payload hidden in a naturally noisy photo can stay below both indicators — a real limit of simple steganalysis.',
       { triggered: false },

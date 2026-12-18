@@ -108,7 +108,7 @@ function resultsContent(res) {
         { val: String(counts['out-of-path'] || 0), lab: 'out of path' },
       ]),
       wardenTable(res),
-      para('Capacity is residual Shannon capacity, C = 1 − H₂(BER) bits per symbol, scaled by the channel’s symbol rate. Verdict thresholds (5% of original capacity = closed, 60% = residual) are teaching thresholds, not tuned operating points.', 'subtle')),
+      para('The capacity column uses an idealized binary symmetric channel estimate, 1 − H₂(BER) bits per symbol, scaled by symbol rate. The table reports zero at BER ≥ 0.5. The cutoff and verdict thresholds are classroom modeling choices. An observed BER alone cannot determine channel capacity.', 'subtle')),
     res.silentKills.length
       ? callout({
         kind: 'warn',
@@ -132,7 +132,7 @@ function residualCallout(res) {
   return callout({
     kind: 'key',
     title: 'The residual channel',
-    body: `${r.label} was degraded, not closed: its error rate rose to ${Math.round(r.after.ber * 100)}%, which still leaves **${round(r.after.residualBitsPerSymbol, 3)} bits per symbol** of Shannon capacity — about ${round(r.after.residualBps, 2)} bits per second. Timing channels degrade gracefully because the warden cannot delete a gap, only blur it, and blurring harder means buffering harder. This is the one defence on this page with an ongoing cost, and it still does not reach zero.`,
+    body: `${r.label} was degraded, not closed: its error rate rose to ${Math.round(r.after.ber * 100)}%, which gives a model estimate of **${round(r.after.residualBitsPerSymbol, 3)} bits per symbol** — about ${round(r.after.residualBps, 2)} bits per second. Timing channels degrade gracefully because the warden cannot delete a gap, only blur it, and blurring harder means buffering harder. This is the one defence on this page with an ongoing cost, and it still does not reach zero.`,
   });
 }
 

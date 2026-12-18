@@ -311,7 +311,7 @@ export const COPY = {
     outcomes: [
       'distinguish **detection** from **disruption**, and see why a defender may want both',
       'predict which channels a normaliser closes and which it only degrades',
-      'read a **residual channel** as Shannon capacity rather than as surviving goodput',
+      'distinguish a **model-based capacity estimate** from measured goodput',
       'name the channels a network warden cannot reach at all, and say why',
     ],
     blocks: [
@@ -321,11 +321,11 @@ export const COPY = {
         body: 'When a warden closes a channel, the anomaly score usually falls with it. The defender ends up with a network where the attempt failed and **no record that anyone tried** — which is a real trade, not a free win. Watch the observability column: several channels here are closed *and* made quieter at the same time.',
       } },
       { h: 'What the table measures' },
-      'Each switch is applied to the actual simulation and every channel is re-run, so nothing here is asserted. The capacity column is **residual Shannon capacity** — C = 1 − H₂(BER) bits per symbol — rather than surviving goodput, because the honest question is how much information could still cross with ideal coding, not how many bits happen to arrive intact. Anything at or past a coin flip is reported as zero.',
+      'Each switch reruns the simulation. The table puts the observed error rate into an **idealized binary symmetric channel model** to estimate residual capacity. The simulation combines different kinds of impairment. Measured goodput and the modeled capacity answer different questions. Anything at or past a coin flip is reported as zero by convention.',
       { h: 'Three results worth the module' },
       { ol: [
         'Storage channels **die cleanly**. They depend on one specific value reaching the far end, and removing that guarantee is precisely a normaliser’s job.',
-        'The timing channel **does not die**. Shaping raises its error rate without erasing it, and what is left is a residual channel with measurable capacity. Buying more suppression means buying more buffering and more latency for everyone — the only defence here with a running cost.',
+        'The timing channel **does not die**. Shaping raises its error rate without erasing it, and what is left is a residual channel with a nonzero capacity estimate in this model. Buying more suppression means buying more buffering and more latency for everyone — the only defence here with a running cost.',
         'Two channels are **not in the path at all**. The air-gap optical channel is light across a room and the shared-cache channel is occupancy inside one machine. No amount of rewriting packets touches a carrier that is not made of packets.',
       ] },
       { callout: {

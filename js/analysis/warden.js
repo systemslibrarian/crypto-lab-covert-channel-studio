@@ -17,12 +17,9 @@
  *   1. Storage channels die cleanly. They depend on a specific value surviving
  *      the path, and a normaliser's entire job is to not let that happen.
  *
- *   2. The timing channel does NOT die. Shaping raises its error rate without
- *      erasing it, and what is left is a RESIDUAL CHANNEL with real Shannon
- *      capacity. Reported here as C = 1 − H₂(BER) bits per symbol rather than
- *      as naive goodput, because the honest question is how much information
- *      could still cross with ideal coding, not how many bits happen to arrive
- *      intact.
+ *   2. Shaping in the simulation raises the timing channel's error rate.
+ *      The declared binary symmetric channel model gives a nonzero capacity
+ *      estimate for the remaining signal below the classroom cutoff.
  *
  *   3. Two channels are not affected at all, and cannot be. A normaliser sits
  *      in the network path; the air-gap and shared-cache channels are not in
@@ -174,15 +171,11 @@ function mergePatch(params, patch) {
 }
 
 /**
- * Residual capacity of an impaired channel, in bits per symbol.
- *
- * C = 1 − H₂(p) is the binary symmetric channel, which credits a channel whose
- * bits are all INVERTED with full capacity — correct for a flip channel, since
- * the receiver can just relabel. That is the wrong model once a warden is
- * involved: the errors here are a mix of flips, erasures and desynchronisation,
- * and a receiver at or past a coin flip cannot tell an inverted channel from a
- * destroyed one. Everything at or above p = 0.5 is therefore reported as zero
- * capacity, which is the conservative reading and the honest one.
+ * Classroom capacity estimate in bits per symbol. Treat the measured BER
+ * as a binary symmetric channel crossover probability. The simulation also
+ * produces erasures and desynchronisation, so this model is an approximation.
+ * At BER >= 0.5, report zero by convention. The unmodified BSC formula can
+ * give a positive capacity above 0.5 because its errors are predictable.
  */
 function residualCapacity(ber) {
   return ber >= 0.5 ? 0 : bscCapacityBits(ber);
@@ -214,8 +207,8 @@ function measure(channel, message, params) {
  * 'rate-limited' is checked FIRST and deliberately, because it is a different
  * KIND of outcome rather than a point on the same scale. Every other action in
  * this lab attacks the symbol: it corrupts a value, blurs a gap, drops a query.
- * Its signature is a rise in the error rate, and what is left is measured as
- * residual per-symbol capacity C = 1 − H₂(BER).
+ * The simulation measures the rise in error rate and uses it to estimate
+ * residual per-symbol capacity under the binary symmetric channel model.
  *
  * The PCAW attacks the CLOCK. It corrupts nothing, so per-symbol capacity is
  * exactly what it was; there are simply fewer symbols per second. Folding that

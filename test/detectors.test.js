@@ -262,3 +262,20 @@ test('analyzeOrdering returns aFirst/bFirst metrics and an observations array', 
   assert.equal(ordering.disclaimer, DISCLAIMER);
   assert.equal(ordering.anomalyLevel, levelFromScore(ordering.score));
 });
+
+test('benign balanced pixels report a chi-square p-value rather than a message probability', () => {
+  const raster = smoothRaster(8, 8, 64);
+  for (let y = 0; y < raster.height; y++) {
+    for (let x = 0; x < raster.width; x++) {
+      if ((x + y) % 2 !== 0) {
+        const offset = 4 * (y * raster.width + x);
+        raster.data.fill(65, offset, offset + 3);
+      }
+    }
+  }
+
+  const result = analyzeStego(raster, { blocks: 2 });
+  assert.equal(result.metrics.chiSquareGlobalP, 1);
+  assert.match(result.methods.find((method) => method.key === 'chiSquare').value, /p-value ≈ 1/);
+  assert.match(result.observations[0].what, /upper-tail p-value ≈ 1/);
+});

@@ -81,9 +81,10 @@ Scores order cases; thresholds are a teaching choice; benign traffic can trip th
   `(2i, 2i+1)`.
 - **Implementation** (`detectors/stegoDetector.js`, `utils/statistics.js › chiSquareUpperProbability`):
   for each pair, expected `= (h[2i]+h[2i+1])/2`; the chi-square statistic sums `(observed − expected)²
-  / expected`; the probability of embedding is the upper-tail chi-square `Q(χ², k)`, computed via a
-  regularised incomplete gamma function. Applied per grid block; the worst block's `p(embed)` is the
-  signal. Empty blocks return `p = 0` (no data is not evidence).
+  / expected`; the upper-tail chi-square p-value `Q(χ², k)` is computed via a regularised
+  incomplete gamma function under the equalised-pairs model. The largest block p-value feeds
+  the heuristic. It cannot give the probability that a message exists. An empty block contributes
+  zero to the indicator because it supplies no data.
 - **Threshold:** contributes directly as `clamp(p, 0, 1)`; the score is `max(chi, contrast)` with a
   small bonus when both agree.
 - **Known answers:** `Q(3.841, 1) ≈ 0.05` and `Q(11.070, 5) ≈ 0.05` (textbook critical values,
@@ -381,12 +382,13 @@ over measured runs, and the choices are all conservative in the same direction.
 - **Everything is measured, not asserted.** Each action is a parameter patch applied to the *actual*
   simulation, and every channel is re-run through `computeTradeoff` with and without it. A channel
   absent from an action's patch is genuinely untouched by it — that is a finding, not an omission.
-- **Residual capacity** (`residualCapacity`): `C = 1 − H₂(BER)` bits per symbol, the binary symmetric
-  channel of §9, with one deliberate deviation. The BSC formula credits a fully **inverted** channel
+- **Modeled residual capacity** (`residualCapacity`): `1 − H₂(BER)` bits per symbol treats the
+  measured BER as the crossover probability of the binary symmetric channel in §9. That model
+  assumes independent, symmetric flips. Observed BER alone cannot determine capacity. The BSC formula credits a fully **inverted** channel
   with *full* capacity, which is right when the only impairment is a flip the receiver can relabel.
   Under a warden the errors are a mix of flips, erasures and desynchronisation, and a receiver at or
   past a coin flip cannot tell an inverted channel from a destroyed one — so **everything at BER ≥ 0.5
-  is reported as zero**. That is the conservative reading, and it is the honest one.
+  is reported as zero** by classroom convention.
 - **Verdict thresholds** are teaching thresholds, the same convention as the anomaly bands (§6):
   residual/before ≤ 0.05 reads `closed`, ≤ 0.6 reads `residual`, above that `survives`.
 - **`rate-limited` is a different *kind* of outcome, not a point on that scale.** Every other action
