@@ -657,3 +657,27 @@ test('the default Active Warden view labels the estimate and exposes its limits'
   const { violations } = await new AxeBuilder({ page }).include('#main').withTags(WCAG_AA).analyze();
   expect(violations, describeViolations('Active Warden default', violations)).toEqual([]);
 });
+
+test('Detection Console shows the unmodified Image reference in production', async ({ page }) => {
+  await page.goto('/crypto-lab-covert-channel-studio/#detection');
+  const panel = page.locator('#sec-detection');
+  await panel.locator('label').getByText('Image', { exact: true }).click();
+  await expect(panel.getByRole('heading', { name: 'Image — indicator' })).toBeVisible();
+  await expect(panel.getByText('Largest block p-value ≈ 1', { exact: true })).toBeVisible();
+  await expect(panel.getByText('0.442', { exact: true })).toBeVisible();
+  await expect(panel.getByText(/unmodified classroom sample image/)).toBeVisible();
+  await expect(panel.getByRole('meter').last()).toHaveAccessibleName(/Educational anomaly score/);
+  const { violations } = await new AxeBuilder({ page }).include('#sec-detection').withTags(WCAG_AA).analyze();
+  expect(violations, describeViolations('Detection Console Image reference', violations)).toEqual([]);
+});
+
+test('Detection Console announces a missing Image sample without a verdict', async ({ page }) => {
+  await page.route('**/assets/sample-cover-image-*.png', (route) => route.fulfill({ status: 404 }));
+  await page.goto('/crypto-lab-covert-channel-studio/#detection');
+  const panel = page.locator('#sec-detection');
+  await panel.locator('label').getByText('Image', { exact: true }).click();
+  const message = 'Sample image could not be loaded. No image analysis is available.';
+  await expect(panel.locator('.det-detail')).toContainText(message);
+  await expect(panel.getByRole('status')).toHaveText(message);
+  await expect(panel.locator('.det-detail').getByRole('meter')).toHaveCount(0);
+});

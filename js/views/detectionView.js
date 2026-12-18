@@ -18,7 +18,6 @@ import { simulateOrderingRun } from '../channels/ordering.js';
 import { simulateIcmpRun } from '../channels/icmp.js';
 import { simulateHoppingRun } from '../channels/hopping.js';
 import { simulateHttpRun } from '../channels/http.js';
-import { embedMessage } from '../channels/stego.js';
 import { simulatePhysicalRun } from '../channels/physical.js';
 import { simulateCacheRun } from '../channels/cache.js';
 
@@ -32,7 +31,9 @@ import { analyzeHttp } from '../detectors/httpDetector.js';
 import { analyzeStego } from '../detectors/stegoDetector.js';
 import { analyzePhysical } from '../detectors/physicalDetector.js';
 import { analyzeCache } from '../detectors/cacheDetector.js';
-import { loadSampleCarrier } from './stegoView.js';
+
+const sampleImageUrl = new URL('../../assets/sample-cover-image.png', import.meta.url).href;
+const imageUnavailable = 'Sample image could not be loaded. No image analysis is available.';
 
 const CHANNELS = [
   { key: 'dns', label: 'DNS' },
@@ -48,13 +49,13 @@ const CHANNELS = [
 ];
 
 let selected = 'dns';
-let stegoCache = null; // { det } computed once carrier + message known
 
 export function renderDetectionView(state) {
   const copy = COPY.detection;
   const overview = div({ class: 'det-overview' });
   const detail = div({ class: 'det-detail' });
   let cur = state;
+  let imageResult;
 
   // One status region, built here and never replace()d — see statusRegion().
   const status = statusRegion();
@@ -74,34 +75,35 @@ export function renderDetectionView(state) {
           options: CHANNELS.map((c) => ({ value: c.key, label: c.label })),
           onChange: (v) => {
             selected = v;
-            replace(overview, overviewRow(cur));
-            replace(detail, detailFor(cur, v));
+            replace(overview, overviewRow(cur, imageResult));
+            replace(detail, detailFor(cur, v, imageResult));
             announceSelected(cur);
           },
         })),
       detail));
 
   function announceSelected(s) {
-    const { det } = selected === 'stego' ? { det: stegoCache } : analyze(selected, s);
+    if (selected === 'stego' && imageResult === null) {
+      status.announce(imageUnavailable);
+      return;
+    }
+    const { det } = selected === 'stego' ? { det: imageResult } : analyze(selected, s);
     if (!det) return;
     status.announce(`${labelFor(selected)}: ${anomalyPhrase(det).replace(/^Anomaly/, 'anomaly')}.`);
   }
 
   function refresh(s) {
     cur = s;
-    replace(overview, overviewRow(s));
-    replace(detail, detailFor(s, selected));
+    replace(overview, overviewRow(s, imageResult));
+    replace(detail, detailFor(s, selected, imageResult));
     announceSelected(s);
-    // Stego needs the carrier image; compute async then patch overview + detail,
-    // but only if a newer refresh hasn't superseded this one.
-    computeStego(s).then((det) => {
-      if (cur !== s) return;
-      stegoCache = det;
-      replace(overview, overviewRow(cur));
-      if (selected === 'stego') { replace(detail, detailFor(cur, 'stego')); announceSelected(cur); }
-    });
   }
+
   refresh(state);
+  analyzeSampleImage().catch(() => null).then((result) => {
+    imageResult = result;
+    refresh(cur);
+  });
   return { node, refresh };
 }
 
@@ -144,31 +146,36 @@ function analyze(channel, state) {
       const run = simulateCacheRun(state.message, { ...state.channels.cache, seed: `${state.seed}:cache` });
       return { det: analyzeCache(run.latencies, { decoderConfidence: run.confidence, probe: run.probe }), run };
     }
-    default: return { det: stegoCache, run: null };
+    default: return { det: null, run: null };
   }
 }
 
-async function computeStego(state) {
-  const carrier = await loadSampleCarrier();
-  if (!carrier) return null;
-  let embedded = carrier;
-  try { embedded = embedMessage(carrier, state.stego.message).raster; } catch { /* keep carrier */ }
-  return analyzeStego(embedded);
+async function analyzeSampleImage() {
+  const image = new Image();
+  image.src = sampleImageUrl;
+  await image.decode();
+
+  const canvas = document.createElement('canvas');
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  context.drawImage(image, 0, 0);
+  return analyzeStego(context.getImageData(0, 0, canvas.width, canvas.height));
 }
 
-function overviewRow(state) {
+function overviewRow(state, imageResult) {
   return div({ class: 'gauge-row' },
     ...CHANNELS.map((c) => {
-      const { det } = c.key === 'stego' ? { det: stegoCache } : analyze(c.key, state);
+      const { det } = c.key === 'stego' ? { det: imageResult } : analyze(c.key, state);
       return div({ class: `gauge-tile level-${det ? det.anomalyLevel : 'low'}${selected === c.key ? ' selected' : ''}` },
         div({ class: 'gauge-tile-label', text: c.label }),
-        det ? anomalyGauge(det.score, det.anomalyLevel, { compact: true }) : div({ class: 'subtle', text: '…' }));
+        det ? anomalyGauge(det.score, det.anomalyLevel, { compact: true }) : div({ class: 'subtle', text: imageResult === null ? 'Unavailable' : '…' }));
     }));
 }
 
-function detailFor(state, channel) {
-  const { det, run } = analyze(channel, state);
-  if (!det) return div({ class: 'empty-note', text: 'Loading image analysis…' });
+function detailFor(state, channel, imageResult) {
+  const { det, run } = channel === 'stego' ? { det: imageResult, run: null } : analyze(channel, state);
+  if (!det) return div({ class: 'empty-note', text: imageResult === null ? imageUnavailable : 'Loading image analysis…' });
   return div({ class: 'det-detail-grid' },
     div({},
       el('h3', { class: 'card-title', text: `${labelFor(channel)} — indicator` }),
@@ -254,15 +261,20 @@ function detailExtras(channel, det, run) {
           { name: 'Dominant order share', value: `${Math.round(m.modalFraction * 100)}%` },
         ]),
         para('A stable client fingerprints as one header order; near-random order is the tell.', 'subtle'));
-    case 'stego':
+    case 'stego': {
+      const method = det.methods.find((entry) => entry.key === 'chiSquare');
       return div({},
         el('h3', { class: 'card-title', text: 'LSB block sweep' }),
+        para('This analysis uses the unmodified classroom sample image. The message control does not change this reference.', 'subtle'),
+        para(method.value),
+        para(method.interpretation, 'subtle'),
         metricList([
           { name: 'Hottest block entropy', value: `${round(m.hottestBlock.entropy, 2)}`, hi: m.hottestBlock.entropy > 0.9 },
           { name: 'Block contrast', value: `${round(m.blockContrast, 2)}`, hi: m.blockContrast > 0.2 },
           { name: 'Global LSB ratio', value: `${round(m.globalSetRatio, 3)}` },
         ]),
-        para('A single over-random region against a smooth median is the tell here.', 'subtle'));
+        para('An unusually random block can be a signal. Ordinary textures can also produce it.', 'subtle'));
+    }
     default: return null;
   }
 }
