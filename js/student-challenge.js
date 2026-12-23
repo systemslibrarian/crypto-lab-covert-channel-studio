@@ -142,7 +142,7 @@ export function mountTimingChallenge(panel) {
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
     intro:
-      'You are the defender. Each game shows your program the gaps between 88 packets. The covert sender hides bits in these gaps: a short gap (about 100 ms) means 0 and a long gap (about 300 ms) means 1. Ordinary traffic has gaps of many different lengths. Your program must say which one it sees.',
+      'You are the defender. Each game shows your program 88 gaps between packets. The covert sender hides bits in these gaps: a short gap (about 100 ms) means 0 and a long gap (about 300 ms) means 1. Ordinary traffic has gaps of many different lengths. Your program must say which one it sees.',
     rules:
       'In every game the lab flips a fair coin. On 0 it makes a clean trace; on 1 it makes a covert trace that carries new random message bits. Every gap is new and random, rounded to 0.1 ms. Call oracle.sample(None) once, then return 1 for covert or 0 for clean. A program that always gives the same answer is right half of the time.',
     worlds: [
