@@ -3,14 +3,16 @@ import { createTimingChallenge } from './challenge/timing-game.js';
 import { withReading } from './reading.js';
 
 export const PYTHON_STARTER = `def adversary(oracle) -> int:
-    view = oracle.sample(None)
-    trace = view["trace"]
-    # TODO: decide whether the trace is covert (1) or clean (0).
-    _ = trace
+    view = oracle.sample(None)  # one call per game
+    trace = view["trace"]  # 88 gaps between packets, in milliseconds (steps of 0.1 ms)
+    # print(trace[:10])  # look at a few gaps first
+    # TODO: return 1 if the gaps look like the covert sender, 0 if they look like ordinary traffic.
     return 0
 `;
 
-export const PYTHON_SOLUTION = `from collections import Counter
+export const PYTHON_SOLUTION = `# The lab's own timing detector, written in Python. It gives a trace a score
+# from 0 to 100 from three signs of a timing channel, and says "covert" at 34 or more.
+from collections import Counter
 from math import log2, sqrt
 
 def _mean(values):
@@ -22,6 +24,9 @@ def _stdev(values):
     avg = _mean(values)
     return sqrt(sum((value - avg) ** 2 for value in values) / len(values))
 
+# Sign 1: the gaps fall into two tight groups (short and long).
+# Two-means clustering finds the two group centres; bimodality is high when the
+# gaps sit close to their centre compared with the distance between the centres.
 def _two_level(values):
     low, high = min(values), max(values)
     if low == high:
@@ -42,6 +47,9 @@ def _two_level(values):
     bimodality = max(0.0, min(1.0, 1 - (within / separation) / 0.25)) if separation else 0.0
     return fit, bimodality
 
+# Sign 2: the pattern of gaps is easy to predict.
+# Each gap becomes one of 5 symbols (by rank). Corrected conditional entropy (CCE)
+# measures how much a new symbol still surprises you after the ones before it.
 def _quantile_symbols(values, bins=5):
     symbols = [0] * len(values)
     for rank, (_, index) in enumerate(sorted((value, index) for index, value in enumerate(values))):
@@ -66,12 +74,15 @@ def _cce(values):
         previous = entropy
     return result
 
+# Sign 3: the spread of the gaps stays the same from window to window
+# (Cabuk regularity). Ordinary bursty traffic changes its spread much more.
 def _regularity(values, window=10):
     sigmas = [_stdev(values[i:i + window]) for i in range(0, len(values) - window + 1, window)]
     diffs = [abs(sigmas[i] - sigmas[j]) / sigmas[i]
              for i in range(len(sigmas)) for j in range(i + 1, len(sigmas)) if sigmas[i] > 0]
     return _stdev(diffs) if diffs else 0.0
 
+# Each sign becomes a number from 0 to 1, and the score is their weighted mean.
 def _score(trace):
     fit, bimodality = _two_level(trace)
     cce_value = max(0.0, min(1.0, 1 - _cce(trace) / 1.5))
@@ -89,59 +100,59 @@ def adversary(oracle) -> int:
 export const timingExercise = {
   id: 'covert-timing-detector',
   label: 'Timing-trace detector',
-  description: 'Classify one trace drawn from the lab’s declared 32-case timing benchmark.',
+  description: 'Look at one trace of 88 gaps between packets and decide: covert (1) or clean (0).',
   inputHint:
-    'Each trial samples a fresh fair clean/covert bit, then uniformly selects one case from that class. Both worlds expose the same 88-gap observation window; the public seed suffix reproduces the trace without naming its class.',
+    'Every game makes a new trace. The lab first picks covert or clean with a fair coin, then one setting of that kind at random: one of five jitter settings for covert, one of three mean gaps for clean. Both kinds have exactly 88 gaps, so the length tells you nothing.',
   apiHint:
-    'async function attack(oracle) returns 0 or 1. await oracle.sample(null) may be called once and returns trace, unit, length and case_seed.',
+    'async function attack(oracle) returns 1 (covert) or 0 (clean). await oracle.sample(null) may be called once and returns trace (88 gaps in milliseconds), unit and length.',
   metric: {
     kind: 'distinguishing',
     explanation:
-      'Success is the fraction of correct clean/covert classifications. Signed advantage is twice that rate minus one, with the Wilson success interval transformed to the same scale.',
+      'Success rate is the share of games in which your program named the right kind of trace. Signed advantage is 2 × success rate − 1: 0 means no better than guessing, 1 means always right.',
   },
   card: withReading('challenge', {
-    construction: 'Balanced timing classification game',
-    game: 'See one inter-arrival trace and return 1 for covert or 0 for clean.',
-    budget: 'One immutable sample is allowed. Malformed or repeated calls, a wrong return type, an exception or a timeout fail closed.',
-    predict: 'The lab detector at threshold 34 succeeds with exact expectation 0.9 on this balanced game; a constant bit succeeds with probability 0.5.',
+    construction: 'The lab’s two-level timing sender against ordinary bursty traffic',
+    game: 'Your program gets one new trace of 88 gaps. Return 1 for covert or 0 for clean.',
+    budget: 'One oracle.sample(None) call per game. A second call, any other argument, a return value other than 0 or 1, an error, or more than 4 seconds ends the run.',
+    predict: 'Which jitter setting will be hardest to catch, and why? What success rate do you expect for the lab’s own detector, and for a program that always returns 0?',
   }),
   starter: 'async function attack(oracle) {\n  const view = await oracle.sample(null);\n  void view;\n  return 0;\n}',
   python: {
     starter: PYTHON_STARTER,
     apiHint:
-      'def adversary(oracle) -> int returns exactly 0 or 1. oracle.sample(None) may be called once and returns trace (finite millisecond numbers), unit, length and case_seed.',
+      'def adversary(oracle) -> int: return 1 (covert) or 0 (clean). oracle.sample(None) may be called once per game. It returns a dict: trace (a list of 88 gaps in milliseconds), unit and length.',
   },
   worked: {
     source: 'async function attack(oracle) {\n  const view = await oracle.sample(null);\n  void view;\n  return 0;\n}',
     pythonSource: PYTHON_SOLUTION,
-    title: 'Apply the lab’s declared timing detector and teaching threshold',
-    prediction: 'Exact expected success 0.9 and signed advantage 0.8 on this balanced benchmark.',
+    title: 'The lab’s timing detector with its threshold of 34',
+    prediction: 'A success rate of about 0.89 (signed advantage about 0.78). A program that always returns 0 has a success rate of 0.5.',
     explanation:
-      'At score 34 the detector catches 16 of 20 covert traces and clears all 12 clean traces. Balancing the hidden class makes its expected success one half of 0.8 plus one half of 1.0. The Validation Lab’s AUC is a separate ranking statistic.',
+      'The detector catches every covert trace without jitter, about 99 in 100 at 8 ms, 91 in 100 at 16 ms and 83 in 100 at 28 ms, but only about 16 in 100 at 45 ms: there the two groups of gaps run into each other. It almost never calls a clean trace covert. So its success rate is about one half of 0.78 (covert traces) plus one half of 1.0 (clean traces). These rates come from 20,000 simulated traces for each setting. Clean traffic has many very short gaps and a few very long ones, while covert gaps stay near 100 and 300 ms. A test that compares the gaps with both kinds of traffic can do much better at 45 ms.',
   },
   createGame: () => createTimingChallenge(),
 };
 
 export function mountTimingChallenge(panel) {
-  mountStudentWorkspace(panel, {
+  return mountStudentWorkspace(panel, {
     exercises: [timingExercise],
     kind: 'Distinguish',
     level: 'Advanced',
-    goal: 'Write a Python detector that distinguishes the lab’s covert timing traces from its clean traces.',
+    goal: 'Write a Python detector that tells the lab’s covert timing traces apart from ordinary traffic.',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
     intro:
-      'Act as the defender for one timing trace at a time. Your program sees only packet inter-arrival gaps and decides whether they came from the toy covert encoder or ordinary bursty traffic. Repeated trials measure both what this detector catches and what it misses on the declared benchmark.',
+      'You are the defender. Each game shows your program the gaps between 88 packets. The covert sender hides bits in these gaps: a short gap (about 100 ms) means 0 and a long gap (about 300 ms) means 1. Ordinary traffic has gaps of many different lengths. Your program must say which one it sees.',
     rules:
-      'Every trial samples a fair clean/covert class and then one case uniformly within that class. Both worlds expose the same 88-gap window. Call sample once with None and return the integer 0 or 1. The hidden class and detector answer never cross the oracle bridge before scoring.',
+      'In every game the lab flips a fair coin. On 0 it makes a clean trace; on 1 it makes a covert trace that carries new random message bits. Every gap is new and random, rounded to 0.1 ms. Call oracle.sample(None) once, then return 1 for covert or 0 for clean. A program that always gives the same answer is right half of the time.',
     worlds: [
-      { label: 'b = 0', title: 'Clean timing trace', description: 'A seeded exponential inter-arrival trace is selected.' },
-      { label: 'b = 1', title: 'Covert timing trace', description: 'A seeded two-level trace with one of five jitter settings is selected.' },
+      { label: 'b = 0', title: 'Clean timing trace', description: 'Ordinary bursty traffic: every gap is random, with a mean of 120, 180 or 240 ms.' },
+      { label: 'b = 1', title: 'Covert timing trace', description: 'The covert sender: every gap is 100 or 300 ms plus random jitter with a standard deviation of 0, 8, 16, 28 or 45 ms.' },
     ],
     runtimeHint:
-      'Python runs in a dedicated worker with an external deadline. A timeout terminates that worker; a later Run starts a clean worker and fresh games.',
+      'Python runs in a separate worker. A game that takes more than 4 seconds is stopped; the next Run starts a new worker and fresh games.',
     traceHint:
-      'The transcript records only that one public trace was sampled. It never exports the clean/covert bit before scoring.',
+      'The record shows that your program asked for one trace. The hidden class appears only after your program has answered.',
     languages: ['python'],
     defaultTrials: 100,
     maxTrials: 500,

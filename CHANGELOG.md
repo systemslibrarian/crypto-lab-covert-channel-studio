@@ -3,6 +3,29 @@
 All notable changes to Covert Channel Studio. The format is loosely based on
 [Keep a Changelog](https://keepachangelog.com/), and the project uses semantic-ish versioning.
 
+## [Unreleased] — 2026-12-23 — Python Challenge review
+
+### Fixed
+- **The Challenge could be won without any timing statistic.** Every game drew one of the
+  Validation Lab's 32 fixed traces and showed its seed suffix, so a program that rebuilt or
+  recognised those traces won every game; the fixed message HELLO WORLD let a program win by
+  comparing decoded bits with it; and an unrounded clean gap sits on the generator's 2^-32 grid,
+  which a program could test. Every game now draws 88 fresh gaps through the lab's own
+  `simulateTiming` and `generateNormalGaps`, with a fresh seed for every gap, fresh random message
+  bits, and gaps rounded to 0.1 ms. The worked detector's success rate is now about 0.89 (simulated),
+  not exactly 0.9.
+- **The Python kit handed the program the game object**, so `oracle.bit` won every game. The program
+  now gets an oracle with `sample` and nothing else; a caught refusal still ends the game; answers
+  and arguments are read as the page reads them (`True`/`False`, no argument, two arguments); the
+  kit's helpers are the page's helpers.
+- The Challenge panel kept the student's program only until the student opened another section.
+  It now stays mounted.
+- The panel's title, rules and editor touched the border of the lab's card; the worked solution and
+  the game record drew every token as a code chip.
+- Plain wording for students in the panel, the kit README and the contract; the card asks for a
+  prediction instead of giving it. The Cabuk, Brodley and Shields title now includes
+  “Design and Detection”.
+
 ## [1.6.0] — 2026-12-12 — Student-written Python Challenge and reviewed reading
 
 ### Added

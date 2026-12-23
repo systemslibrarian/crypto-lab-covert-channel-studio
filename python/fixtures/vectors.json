@@ -9,7 +9,8 @@
     "first": [95.2556973492467, 242.41689028671848, 24.551316747851786, 143.30631339498373, 48.67283395575981, 363.7319754788797, 159.10506682962475, 69.7957247419038],
     "last": [139.08596453048318, 82.40836714670276, 71.71759298436879],
     "score": 1,
-    "guess": 0
+    "guess": 0,
+    "kind": "corpus-trace"
   },
   {
     "name": "clean-high-mean-d",
@@ -21,7 +22,8 @@
     "first": [354.9023834457564, 267.1677731535174, 92.47517220786062, 673.6777102436039, 264.9247799410594, 144.7353330974436, 795.0539053892703, 11.254113596225457],
     "last": [82.50515523430637, 111.49417130527937, 149.03333069484103],
     "score": 23,
-    "guess": 0
+    "guess": 0,
+    "kind": "corpus-trace"
   },
   {
     "name": "covert-no-jitter-a",
@@ -33,7 +35,8 @@
     "first": [100, 300, 100, 100, 300, 100, 100, 100],
     "last": [300, 100, 100],
     "score": 62,
-    "guess": 1
+    "guess": 1,
+    "kind": "corpus-trace"
   },
   {
     "name": "covert-medium-jitter-d",
@@ -45,7 +48,8 @@
     "first": [68.75788265413941, 324.419280751097, 94.32046852558489, 52.96869457975356, 294.4540631354437, 138.4030430418402, 70.6460042216545, 137.101433275197],
     "last": [332.7807286109546, 50.054894855718885, 155.48166181941997],
     "score": 38,
-    "guess": 1
+    "guess": 1,
+    "kind": "corpus-trace"
   },
   {
     "name": "covert-high-jitter-d-false-negative",
@@ -57,6 +61,84 @@
     "first": [111.34413902975399, 307.45341314478395, 1, 165.8151934016853, 258.4299402072263, 103.24435289294809, 132.1765602884185, 121.5542888063253],
     "last": [281.5307334697536, 115.29997606854704, 127.18564738741225],
     "score": 20,
-    "guess": 0
+    "guess": 0,
+    "kind": "corpus-trace"
+  },
+  {
+    "name": "covert-gap-bit0-jitter0",
+    "kind": "covert-gap",
+    "message_bit": 0,
+    "jitter": 0,
+    "seed": "0123456789abcdef",
+    "gap": 100.0,
+    "computed_with": "an independent Python script written from the JavaScript generator (FNV-1a seed hash, mulberry32, Box-Muller, inverse-CDF exponential, Math.round to 0.1 ms); equal to js/challenge/timing-game.js"
+  },
+  {
+    "name": "covert-gap-bit1-jitter8",
+    "kind": "covert-gap",
+    "message_bit": 1,
+    "jitter": 8,
+    "seed": "fedcba9876543210",
+    "gap": 304.2,
+    "computed_with": "an independent Python script written from the JavaScript generator (FNV-1a seed hash, mulberry32, Box-Muller, inverse-CDF exponential, Math.round to 0.1 ms); equal to js/challenge/timing-game.js"
+  },
+  {
+    "name": "covert-gap-bit0-jitter28",
+    "kind": "covert-gap",
+    "message_bit": 0,
+    "jitter": 28,
+    "seed": "00000000ffffffff",
+    "gap": 94.8,
+    "computed_with": "an independent Python script written from the JavaScript generator (FNV-1a seed hash, mulberry32, Box-Muller, inverse-CDF exponential, Math.round to 0.1 ms); equal to js/challenge/timing-game.js"
+  },
+  {
+    "name": "covert-gap-bit1-jitter45",
+    "kind": "covert-gap",
+    "message_bit": 1,
+    "jitter": 45,
+    "seed": "9e3779b97f4a7c15",
+    "gap": 303.2,
+    "computed_with": "an independent Python script written from the JavaScript generator (FNV-1a seed hash, mulberry32, Box-Muller, inverse-CDF exponential, Math.round to 0.1 ms); equal to js/challenge/timing-game.js"
+  },
+  {
+    "name": "clean-gap-mean120",
+    "kind": "clean-gap",
+    "mean": 120,
+    "seed": "0123456789abcdef",
+    "gap": 176.9,
+    "computed_with": "an independent Python script written from the JavaScript generator (FNV-1a seed hash, mulberry32, Box-Muller, inverse-CDF exponential, Math.round to 0.1 ms); equal to js/challenge/timing-game.js"
+  },
+  {
+    "name": "clean-gap-mean180",
+    "kind": "clean-gap",
+    "mean": 180,
+    "seed": "c0ffee00c0ffee00",
+    "gap": 281.7,
+    "computed_with": "an independent Python script written from the JavaScript generator (FNV-1a seed hash, mulberry32, Box-Muller, inverse-CDF exponential, Math.round to 0.1 ms); equal to js/challenge/timing-game.js"
+  },
+  {
+    "name": "clean-gap-mean240",
+    "kind": "clean-gap",
+    "mean": 240,
+    "seed": "fedcba9876543210",
+    "gap": 220.3,
+    "computed_with": "an independent Python script written from the JavaScript generator (FNV-1a seed hash, mulberry32, Box-Muller, inverse-CDF exponential, Math.round to 0.1 ms); equal to js/challenge/timing-game.js"
+  },
+  {
+    "name": "covert-gap-clamped-at-1ms",
+    "kind": "covert-gap",
+    "message_bit": 0,
+    "jitter": 45,
+    "seed": "0000000000000032",
+    "gap": 1.0,
+    "computed_with": "an independent Python script written from the JavaScript generator (FNV-1a seed hash, mulberry32, Box-Muller, inverse-CDF exponential, Math.round to 0.1 ms); equal to js/challenge/timing-game.js"
+  },
+  {
+    "name": "clean-gap-clamped-at-1ms",
+    "kind": "clean-gap",
+    "mean": 120,
+    "seed": "000000000000015c",
+    "gap": 1.0,
+    "computed_with": "an independent Python script written from the JavaScript generator (FNV-1a seed hash, mulberry32, Box-Muller, inverse-CDF exponential, Math.round to 0.1 ms); equal to js/challenge/timing-game.js"
   }
 ]

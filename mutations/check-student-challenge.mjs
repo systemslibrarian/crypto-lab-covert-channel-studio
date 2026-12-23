@@ -11,14 +11,14 @@ const evidencePath = resolve(root, 'docs/evidence/student-challenge-mutations.js
 const mutations = [
   {
     id: 'invert-win-check',
-    from: 'won: guess === bit,',
-    to: 'won: guess !== bit,',
+    from: 'const won = guess === bit;',
+    to: 'const won = guess !== bit;',
     owner: 'checker and rendered title agree for correct and incorrect answers',
   },
   {
     id: 'invert-result-title-check',
-    from: "title: guess === bit ? 'Correct timing class' : 'Incorrect timing class',",
-    to: "title: guess !== bit ? 'Correct timing class' : 'Incorrect timing class',",
+    from: "title: won ? 'Correct timing class' : 'Incorrect timing class',",
+    to: "title: won ? 'Incorrect timing class' : 'Correct timing class',",
     owner: 'checker and rendered title agree for correct and incorrect answers',
   },
   {
@@ -28,22 +28,82 @@ const mutations = [
     owner: 'oracle is one-shot, immutable, typed and fail-closed',
   },
   {
+    id: 'accept-any-truthy-result',
+    from: 'if (raw === 0 || raw === 1) return raw;',
+    to: 'if (raw === 0 || raw === 1 || raw === true) return Number(raw);',
+    owner: 'oracle is one-shot, immutable, typed and fail-closed',
+  },
+  {
     id: 'invert-sample-argument-guard',
-    from: "if (argument !== null) return fail(new TypeError('Call sample(None).'));",
-    to: "if (argument === null) return fail(new TypeError('Call sample(None).'));",
+    from: 'if (argument !== null) return fail(new TypeError(ARGUMENT_MESSAGE));',
+    to: 'if (argument === null) return fail(new TypeError(ARGUMENT_MESSAGE));',
     owner: 'oracle is one-shot, immutable, typed and fail-closed',
   },
   {
     id: 'invert-one-query-budget',
-    from: "if (sampled) return fail(new Error('This game allows one sample(None) call.'));",
-    to: "if (!sampled) return fail(new Error('This game allows one sample(None) call.'));",
+    from: 'if (sampled) return fail(new Error(REPEAT_MESSAGE));',
+    to: 'if (!sampled) return fail(new Error(REPEAT_MESSAGE));',
+    owner: 'oracle is one-shot, immutable, typed and fail-closed',
+  },
+  {
+    id: 'forget-a-broken-rule',
+    from: 'if (failure) throw failure;',
+    to: 'if (false) throw failure;',
+    owner: 'oracle is one-shot, immutable, typed and fail-closed',
+  },
+  {
+    id: 'keep-game-open-after-answer',
+    from: 'const guess = readGuess(answer);\n      closed = true;',
+    to: 'const guess = readGuess(answer);',
     owner: 'oracle is one-shot, immutable, typed and fail-closed',
   },
   {
     id: 'remove-equal-observation-window',
-    from: '    }).slice(0, 88);',
-    to: '    });',
+    from: 'for (let index = 0; index < OBSERVED_GAPS; index += 1) {',
+    to: 'for (let index = 0; index < (bit === 1 ? OBSERVED_GAPS : 160); index += 1) {',
     owner: 'equal windows remove the trivial trace-length class leak',
+  },
+  {
+    id: 'one-fixed-seed-for-every-gap',
+    from: 'return `${high}${low}`;',
+    to: 'return `${high}${low}`.replace(/./g, \'0\');',
+    owner: 'a game trace is the lab’s own generator with a fresh seed for every gap',
+  },
+  {
+    id: 'fixed-message-bits',
+    from: 'covertGap(platform.randomUint32() & 1, setting, seed)',
+    to: 'covertGap(1, setting, seed)',
+    owner: 'a game trace is the lab’s own generator with a fresh seed for every gap',
+  },
+  {
+    id: 'fixed-hidden-class',
+    from: 'const bit = platform.randomUint32() & 1;',
+    to: 'const bit = (platform.randomUint32(), 1);',
+    owner: 'a game trace is the lab’s own generator with a fresh seed for every gap',
+  },
+  {
+    id: 'biased-setting-choice',
+    from: 'if (value < limit) return value % count;',
+    to: 'return value % count;',
+    owner: 'the hidden class and the setting are fair, unbiased crypto draws',
+  },
+  {
+    id: 'no-rounding-to-a-tenth',
+    from: 'return Math.round(gap * 10) / 10;',
+    to: 'return gap;',
+    owner: 'clean gaps no longer show the generator’s 2^-32 grid',
+  },
+  {
+    id: 'leak-setting-in-sample',
+    from: "const view = Object.freeze({ trace: Object.freeze(trace), unit: 'milliseconds', length: trace.length });",
+    to: "const view = Object.freeze({ trace: Object.freeze(trace), unit: 'milliseconds', length: trace.length, setting });",
+    owner: 'the sample reveals only the trace, its unit and its length',
+  },
+  {
+    id: 'wrong-setting-in-result-text',
+    from: "return bit === 1 ? `covert, jitter ${setting} ms` : `clean, mean gap ${setting} ms`;",
+    to: "return bit === 1 ? `covert, jitter ${setting} ms` : `clean, mean gap ${setting + 1} ms`;",
+    owner: 'the result text and the record name the class and setting only after the answer',
   },
 ];
 

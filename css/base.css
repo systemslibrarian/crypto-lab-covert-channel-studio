@@ -185,7 +185,22 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   overflow: hidden;
+  /* The shared panel's title, rules, editor and record have no side padding of
+     their own; inside this bordered card they would touch the border. */
+  padding: var(--sp-5);
 }
+@media (max-width: 600px) {
+  .student-workspace { padding: var(--sp-3); }
+}
+/* The lab's inline-code chip (box, accent colour, smaller size) is for prose.
+   In the worked solution and the game record it boxes every token. */
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; color: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+/* The worked solution's title is drawn in the muted text colour, which axe
+   measures below 4.5:1 on the note's background in this theme. */
+#challenge .formula-note strong { color: var(--text-dim); }
+/* Code fonts must not join ->, <= and == into one sign a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
 
 /* Subtle grid backdrop — decorative only */
 body::before {

@@ -15,6 +15,7 @@ Covert Channel Studio is a polished, browser-based **educational security lab** 
 - [What this project intentionally does not do](#what-this-project-intentionally-does-not-do)
 - [How to run locally](#how-to-run-locally)
 - [Deploying to GitHub Pages](#deploying-to-github-pages)
+- [Challenge: tell covert timing from ordinary traffic](#challenge-tell-covert-timing-from-ordinary-traffic)
 - [Running the tests](#running-the-tests)
 - [Accessibility](#accessibility)
 - [Browser support](#browser-support)
@@ -56,7 +57,7 @@ Interactive exhibit sections, plus a glossary and a quiz:
 - **Shared-Cache Channel** — two colluding processes signalling through cache-line presence (Flush+Reload, with Prime+Probe as the inverted-polarity variant), read by a latency-histogram classifier. The concrete instance of the resource the Shared-Resource Matrix describes abstractly. **The cache is modelled, not measured** — nothing is flushed and no timer is read.
 - **Detection Console** — the defender's bench: named, cited statistical detectors across every channel. Its Image view uses the unmodified sample as a known reference for interpreting p-values.
 - **Detection Challenge** — a genuinely **blind, scored** exercise: observables only, commit a call (clean / suspicious / covert), then reveal the ground truth. Includes false-positive traps.
-- **Challenge** — write `adversary(oracle) -> int` in Python, run it against balanced clean/covert timing games, and measure success, advantage, and confidence intervals. The downloadable `python/` kit mirrors the browser oracle without dependencies.
+- **Challenge** — write a timing detector `adversary(oracle) -> int` in Python, run it against fresh clean/covert timing traces, and measure its success rate, advantage and confidence interval. The downloadable `python/` kit plays the same game without dependencies. See [Challenge: tell covert timing from ordinary traffic](#challenge-tell-covert-timing-from-ordinary-traffic).
 - **Detector Validation Lab** — every detector is run over hundreds of deterministic clean/covert cases; the section shows **ROC curves, AUC, and confusion matrices** (FPR/FNR/precision/recall), making the detectors' quality — and their honest failure modes — measurable rather than asserted. Method transparency (equation → implementation → threshold → known-answer test → failure modes) is documented in **[VALIDATION.md](VALIDATION.md)**.
 - **Active Warden Lab** — a section about **disruption** rather than detection. Eight normaliser actions (header scrubbing, header canonicalisation, packet resequencing, traffic shaping, ICMP normalisation, a protocol egress allow-list, a **protocol-switching-aware warden (PCAW)**, and a DNS label policy) are each applied to the *actual simulation* and every channel is re-run, so the verdicts are measured rather than looked up. Four results carry the section: storage-style channels die cleanly; the **timing channel does not die** — shaping leaves a nonzero residual capacity estimate under the lab’s binary symmetric channel model, and it is the only defence here with an ongoing cost; the PCAW produces a third outcome shape entirely, **rate-limited** — it corrupts nothing, so every bit still arrives and the message decodes perfectly, just more slowly, and a bitrate limit is a budget for a patient sender rather than a barrier; and the air-gap and shared-cache channels are **structurally out of path**, because a normaliser rewrites packets and neither of those carriers is made of packets. It also makes the uncomfortable point that **normalisation is disruption, not detection** — several channels are closed while their anomaly score *falls*, leaving no record that anyone tried.
 - **Capacity as three numbers** — every channel reports *theoretical* vs *raw throughput* vs *effective goodput* (after errors/normalisation), not one hand-wavy figure — aligned with the bandwidth-estimation mindset of NIST SC-31.
@@ -221,6 +222,15 @@ This repo ships a workflow at `.github/workflows/deploy-pages.yml` that runs the
 - A friendly `404.html` is included for mistyped URLs; navigation within the exhibit uses
   in-page `#` fragments, so normal use never leaves `index.html`.
 
+## Challenge: tell covert timing from ordinary traffic
+
+The Challenge panel (`#challenge`, last in the sidebar) asks students to write a detector in Python.
+
+- **What the program receives.** `oracle.sample(None)`, once per game, returns 88 gaps between packets in milliseconds (each rounded to 0.1 ms), with `unit` and `length`. In every game the lab flips a fair coin: a clean trace is ordinary bursty traffic (exponential gaps with a mean of 120, 180 or 240 ms); a covert trace is the lab's two-level timing sender with fresh random message bits (100 or 300 ms per gap, jitter 0, 8, 16, 28 or 45 ms). Every gap is drawn fresh with its own seed.
+- **What it returns, and the win rule.** `1` for covert or `0` for clean; a game is won when the answer is the hidden class. A second call, another argument, another return value, an error or more than 4 seconds ends the run.
+- **Predictions.** The lab's detector at threshold 34 (the worked solution) has a success rate of about 0.89; it misses most covert traces at 45 ms jitter. A constant answer has a success rate of 0.5. A test that compares the two traffic models can win nearly every game.
+- **Kit.** `python/` (also offered as a ZIP on the page): `run_game.py`, a starter, the worked solution, the detector, fixtures and tests. See [python/README.md](python/README.md) and [docs/challenge-contract.md](docs/challenge-contract.md).
+
 ## Running the tests
 
 ```bash
@@ -259,7 +269,7 @@ Be honest about what this is:
 The visible Further reading section renders this reviewed data by exhibit. The rollout retained the lab’s broader in-app reference catalog; these are the five primary sources selected for the exhibits and Challenge:
 
 - **Overview.** Steffen Wendzel, Sebastian Zander, Bernhard Fechner and Christian Herdin, “Pattern-Based Survey and Categorization of Network Covert Channel Techniques,” *ACM Computing Surveys*, 47(3), 2015, pp. 1–26. [doi:10.1145/2684195](https://doi.org/10.1145/2684195)
-- **Timing Channel and Challenge.** Serdar Cabuk, Carla E. Brodley and Clay Shields, “IP Covert Timing Channels,” *Proceedings of the 11th ACM Conference on Computer and Communications Security*, 2004, pp. 178–187. [doi:10.1145/1030083.1030108](https://doi.org/10.1145/1030083.1030108)
+- **Timing Channel and Challenge.** Serdar Cabuk, Carla E. Brodley and Clay Shields, “IP Covert Timing Channels: Design and Detection,” *Proceedings of the 11th ACM Conference on Computer and Communications Security*, 2004, pp. 178–187. [doi:10.1145/1030083.1030108](https://doi.org/10.1145/1030083.1030108)
 - **Timing Channel.** Claude E. Shannon, “A Mathematical Theory of Communication,” *The Bell System Technical Journal*, 27, 1948, pp. 379–423 and 623–656. [Official saved article (no DOI pinned in the Master Catalog)](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf)
 - **Packet-Order Channel.** Steffen Wendzel, “Protocol-independent Detection of ‘Messaging Ordering’ Network Covert Channels,” *Proceedings of the 14th International Conference on Availability, Reliability and Security*, 2019, pp. 1–8. [doi:10.1145/3339252.3341477](https://doi.org/10.1145/3339252.3341477)
 - **Overview.** Nitish Salwan, Sandeep Singh, Suket Arora and Amarpreet Singh, “An Insight to Covert Channels,” arXiv, 2013. [doi:10.48550/arxiv.1306.2252](https://doi.org/10.48550/arxiv.1306.2252)

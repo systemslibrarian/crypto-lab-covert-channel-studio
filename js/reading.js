@@ -20,7 +20,7 @@ export const READING_DATA = {
     cabuk: {
       doi: '10.1145/1030083.1030108',
       cite:
-        'Serdar Cabuk, Carla E. Brodley and Clay Shields, “IP Covert Timing Channels,” Proceedings of the 11th ACM Conference on Computer and Communications Security, 2004, pp. 178–187',
+        'Serdar Cabuk, Carla E. Brodley and Clay Shields, “IP Covert Timing Channels: Design and Detection,” Proceedings of the 11th ACM Conference on Computer and Communications Security, 2004, pp. 178–187',
       short: 'Cabuk, Brodley and Shields (2004)',
       library: 'CL11033',
       checkedUtc: '2026-12-12',
@@ -63,7 +63,7 @@ export const READING_DATA = {
       { paper: 'ordering', why: 'Sections 3–5 define message-ordering channels and evaluate the paper’s protocol-independent detection approach.' },
     ],
     challenge: [
-      { paper: 'cabuk', why: 'Use the regularity method and its dataset-specific evaluation as a model; this toy benchmark does not inherit a deployment accuracy guarantee.' },
+      { paper: 'cabuk', why: 'The paper shows that the regularity of a timing channel can tell it apart from other traffic, and measures how well two such tests work. The rates in this toy game say nothing about real networks.' },
     ],
   },
   labels: {
