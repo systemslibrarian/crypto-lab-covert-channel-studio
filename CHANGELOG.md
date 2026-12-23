@@ -35,7 +35,8 @@ All notable changes to Covert Channel Studio. The format is loosely based on
   and arguments are read as the page reads them (`True`/`False`, no argument, two arguments); the
   kit's helpers are the page's helpers.
 - The Challenge panel kept the student's program only until the student opened another section.
-  It now stays mounted.
+  It now stays mounted, except after the browser left the page and came back (Back button): the
+  old panel can no longer run a program then, so opening the section gives a new one.
 - The panel's title, rules and editor touched the border of the lab's card; the worked solution and
   the game record drew every token as a code chip.
 - Plain wording for students in the panel, the kit README and the contract; the card asks for a

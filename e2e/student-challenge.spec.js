@@ -136,4 +136,15 @@ test.describe.serial('Python timing Challenge', () => {
     await expect(page.locator('#student-code')).toHaveValue(source);
     await expect(page.locator('#student-completed')).toHaveText('10');
   });
+
+  test('after the browser left the page and came back, opening the section gives a panel that runs', async ({ page }) => {
+    await enter(page);
+    // Back can restore the same page after pagehide, which shuts the runner down for good.
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+    await page.locator('#nav .nav-link[data-section="timing"]').click();
+    await expect(page.locator('#main #sec-timing')).toBeVisible();
+    await page.locator('#nav .nav-link[data-section="challenge"]').click();
+    await expect(page.locator('#student-code')).toBeVisible();
+    await run(page, 10);
+  });
 });

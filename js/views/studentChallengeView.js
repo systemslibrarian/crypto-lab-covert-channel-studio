@@ -7,6 +7,11 @@ import { mountTimingChallenge } from '../student-challenge.js';
 // because the panel reads the shared program when it mounts.
 let mounted = null;
 
+// The panel shuts itself down when the browser leaves the page. If Back brings
+// the same page to life again, the kept panel would never run another program,
+// so forget it: opening the section then mounts a working one.
+window.addEventListener('pagehide', () => { mounted = null; });
+
 export function renderStudentChallengeView() {
   if (!mounted || location.hash.startsWith('#share=')) {
     mounted?.workspace.dispose();
