@@ -1,5 +1,5 @@
 /**
- * app.js — bootstrap: builds the global controls, the section navigation, and
+ * app.js — bootstrap: builds the global controls, the exhibit strip, and
  * drives the build/refresh lifecycle as the store changes. Hash-based routing
  * keeps sections linkable. Everything runs client-side; no student code or
  * simulation data is sent over the network.
@@ -12,7 +12,7 @@ import {
   SECTIONS, VIEW_MODES, MAX_MESSAGE_BYTES, VERSION,
 } from './state.js';
 import { append, clear } from './views/dom.js';
-import { headerControls, navGroups, footerContent } from './views/chromeView.js';
+import { headerControls, exhibitStrip, footerContent } from './views/chromeView.js';
 
 import { renderOverview } from './views/overviewView.js';
 import { renderDnsView } from './views/dnsView.js';
@@ -29,7 +29,6 @@ import { renderCacheView } from './views/cacheView.js';
 import { renderDetectionView } from './views/detectionView.js';
 import { renderDetectionChallengeView } from './views/challengeView.js';
 import { renderStudentChallengeView } from './views/studentChallengeView.js';
-import { readingSectionMarkup } from './reading.js';
 import { renderValidationView } from './views/validationView.js';
 import { renderWardenView } from './views/wardenView.js';
 import { renderComparisonView } from './views/comparisonView.js';
@@ -99,19 +98,12 @@ function buildHeader() {
 
 function buildNav() {
   clear(navEl);
-  append(navEl, navGroups(SECTIONS, go));
+  append(navEl, exhibitStrip(SECTIONS, go));
 }
 
 function buildFooter() {
   clear(footerEl);
   append(footerEl, footerContent(VERSION));
-}
-
-function buildReading() {
-  const reading = document.getElementById('lecture-reading');
-  if (!reading) return;
-  const parsed = new DOMParser().parseFromString(`<body>${readingSectionMarkup()}</body>`, 'text/html');
-  reading.replaceChildren(...Array.from(parsed.body.childNodes));
 }
 
 /**
@@ -165,7 +157,8 @@ function updateNav(activeId) {
 // state is shareable. Seed and mode appear only when they differ from default.
 function go(id) {
   if (!VALID.has(id)) id = 'overview';
-  setSection(id); // onStateChange syncs the URL
+  if (id === current.id) { scrollToExhibit(); syncUrl(); } // already open: the strip still leads to it
+  else setSection(id); // onStateChange syncs the URL
 }
 
 function parseHash() {
@@ -194,7 +187,23 @@ function syncUrl() {
   } catch { /* replaceState can throw in exotic contexts; ignore */ }
 }
 
+/**
+ * Further reading is a part of the page, not an exhibit, so its address opens no
+ * section: the open exhibit stays, and the reader lands on the list, just under
+ * the sticky header (`scroll-padding-top` in css/base.css). `#lecture-reading`
+ * is the address the list had before it moved to `#further-reading`.
+ * @returns {boolean} true when the hash was one of the two
+ */
+function landOnReading() {
+  const id = location.hash.replace(/^#/, '').split('?')[0];
+  if (id !== 'further-reading' && id !== 'lecture-reading') return false;
+  if (id === 'lecture-reading') history.replaceState(null, '', '#further-reading');
+  document.getElementById('further-reading').scrollIntoView({ block: 'start', behavior: 'instant' });
+  return true;
+}
+
 function applyHash() {
+  if (landOnReading()) return;
   const { section, seed, mode } = parseHash();
   let headerIsStale = false;
   if (seed != null && seed !== getState().seed) { setSeed(seed); headerIsStale = true; }
@@ -228,6 +237,17 @@ function applyHash() {
 // Sections whose layout actually depends on the Sender/Defender view mode.
 const VIEWMODE_SENSITIVE = new Set(['dns', 'icmp', 'timing', 'storage', 'ordering', 'http', 'hopping', 'stego', 'metadata', 'physical', 'cache']);
 
+/**
+ * Bring the top of the open exhibit just under the sticky header. The hero, the
+ * Challenge callout and the exhibit strip stand above #main, so scrolling to the
+ * top of the PAGE would leave the exhibit the reader just chose out of sight.
+ * `scroll-padding-top` in css/base.css keeps it clear of the header. 'instant'
+ * because `html` asks for smooth scrolling and this is a change of view.
+ */
+function scrollToExhibit() {
+  mainEl.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
 function renderSection(id, opts = {}) {
   const scroll = opts.scroll !== false;
   const focus = opts.focus !== false;
@@ -237,10 +257,10 @@ function renderSection(id, opts = {}) {
   mainEl.appendChild(node);
   current = { id, refresh };
   updateNav(id);
-  if (scroll) window.scrollTo({ top: 0, behavior: 'auto' });
+  if (scroll) scrollToExhibit();
   // Move focus into the new section so screen-reader users are taken to the
   // fresh content on navigation (not on in-place rebuilds).
-  if (focus) mainEl.focus({ preventScroll: !scroll });
+  if (focus) mainEl.focus({ preventScroll: true });
 }
 
 function onStateChange(state, meta = {}) {
@@ -271,15 +291,16 @@ function boot() {
   buildHeader();
   buildNav();
   buildFooter();
-  buildReading();
   wireSkipLink();
   subscribe(onStateChange);
   window.addEventListener('hashchange', applyHash);
 
   const start = VALID.has(section) ? section : 'overview';
-  if (start === getState().section) renderSection(start);
+  // The Overview opens at the top of the page, with the hero in view; a link to
+  // any other exhibit opens at that exhibit.
+  if (start === getState().section) renderSection(start, { scroll: false });
   else setSection(start);
-  syncUrl();
+  if (!landOnReading()) syncUrl();
 }
 
 boot();

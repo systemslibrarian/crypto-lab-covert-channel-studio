@@ -1,0 +1,66 @@
+{
+  "checkedUtc": "2026-12-12",
+  "scope": "The DOI entries of src/reading.json. The DOI metadata was checked on 12 December 2026; DataCite was used for the arXiv DOI after Crossref returned 404. These facts were recorded in js/reading.js before the list moved to src/reading.json; nothing was checked again for this file. The full title of 10.1145/1030083.1030108, with “Design and Detection”, was taken from OpenAlex in the Challenge review of 23 December 2026. The Shannon entry has no DOI pinned in the Master Catalog and links its official saved article.",
+  "records": [
+    {
+      "doi": "10.1145/2684195",
+      "title": "Pattern-Based Survey and Categorization of Network Covert Channel Techniques",
+      "authors": [
+        "Steffen Wendzel",
+        "Sebastian Zander",
+        "Bernhard Fechner",
+        "Christian Herdin"
+      ],
+      "year": 2015,
+      "venue": "ACM Computing Surveys",
+      "catalogId": "ARX-1406.2901v2",
+      "citation": "Steffen Wendzel, Sebastian Zander, Bernhard Fechner and Christian Herdin, “Pattern-Based Survey and Categorization of Network Covert Channel Techniques,” ACM Computing Surveys, vol. 47, no. 3, 2015, pp. 1–26.",
+      "metadataSource": "Crossref",
+      "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.1145/1030083.1030108",
+      "title": "IP Covert Timing Channels: Design and Detection",
+      "authors": [
+        "Serdar Cabuk",
+        "Carla E. Brodley",
+        "Clay Shields"
+      ],
+      "year": 2004,
+      "venue": "Proceedings of the 11th ACM Conference on Computer and Communications Security",
+      "catalogId": "CL11033",
+      "citation": "Serdar Cabuk, Carla E. Brodley and Clay Shields, “IP Covert Timing Channels: Design and Detection,” Proceedings of the 11th ACM Conference on Computer and Communications Security, 2004, pp. 178–187.",
+      "metadataSource": "Crossref",
+      "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.1145/3339252.3341477",
+      "title": "Protocol-independent Detection of ‘Messaging Ordering’ Network Covert Channels",
+      "authors": [
+        "Steffen Wendzel"
+      ],
+      "year": 2019,
+      "venue": "Proceedings of the 14th International Conference on Availability, Reliability and Security",
+      "catalogId": "ARX-2103.00499v1",
+      "citation": "Steffen Wendzel, “Protocol-independent Detection of ‘Messaging Ordering’ Network Covert Channels,” Proceedings of the 14th International Conference on Availability, Reliability and Security, 2019, pp. 1–8.",
+      "metadataSource": "Crossref",
+      "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.48550/arxiv.1306.2252",
+      "title": "An Insight to Covert Channels",
+      "authors": [
+        "Nitish Salwan",
+        "Sandeep Singh",
+        "Suket Arora",
+        "Amarpreet Singh"
+      ],
+      "year": 2013,
+      "venue": "arXiv",
+      "catalogId": "ARX-1306.2252v1",
+      "citation": "Nitish Salwan, Sandeep Singh, Suket Arora and Amarpreet Singh, “An Insight to Covert Channels,” arXiv, 2013.",
+      "metadataSource": "DataCite (Crossref returned 404)",
+      "checkedUtc": "2026-12-12"
+    }
+  ]
+}

@@ -18,7 +18,7 @@
  *   3. Exercise the hash router by clicking, with the real event loop, and see
  *      whether an uncaught exception lands anywhere along the way.
  *
- * So: boot the real page, walk all 25 sections through the sidebar the way a
+ * So: boot the real page, walk all 25 sections through the exhibit strip the way a
  * visitor does, and scan each rendered section with axe-core for WCAG 2.0 and
  * 2.1 A/AA — while watching the console and `pageerror` the whole time.
  */
@@ -80,6 +80,11 @@ function describeViolations(label, violations) {
  * transition, which is one painted frame. ACCESSIBILITY.md records the
  * measurement, how it was sampled, and why the frame is being carried rather
  * than designed out.
+ *
+ * The exhibit strip replaced that sidebar on 2026-12-23 and its cells have no
+ * transition, so there is nothing left to wait for and this returns at once. It
+ * stays so that a transition added to the strip later cannot bring the coin
+ * toss back.
  */
 async function navTransitionsSettled(page) {
   await page.waitForFunction(() => [...document.querySelectorAll('#nav .nav-link')]
@@ -113,7 +118,7 @@ test('the exhibit boots in a real browser under its own Content-Security-Policy'
   const navIds = await page.locator('#nav .nav-link').evaluateAll(
     (links) => links.map((link) => link.dataset.section),
   );
-  // Sorted: the sidebar groups sections for reading, the registry lists them
+  // Sorted: the strip numbers sections for reading, the registry lists them
   // for loading, and the two orders are allowed to differ. Membership is not.
   expect([...navIds].sort()).toEqual([...SECTION_IDS].sort());
 

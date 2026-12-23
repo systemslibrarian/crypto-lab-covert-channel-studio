@@ -1,5 +1,6 @@
 /* ============================================================================
-   layout.css — app shell, header, navigation, and the section workbench grid
+   layout.css — app shell, header, hero, exhibit strip, the workbench grid, and
+   the end of the page (Further reading, Related demos, verse)
    ========================================================================== */
 
 .app-header {
@@ -16,7 +17,9 @@
   border-bottom: 1px solid var(--border);
 }
 
-.brand { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }
+.brand { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.brand:hover .brand-title { text-decoration: underline; text-underline-offset: 2px; }
 .brand-mark {
   width: 38px; height: 38px; flex: none;
   border-radius: var(--r-md);
@@ -25,11 +28,9 @@
   display: grid; place-items: center;
   color: var(--text-invert); font-weight: 800; font-size: 1.1rem;
 }
-.brand-text h1 { font-size: 1.02rem; letter-spacing: -0.01em; }
-.brand-text p { font-size: var(--fs-xs); color: var(--text-faint); margin-top: 1px; }
-/* The way back to the Crypto Lab catalog. Underlined so it reads as a link
-   inside the line of text it sits in, not only by colour. */
-.brand-text p a.brand-home { color: var(--accent-2); text-decoration: underline; text-underline-offset: 2px; }
+.brand-text { display: flex; flex-direction: column; line-height: var(--lh-tight); }
+.brand-title { font-size: 1.02rem; font-weight: 650; }
+.brand-sub { font-size: var(--fs-xs); color: var(--text-faint); margin-top: 1px; }
 
 .header-controls {
   display: flex;
@@ -42,19 +43,44 @@
 .header-controls .msg-field { min-width: 220px; flex: 1 1 240px; max-width: 340px; }
 .header-controls .seed-field { width: 140px; }
 
-.app-body {
-  display: grid;
-  grid-template-columns: var(--nav-w) minmax(0, 1fr);
-  gap: 0;
-  max-width: var(--maxw);
+/* ---- The page column --------------------------------------------------------
+   One element holds the hero, the callout, the strip, <main>, Further reading,
+   Related demos and the footer, so all of them end on the same left and right
+   edges. 1120px is the width the exhibits have always had. */
+.page-column {
+  --page-pad: clamp(var(--sp-4), 4vw, var(--sp-7));
+  max-width: calc(1120px + 2 * var(--page-pad));
   margin: 0 auto;
-  align-items: start;
+  padding: 0 var(--page-pad);
+}
+
+/* ---- Hero ----------------------------------------------------------------- */
+.cl-hero {
+  display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;
+  gap: clamp(1rem, 4vw, 3rem);
+  margin: clamp(1rem, 3vw, 2rem) 0 1.5rem;
+}
+.cl-hero-main { flex: 1 1 22rem; min-width: min(100%, 20rem); }
+.cl-hero-title { margin: 0; font-size: clamp(1.6rem, 3.8vw, 2.7rem); font-weight: 700; line-height: 1.1; letter-spacing: 0.01em; }
+.cl-hero-sub { margin: 0.4rem 0 0; font-size: clamp(0.9rem, 1.6vw, 1.05rem); letter-spacing: 0.01em; }
+.cl-hero-desc { margin: 0.55rem 0 0; font-size: 1rem; line-height: 1.5; max-width: 60ch; }
+.cl-hero-why {
+  flex: 0 1 min(40%, 26rem); min-width: min(100%, 15rem);
+  padding: 0.85rem 1.05rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.cl-hero-why-label { display: block; color: var(--accent); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; }
+.cl-hero-why-text { margin: 0.35rem 0 0; font-size: 0.95rem; line-height: 1.5; }
+@media (max-width: 640px) {
+  .cl-hero { flex-direction: column; }
+  .cl-hero-main { flex-basis: auto; min-width: 0; }
+  .cl-hero-why { flex-basis: auto; width: 100%; }
 }
 
 .challenge-callout {
   display: block;
-  max-width: var(--maxw);
-  margin: var(--sp-3) auto 0;
   padding: var(--sp-2) var(--sp-5);
   border: 1px solid color-mix(in srgb, var(--accent) 60%, var(--border));
   border-radius: var(--r-md);
@@ -69,85 +95,73 @@
 .challenge-callout:hover { border-color: var(--accent); }
 .challenge-callout a:hover { text-decoration: underline; }
 
-.lecture-reading-host {
-  max-width: min(1120px, calc(100% - 2 * var(--sp-5)));
-  margin: 0 auto var(--sp-7);
-  padding: var(--sp-6);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  background: var(--surface-1);
+/* ---- Exhibit strip ----------------------------------------------------------
+   Twenty-five numbered cells, one per exhibit: five rows of five on a desktop,
+   three columns on a phone (two on the narrowest), never sideways scrolling.
+   Each cell draws its own top and left line and the list draws the right and
+   bottom edge. The lines are --border-control: 3.92:1 on the page, 3.78:1 on a
+   cell, 3.31:1 on a hovered cell (WCAG 1.4.11). The open exhibit is underlined
+   in the accent, 10:1 on a cell: an edge that is there or not, so the state is
+   not carried by hue alone. aria-current="page" is set in js/app.js. */
+.exhibit-strip { margin: 1.25rem 0 var(--sp-6); }
+.exhibit-strip > ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--border-control);
+  border-bottom: 1px solid var(--border-control);
+  border-radius: 8px;
+  overflow: hidden;
 }
-.lecture-reading-host h2 { margin-bottom: var(--sp-2); }
-.lecture-reading-host > p { max-width: 72ch; }
-.reading-list { display: grid; gap: var(--sp-4); margin-top: var(--sp-4); }
-.reading-list li { padding-left: var(--sp-2); }
-.reading-list a { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 2px; }
-.reading-refs { color: var(--text); font-weight: 700; }
-.reading-why { margin-top: var(--sp-1); font-size: var(--fs-sm); }
-
-.student-workspace-host { max-width: 1180px; }
-
-/* ---- Sidebar nav ---------------------------------------------------------- */
-.sidebar {
-  position: sticky;
-  top: var(--header-h);
-  align-self: start;
-  height: calc(100vh - var(--header-h));
-  overflow-y: auto;
-  padding: var(--sp-5) var(--sp-3) var(--sp-6) var(--sp-5);
-  border-right: 1px solid var(--border-faint);
-}
-.nav-group + .nav-group { margin-top: var(--sp-4); }
-.nav-group-title {
-  font-size: var(--fs-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--text-faint);
-  padding: 0 var(--sp-2);
-  margin-bottom: var(--sp-2);
-}
-.nav-link {
-  display: flex; align-items: center; gap: var(--sp-2);
-  width: 100%;
-  text-align: left;
-  padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-md);
-  border: 1px solid transparent;
-  background: none;
-  color: var(--text-dim);
-  font-size: var(--fs-sm);
-  cursor: pointer;
-  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-}
-.nav-link:hover { background: var(--surface-1); color: var(--text); }
-/* "You are here" is the most-used state indicator in the exhibit, and every cue
-   it had was both faint and colour-only: the tinted fill is 1.27:1 against the
-   sidebar, the tinted border 2.54:1 against the sidebar and 1.99:1 against its
-   own fill, and the label and index shift by 1.73:1 and 1.82:1. All under the
-   3:1 that WCAG 1.4.11 Non-text Contrast asks of a component state, with nothing
-   but hue to carry it (1.4.1). The segmented control had exactly this problem
-   and was fixed with an accent edge; this is the same treatment, turned to the
-   side the reader scans. The 3px bar is 10.39:1 against the sidebar and 8.15:1
-   against the tinted fill, and — being the presence of an edge rather than a
-   change of hue — it is a non-colour cue too. Fill, border and label colour stay
-   as redundant reinforcement. (aria-current="page" is set in js/app.js, so the
-   state was always exposed programmatically; this is the visual half.) */
-.nav-link[aria-current="page"] {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+.exhibit-strip > ol > li { display: flex; min-width: 0; margin: 0; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0.65rem 0.7rem;
+  border-style: solid;
+  border-width: 1px 0 3px 1px;
+  border-color: var(--border-control) transparent transparent var(--border-control);
+  border-radius: 0;
+  background: var(--surface-0);
   color: var(--text);
-  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
-  box-shadow: inset 3px 0 0 var(--accent);
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
 }
-.nav-link .nav-index {
-  font-size: var(--fs-xs); color: var(--text-faint);
-  width: 1.4em; text-align: right; flex: none;
+.exhibit-strip-num { display: block; margin-bottom: 0.2rem; color: var(--text-dim); font-size: 0.68rem; letter-spacing: 0.08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface-0)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-current="page"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-current="page"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .exhibit-strip-item { padding: 0.55rem 0.5rem; }
+  /* The twenty-fifth cell, the Challenge, takes the whole last row. */
+  .exhibit-strip > ol > li:last-child { grid-column: 1 / -1; }
 }
-.nav-link[aria-current="page"] .nav-index { color: var(--accent); }
+@media (max-width: 370px) {
+  .exhibit-strip > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Forced colours paint a transparent border, which would underline every cell. */
+@media (forced-colors: active) {
+  .exhibit-strip-item { border-bottom-color: Canvas; }
+  .exhibit-strip-item[aria-current="page"] { border-bottom-color: Highlight; }
+}
 
 /* ---- Main / sections ------------------------------------------------------ */
-.app-main { min-width: 0; padding: var(--sp-6) clamp(var(--sp-4), 4vw, var(--sp-7)) var(--sp-8); }
+.app-main { min-width: 0; }
 
-.section { max-width: 1120px; margin: 0 auto; }
 .section[hidden] { display: none; }
 
 .section-header { margin-bottom: var(--sp-6); max-width: 76ch; }
@@ -220,39 +234,11 @@
      brand and wrap onto their own rows; at a 320px viewport (the 400%-zoom
      reflow test) they stack three deep and the header becomes taller than the
      whole viewport. Pinned, it would then leave no reachable content at all —
-     WCAG 1.4.10 Reflow. Letting it scroll away costs nothing: the sidebar is
-     already a static strip at this width, so nothing depends on the header
-     staying put. --header-h goes to 0 so the offsets above collapse with it. */
+     WCAG 1.4.10 Reflow. Letting it scroll away costs nothing: nothing below it
+     is pinned at this width, so nothing depends on the header staying put.
+     --header-h goes to 0 so the offsets above collapse with it. */
   :root { --header-h: 0px; }
   .app-header { position: static; }
-
-  .app-body { grid-template-columns: 1fr; }
-  .challenge-callout { margin-inline: var(--sp-4); }
-  .lecture-reading-host { max-width: calc(100% - 2 * var(--sp-4)); padding: var(--sp-4); }
-
-  /* The desktop nav is four vertical columns. Laying those columns out
-     side-by-side and panning them horizontally (the old `overflow-x: auto` +
-     `min-width: max-content`) put roughly 810px of navigation in a 288px box and
-     made the strip ~480px tall, with two of the four groups off-screen to the
-     right and no affordance saying so — content that requires two-dimensional
-     scrolling, which is what 1.4.10 forbids. Reflow it instead: each group
-     becomes its own wrapping row of chips, so the nav gets shorter as well as
-     scroll-free. */
-  .sidebar {
-    position: static; height: auto; width: 100%;
-    border-right: none; border-bottom: 1px solid var(--border-faint);
-    display: flex; flex-wrap: wrap; gap: var(--sp-2); overflow-x: visible;
-    padding: var(--sp-3) var(--sp-4);
-  }
-  .nav-group {
-    flex: 1 1 100%; min-width: 0;
-    display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2);
-  }
-  .nav-group + .nav-group { margin-top: 0; }
-  .nav-group-title { flex: none; margin-bottom: 0; padding: 0; }
-  /* 4px + 4px + a 1.6 line box on --fs-sm clears the 24px minimum target of
-     WCAG 2.2 SC 2.5.8 without the chips needing extra spacing. */
-  .nav-link { width: auto; padding: var(--sp-1) var(--sp-2); }
 
   .split-2 { grid-template-columns: 1fr; }
 }
@@ -262,16 +248,40 @@
   .section-title { font-size: var(--fs-xl); }
 }
 
-/* ---- Footer --------------------------------------------------------------- */
-.app-footer {
-  max-width: var(--maxw); margin: 0 auto;
-  padding: var(--sp-6) clamp(var(--sp-4), 4vw, var(--sp-7));
-  border-top: 1px solid var(--border-faint);
-  color: var(--text-faint); font-size: var(--fs-sm);
-  display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); justify-content: space-between;
+/* ---- The end of the page: Further reading, Related demos, verse ----------- */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-1);
 }
-.app-footer a { color: var(--text-dim); }
-
-/* Per-channel nav glyph. Decorative — aria-hidden in the markup, and the
-   section label remains the button's accessible name. */
-.nav-icon { font-size: var(--fs-sm); line-height: 1; margin-right: 2px; opacity: 0.9; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 0.5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 0.85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: 0.65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
+#further-reading a { text-decoration: underline; text-underline-offset: 2px; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos li { margin: 0; }
+.related-demos a {
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.related-demos a:focus-visible { border-radius: var(--r-pill); }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: 0.35rem 0; line-height: 1.55; }
+.scripture-footer .footer-links { font-size: var(--fs-sm); }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem 0.9rem 0.85rem; }
+}

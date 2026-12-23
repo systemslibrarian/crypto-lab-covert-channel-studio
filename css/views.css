@@ -7,7 +7,6 @@
 .ctrl-label-inline { font-size: var(--fs-xs); color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.08em; }
 .seed-field { display: flex; flex-direction: column; gap: 4px; }
 .seed-field label { font-size: var(--fs-xs); color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.08em; }
-.foot-note { color: var(--text-faint); max-width: 46ch; }
 
 /* ---- Overview ------------------------------------------------------------- */
 .ov-dynamic { margin: var(--sp-4) 0; }

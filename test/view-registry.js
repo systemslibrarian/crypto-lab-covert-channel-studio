@@ -59,7 +59,7 @@ export async function loadViews() {
  * Python Challenge is exercised against the production build in Playwright;
  * Node cannot type-strip the pinned package's TypeScript inside node_modules.
  * The header controls,
- * the sidebar links and the footer are built by js/views/chromeView.js and
+ * the exhibit strip and the footer line are built by js/views/chromeView.js and
  * mounted by js/app.js into containers index.html declares — so until this
  * existed, the two most-visited components in the exhibit were measured by no
  * gate at all. That is the systemic reason a colour-only, 1.27:1 current-page
@@ -75,13 +75,25 @@ export async function loadViews() {
 
 /** Substrings index.html must still contain for the skeleton below to be true. */
 export const CHROME_INDEX_MARKERS = [
-  '<header class="app-header">',
-  '<div class="brand">',
-  '<div class="brand-mark" aria-hidden="true">CC</div>',
-  '<div class="brand-text">',
+  '<header class="app-header cl-topbar">',
+  '<a class="brand" href="https://crypto-lab.systemslibrarian.dev/">',
+  '<span class="brand-mark" aria-hidden="true">CL</span>',
+  '<span class="brand-text">',
+  '<span class="brand-title">Crypto Lab</span>',
+  '<span class="brand-sub">systemslibrarian.dev</span>',
   '<div class="header-controls" id="header-controls"></div>',
-  '<nav class="sidebar" id="nav" aria-label="Exhibit sections"></nav>',
-  '<footer class="app-footer" id="footer"></footer>',
+  '<div class="page-column">',
+  '<div class="cl-hero">',
+  '<div class="cl-hero-main">',
+  '<h1 class="cl-hero-title">Covert Channel Studio</h1>',
+  '<p class="cl-hero-sub">Hidden communication in protocols, timing &amp; media</p>',
+  '<p class="cl-hero-desc">',
+  '<aside class="cl-hero-why" aria-label="Why it matters">',
+  '<span class="cl-hero-why-label">WHY IT MATTERS</span>',
+  '<p class="cl-hero-why-text">',
+  '<nav class="exhibit-strip" id="nav" aria-label="Exhibits"></nav>',
+  '<footer class="scripture-footer">',
+  '<p class="footer-links" id="footer"></p>',
 ];
 
 /**
@@ -92,21 +104,19 @@ export const CHROME_INDEX_MARKERS = [
  */
 export async function loadChrome() {
   const { el, div } = await import('../js/views/dom.js');
-  const { headerControls, navGroups, footerContent } = await import('../js/views/chromeView.js');
+  const { headerControls, exhibitStrip, footerContent } = await import('../js/views/chromeView.js');
   const { SECTIONS, VIEW_MODES, MAX_MESSAGE_BYTES, VERSION } = await import('../js/state.js');
   const noop = () => {};
 
   return [
     ['chrome-header', (state) => ({
-      node: el('header', { class: 'app-header' },
+      node: el('header', { class: 'app-header cl-topbar' },
         // Static in index.html, reproduced here so its text is measured too.
-        div({ class: 'brand' },
-          div({ class: 'brand-mark', attrs: { 'aria-hidden': 'true' }, text: 'CC' }),
-          div({ class: 'brand-text' },
-            el('h1', { text: 'Covert Channel Studio' }),
-            el('p', {},
-              el('a', { class: 'brand-home', attrs: { href: 'https://crypto-lab.systemslibrarian.dev/' }, text: 'Crypto Lab' }),
-              ' · hidden communication in protocols, timing & media'))),
+        el('a', { class: 'brand', attrs: { href: 'https://crypto-lab.systemslibrarian.dev/' } },
+          el('span', { class: 'brand-mark', attrs: { 'aria-hidden': 'true' }, text: 'CL' }),
+          el('span', { class: 'brand-text' },
+            el('span', { class: 'brand-title', text: 'Crypto Lab' }),
+            el('span', { class: 'brand-sub', text: 'systemslibrarian.dev' }))),
         div({ class: 'header-controls' }, ...headerControls({
           message: state.message,
           seed: state.seed,
@@ -116,17 +126,34 @@ export async function loadChrome() {
           onMessage: noop, onSeed: noop, onViewMode: noop,
         }))),
     })],
+    ['chrome-hero', () => ({
+      // Static in index.html: the page title and sub-line that used to stand in
+      // the header, and the standard hero text beside them.
+      node: div({ class: 'page-column' },
+        div({ class: 'cl-hero' },
+          div({ class: 'cl-hero-main' },
+            el('h1', { class: 'cl-hero-title', text: 'Covert Channel Studio' }),
+            el('p', { class: 'cl-hero-sub', text: 'Hidden communication in protocols, timing & media' }),
+            el('p', { class: 'cl-hero-desc', text: 'What this lab shows' })),
+          el('aside', { class: 'cl-hero-why', attrs: { 'aria-label': 'Why it matters' } },
+            el('span', { class: 'cl-hero-why-label', text: 'WHY IT MATTERS' }),
+            el('p', { class: 'cl-hero-why-text', text: 'Why it matters' })))),
+    })],
     ['chrome-nav', () => {
-      const node = el('nav', { class: 'sidebar', attrs: { 'aria-label': 'Exhibit sections' } },
-        ...navGroups(SECTIONS, noop));
+      const node = el('nav', { class: 'exhibit-strip', attrs: { 'aria-label': 'Exhibits' } },
+        ...exhibitStrip(SECTIONS, noop));
       // app.js marks the active link as the route changes; the resting styles
       // are measured on the others.
-      const [first] = node.childNodes[0].childNodes.filter((n) => n.className === 'nav-link');
+      const [first] = node.childNodes[0].childNodes[0].childNodes
+        .filter((n) => (n.className || '').split(' ').includes('nav-link'));
       if (first) first.setAttribute('aria-current', 'page');
       return { node };
     }],
     ['chrome-footer', () => ({
-      node: el('footer', { class: 'app-footer' }, ...footerContent(VERSION)),
+      node: el('footer', { class: 'scripture-footer' },
+        el('p', { class: 'footer-links' }, ...footerContent(VERSION)),
+        // Static in index.html, reproduced here so its colour is measured too.
+        el('p', { text: 'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31' })),
     })],
   ];
 }

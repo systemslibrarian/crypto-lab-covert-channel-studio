@@ -126,17 +126,14 @@
   --dur-slow: 420ms;
 
   /* Layout */
-  --nav-w: 248px;
-  --maxw: 1500px;
-
   /* Height of the sticky .app-header. Everything that has to clear the header —
-     the sidebar, the sticky workbench panels, and scroll-padding-top — keys off
+     the sticky workbench panels and scroll-padding-top — keys off
      this instead of repeating a magic pixel constant.
 
      It is in REM on purpose. The header is built entirely from rem-sized type
      and spacing, so a reader who raises the browser's default font size (rather
      than using page zoom) makes the real header taller; a px constant would not
-     follow it and the header would start covering the top of the sidebar. That
+     follow it and the header would start covering the top of the content. That
      is WCAG 1.4.4 Resize Text, which page zoom satisfies but text-only zoom does
      not. Derivation of the one-row desktop header, at any root size:
        padding      --sp-3 x2                                = 1.500rem

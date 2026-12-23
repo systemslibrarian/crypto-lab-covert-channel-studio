@@ -123,7 +123,7 @@ const isControl = (n) => CONTROL_TAGS.has(n.tagName)
 installDomShim();
 const { getState, setViewMode } = await import('../js/state.js');
 // The section views plus the app chrome — the header's message/seed fields and
-// view-mode switch, and the sidebar's 24 nav links, are controls too.
+// view-mode switch, and the exhibit strip's 25 buttons, are controls too.
 const VIEWS = [...await loadViews(), ...await loadChrome()];
 
 /** The <label> that drives a visually-hidden input, if there is one. */
@@ -238,7 +238,7 @@ test('target size: responsive overrides do not shrink a control below 24px', () 
   // a 2.5.8 failure; @media rules are checked separately because the shim has no
   // viewport.
   const failures = [];
-  const interactive = /^\.(btn|seg-btn|nav-link|quiz-choice|ctrl-select|ctrl-range|msg-input|srm-rm|switch-track)\b/;
+  const interactive = /^\.(btn|seg-btn|nav-link|exhibit-strip-item|quiz-choice|ctrl-select|ctrl-range|msg-input|srm-rm|switch-track)\b/;
   for (const r of allRules()) {
     if (!r.media) continue;
     for (const sel of r.selectors) {

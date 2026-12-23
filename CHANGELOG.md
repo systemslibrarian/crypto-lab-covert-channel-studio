@@ -3,6 +3,22 @@
 All notable changes to Covert Channel Studio. The format is loosely based on
 [Keep a Changelog](https://keepachangelog.com/), and the project uses semantic-ish versioning.
 
+## [Unreleased] — 2026-12-23 — The shared Crypto Lab page layout
+
+### Changed
+- The page follows the layout every Crypto Lab exhibit shares: top bar, hero with a "Why it
+  matters" box, Challenge callout, numbered exhibit strip, the exhibits, Further reading, Related
+  demos and the closing verse, all on one content column.
+- The exhibit strip replaces the sidebar. It lists the same 25 sections in the same order and keeps
+  every `#` address; choosing an exhibit brings its top just under the header.
+- Further reading keeps its five sources, now held in `src/reading.json` and written into the page
+  and the README by `scripts/reading-sync.mjs`; `npm run build` checks that they match.
+  `#further-reading` and its older address `#lecture-reading` land on the list and leave the open
+  exhibit open.
+
+### Added
+- A Related demos list, from `src/related.json`.
+
 ## [Unreleased] — 2026-12-23 — Python Challenge review
 
 ### Fixed

@@ -17,35 +17,35 @@ export const VERSION = '1.6.0';
 /** View modes (never labelled "attacker" — neutral, educational framing). */
 export const VIEW_MODES = { SENDER: 'sender', DEFENDER: 'defender' };
 
-/** Per-channel identity: `icon` is shown in the nav, and `css/views.css` scopes a
+/** The exhibits, in the order the strip numbers them. `css/views.css` scopes a
  *  matching `--accent` to each channel's `#sec-<id>`. Purely decorative — colour
  *  is never the only carrier of meaning anywhere in the exhibit. */
 export const SECTIONS = [
-  { id: 'overview', label: 'Overview', group: 'Start' },
-  { id: 'dns', label: 'DNS Channel', group: 'Channels', icon: '\u{1F310}' },
-  { id: 'icmp', label: 'ICMP Echo Channel', group: 'Channels', icon: '\u{1F4E1}' },
-  { id: 'timing', label: 'Timing Channel', group: 'Channels', icon: '\u{23F1}' },
-  { id: 'storage', label: 'Storage Channel', group: 'Channels', icon: '\u{1F4E6}' },
-  { id: 'ordering', label: 'Packet-Order Channel', group: 'Channels', icon: '\u{1F500}' },
-  { id: 'http', label: 'HTTP Header Channel', group: 'Channels', icon: '\u{1F4E8}' },
-  { id: 'hopping', label: 'Protocol-Hopping Channel', group: 'Channels', icon: '\u{1F503}' },
-  { id: 'stego', label: 'Image Steganography', group: 'Channels', icon: '\u{1F5BC}' },
-  { id: 'metadata', label: 'Library Records', group: 'Channels', icon: '\u{1F4DA}' },
-  { id: 'physical', label: 'Air-Gap Optical Channel', group: 'Channels', icon: '\u{1F4A1}' },
-  { id: 'cache', label: 'Shared-Cache Channel', group: 'Channels', icon: '\u{1F5C4}' },
-  { id: 'detection', label: 'Detection Console', group: 'Analysis' },
-  { id: 'detection-challenge', label: 'Detection Challenge', group: 'Analysis' },
-  { id: 'validation', label: 'Detector Validation Lab', group: 'Analysis' },
-  { id: 'warden', label: 'Active Warden Lab', group: 'Analysis' },
-  { id: 'compare', label: 'Compare Channels', group: 'Analysis' },
-  { id: 'atlas', label: 'Carrier Atlas', group: 'Analysis' },
-  { id: 'cases', label: 'Case Studies', group: 'Analysis' },
-  { id: 'srm', label: 'Shared-Resource Matrix', group: 'Analysis' },
-  { id: 'concepts', label: 'What Makes a Channel Covert?', group: 'Analysis' },
-  { id: 'defense', label: 'Defensive Takeaways', group: 'Analysis' },
-  { id: 'glossary', label: 'Glossary', group: 'Reference' },
-  { id: 'quiz', label: 'Knowledge Check', group: 'Reference' },
-  { id: 'challenge', label: 'Challenge', group: 'Challenge', icon: '\u{1F3AF}' },
+  { id: 'overview', label: 'Overview' },
+  { id: 'dns', label: 'DNS Channel' },
+  { id: 'icmp', label: 'ICMP Echo Channel' },
+  { id: 'timing', label: 'Timing Channel' },
+  { id: 'storage', label: 'Storage Channel' },
+  { id: 'ordering', label: 'Packet-Order Channel' },
+  { id: 'http', label: 'HTTP Header Channel' },
+  { id: 'hopping', label: 'Protocol-Hopping Channel' },
+  { id: 'stego', label: 'Image Steganography' },
+  { id: 'metadata', label: 'Library Records' },
+  { id: 'physical', label: 'Air-Gap Optical Channel' },
+  { id: 'cache', label: 'Shared-Cache Channel' },
+  { id: 'detection', label: 'Detection Console' },
+  { id: 'detection-challenge', label: 'Detection Challenge' },
+  { id: 'validation', label: 'Detector Validation Lab' },
+  { id: 'warden', label: 'Active Warden Lab' },
+  { id: 'compare', label: 'Compare Channels' },
+  { id: 'atlas', label: 'Carrier Atlas' },
+  { id: 'cases', label: 'Case Studies' },
+  { id: 'srm', label: 'Shared-Resource Matrix' },
+  { id: 'concepts', label: 'What Makes a Channel Covert?' },
+  { id: 'defense', label: 'Defensive Takeaways' },
+  { id: 'glossary', label: 'Glossary' },
+  { id: 'quiz', label: 'Knowledge Check' },
+  { id: 'challenge', label: 'Challenge' },
 ];
 
 const DEFAULT_STATE = {

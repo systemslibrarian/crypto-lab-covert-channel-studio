@@ -13,7 +13,7 @@
  *      focus somewhere                                           (2.4.3, 3.2.2)
  *   4. heading levels describe the real outline                  (1.3.1)
  *   5. status regions are polite, atomic, small, and survive re-render (4.1.3)
- *   6. the app chrome — header controls, sidebar nav, footer     (4.1.2, 2.1.1)
+ *   6. the app chrome — header controls, exhibit strip, footer   (4.1.2, 2.1.1)
  *
  * (2) and (3) are the additions that close the gate's two historic blind spots:
  * the old region matcher named `table-wrap`/`timeline-wrap` literally, so
@@ -237,7 +237,7 @@ test('a11y: the focus gate itself catches a self-destroying button', () => {
 
 /* ---- 6: the app chrome ------------------------------------------------------
  * The 24 original section views are only the middle of the page. The header's global
- * controls, the sidebar's 24 links and the footer are built by
+ * controls, the exhibit strip's 25 buttons and the footer line are built by
  * js/views/chromeView.js and were, until this test, measured by nothing — which
  * is the systemic reason a colour-only current-page indicator survived a full
  * accessibility pass. The gates render them through test/view-registry.js.
@@ -264,19 +264,21 @@ test('a11y: chrome controls have accessible names, and the nav is a labelled lan
 
       const controls = walk(node, (n) => ['BUTTON', 'SELECT', 'TEXTAREA'].includes(n.tagName)
         || (n.tagName === 'INPUT' && ['text', 'search', 'range', 'checkbox', 'radio', 'file'].includes(n.getAttribute('type'))));
-      assert.ok(controls.length > 0 || id === 'chrome-footer',
+      // The hero and the footer are text only.
+      assert.ok(controls.length > 0 || ['chrome-hero', 'chrome-footer'].includes(id),
         `${id} [${mode}]: renders no controls — has the chrome stopped being built here?`);
       for (const c of controls) {
         assert.ok(accessibleName(c, node).length > 0,
           `${id} [${mode}]: ${describe(c)} has no accessible name`);
       }
 
-      // `.sidebar` is `overflow-y: auto`, so it is a scroll container — but the
-      // rule the section views follow (tabindex + role=region + aria-label) is
-      // the WRONG fix here twice over: role=region would replace the navigation
-      // landmark role, and a container whose content is 24 focusable buttons is
-      // already keyboard-reachable, because tabbing through them scrolls it.
-      // What it does owe is a name for the landmark.
+      // The old sidebar was `overflow-y: auto`, so it was a scroll container; the
+      // exhibit strip that replaced it does not scroll. The rule stays for any
+      // chrome that does. The rule the section views follow (tabindex +
+      // role=region + aria-label) would be the WRONG fix on a navigation
+      // landmark twice over: role=region would replace the landmark role, and a
+      // container full of focusable buttons is already keyboard-reachable,
+      // because tabbing through them scrolls it. What it owes is a name.
       for (const scroller of walk(node, (n) => [...SCROLLERS].some((c) => hasClass(n, c)))) {
         const focusable = walk(scroller, (n) => ['BUTTON', 'A', 'SELECT', 'TEXTAREA', 'INPUT'].includes(n.tagName)
           || n.getAttribute('tabindex') != null);
@@ -296,14 +298,21 @@ test('a11y: every nav link names its section and carries no colour-only state', 
   const { node } = navFactory(getState());
   const links = walk(node, (n) => hasClass(n, 'nav-link'));
   assert.ok(links.length >= 20, `expected the exhibit's section links, found ${links.length}`);
+  assert.equal(node.getAttribute('aria-label'), 'Exhibits', 'the strip is a named navigation landmark');
   for (const link of links) {
     assert.equal(link.tagName, 'BUTTON', 'a nav link must be a real control');
     assert.ok((link.textContent || '').trim().length > 0, 'a nav link with no text has no accessible name');
     assert.ok(link.dataset.section, 'a nav link with no data-section cannot be marked current by app.js');
   }
+  // Numbered 01, 02, … with the number kept out of the accessible name, and the
+  // Challenge last.
+  assert.deepEqual(links.map((l) => l.childNodes[0].textContent),
+    links.map((_, i) => String(i + 1).padStart(2, '0')));
+  for (const link of links) assert.equal(link.childNodes[0].getAttribute('aria-hidden'), 'true');
+  assert.equal(links.at(-1).dataset.section, 'challenge');
   // The current item is exposed programmatically, not by colour alone. The
-  // visual half — an inset accent bar at 10.39:1 — is asserted by
-  // test/contrast.test.js's 1.4.11 gate, which now renders the chrome.
+  // visual half is the 3px accent underline of css/layout.css, 10:1 on a cell;
+  // the cell lines are held to 3:1 by test/contrast.test.js's 1.4.11 gate.
   const current = links.filter((l) => l.getAttribute('aria-current') === 'page');
   assert.equal(current.length, 1,
     `expected exactly one aria-current="page" link in the rendered nav, found ${current.length}`);

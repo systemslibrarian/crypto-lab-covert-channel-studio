@@ -86,8 +86,9 @@ The lab needs no accounts, no logins, and no setup. A session is three moves.
 
 ### 1. Point students at the live URL
 
-Share <https://systemslibrarian.github.io/crypto-lab-covert-channel-studio/>. The left-hand
-navigation is grouped **Start · Channels · Analysis · Reference**. Three global controls sit at the
+Share <https://systemslibrarian.github.io/crypto-lab-covert-channel-studio/>. The numbered
+exhibit strip under the Challenge callout runs from the Overview (01) through the channels (02–12),
+the analysis exhibits (13–22) and the reference pages (23–24) to the Challenge (25). Three global controls sit at the
 top of every page:
 
 | Control | What it does | Teaching use |

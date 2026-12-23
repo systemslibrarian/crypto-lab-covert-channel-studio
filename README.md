@@ -20,8 +20,9 @@ Covert Channel Studio is a polished, browser-based **educational security lab** 
 - [Accessibility](#accessibility)
 - [Browser support](#browser-support)
 - [Limitations](#limitations)
-- [References](#references)
 - [License](#license)
+- [Further reading](#further-reading)
+- [Related demos](#related-demos)
 
 ## Purpose & educational scope
 
@@ -137,6 +138,8 @@ A fully static site: vanilla JavaScript ES modules, no framework and no backend.
     /utils     utf8.js, bits.js, seededRandom.js, statistics.js (incl. published
                detection methods: CCE, Cabuk regularity, KL divergence, chi-square)
     /challenge timing-game.js (balanced student-written Python game contract)
+  /src     reading.json and related.json (the Further reading and Related demos lists)
+  /scripts reading-sync.mjs (writes both lists into index.html and this README)
   /python  native oracle, runner, fixtures, starter, solution, and tests
   /assets  sample-cover-image.png (small, generated locally)
   /test    node --test suites for utf8/bits/seededRandom/statistics, the published
@@ -224,7 +227,7 @@ This repo ships a workflow at `.github/workflows/deploy-pages.yml` that runs the
 
 ## Challenge: tell covert timing from ordinary traffic
 
-The Challenge panel (`#challenge`, last in the sidebar) asks students to write a detector in Python.
+The Challenge panel (`#challenge`, last in the exhibit strip) asks students to write a detector in Python.
 
 - **What the program receives.** `oracle.sample(None)`, once per game, returns 88 gaps between packets in milliseconds (each rounded to 0.1 ms), with `unit` and `length`. In every game the lab flips a fair coin: a clean trace is ordinary bursty traffic (exponential gaps with a mean of 120, 180 or 240 ms); a covert trace is the lab's two-level timing sender with fresh random message bits (100 or 300 ms per gap, jitter 0, 8, 16, 28 or 45 ms). Every gap is drawn fresh with its own seed.
 - **What it returns, and the win rule.** `1` for covert or `0` for clean; a game is won when the answer is the hidden class. A second call, another argument, another return value, an error or more than 4 seconds ends the run.
@@ -250,7 +253,7 @@ Tests cover the utilities, every channel/detector pair, the balanced Challenge c
 - Sender/receiver and defender view modes are reachable and operable without a pointer.
 - Meaning is never carried by colour alone (bits, anomaly levels, and status all pair colour with a glyph or label).
 - An **automated accessibility gate** (`test/a11y.test.js`) renders every view in both modes and fails the build if any control lacks an accessible name or any scrollable region is not a focusable, labelled region.
-- [ACCESSIBILITY.md](ACCESSIBILITY.md) lists what each gate holds, and records the one measured WCAG 1.4.3 shortfall the exhibit is carrying — a single frame of the sidebar's route-change transition — with the measurement, the sampling method, and the reason it was not changed.
+- [ACCESSIBILITY.md](ACCESSIBILITY.md) lists what each gate holds, and keeps the record of one measured WCAG 1.4.3 shortfall — a single frame of the old sidebar's route-change transition — which ended when the exhibit strip replaced the sidebar.
 
 ## Browser support
 
@@ -264,16 +267,35 @@ Be honest about what this is:
 - **Simple statistics are indicators, not verdicts.** The detection console uses entropy, frequency, and regularity measures as teaching instruments. Real detection pipelines combine many signals, baselines, and context; a lit indicator here means "worth a look," never "proven covert channel."
 - **Toy messages only.** The 24-byte cap keeps every example small enough to trace bit-by-bit; nothing here says anything about real-world channel capacity.
 
-## References
-
-The visible Further reading section renders this reviewed data by exhibit. The rollout retained the lab’s broader in-app reference catalog; these are the five primary sources selected for the exhibits and Challenge:
-
-- **Overview.** Steffen Wendzel, Sebastian Zander, Bernhard Fechner and Christian Herdin, “Pattern-Based Survey and Categorization of Network Covert Channel Techniques,” *ACM Computing Surveys*, 47(3), 2015, pp. 1–26. [doi:10.1145/2684195](https://doi.org/10.1145/2684195)
-- **Timing Channel and Challenge.** Serdar Cabuk, Carla E. Brodley and Clay Shields, “IP Covert Timing Channels: Design and Detection,” *Proceedings of the 11th ACM Conference on Computer and Communications Security*, 2004, pp. 178–187. [doi:10.1145/1030083.1030108](https://doi.org/10.1145/1030083.1030108)
-- **Timing Channel.** Claude E. Shannon, “A Mathematical Theory of Communication,” *The Bell System Technical Journal*, 27, 1948, pp. 379–423 and 623–656. [Official saved article (no DOI pinned in the Master Catalog)](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf)
-- **Packet-Order Channel.** Steffen Wendzel, “Protocol-independent Detection of ‘Messaging Ordering’ Network Covert Channels,” *Proceedings of the 14th International Conference on Availability, Reliability and Security*, 2019, pp. 1–8. [doi:10.1145/3339252.3341477](https://doi.org/10.1145/3339252.3341477)
-- **Overview.** Nitish Salwan, Sandeep Singh, Suket Arora and Amarpreet Singh, “An Insight to Covert Channels,” arXiv, 2013. [doi:10.48550/arxiv.1306.2252](https://doi.org/10.48550/arxiv.1306.2252)
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Further reading
+
+The Defensive Takeaways exhibit keeps the lab’s broader reference catalog. These are the five primary sources selected for the exhibits and the Challenge; each note starts with the name of the exhibit it belongs to.
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Overview.** Steffen Wendzel, Sebastian Zander, Bernhard Fechner and Christian Herdin, “Pattern-Based Survey and Categorization of Network Covert Channel Techniques,” ACM Computing Surveys, vol. 47, no. 3, 2015, pp. 1–26. [doi:10.1145/2684195](https://doi.org/10.1145/2684195). Overview: Sections 3–5 organize network covert channels by the traffic property they manipulate and scope the countermeasure discussion.
+- **Timing Channel, Challenge.** Serdar Cabuk, Carla E. Brodley and Clay Shields, “IP Covert Timing Channels: Design and Detection,” Proceedings of the 11th ACM Conference on Computer and Communications Security, 2004, pp. 178–187. [doi:10.1145/1030083.1030108](https://doi.org/10.1145/1030083.1030108). Timing Channel: Sections 3–5 define the timing-channel regularity statistic and report its detector results under the paper’s own traffic datasets. Challenge: The paper shows that the regularity of a timing channel can tell it apart from other traffic, and measures how well two such tests work. The rates in this toy game say nothing about real networks.
+- **Timing Channel.** Claude E. Shannon, “A Mathematical Theory of Communication,” The Bell System Technical Journal, vol. 27, 1948, pp. 379–423 and 623–656 (official saved article; no DOI pinned in the Master Catalog). [Official source (no DOI)](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf). Timing Channel: Parts I–II define channel capacity and the noisy-channel setting behind the exhibit’s capacity and reliability language.
+- **Packet-Order Channel.** Steffen Wendzel, “Protocol-independent Detection of ‘Messaging Ordering’ Network Covert Channels,” Proceedings of the 14th International Conference on Availability, Reliability and Security, 2019, pp. 1–8. [doi:10.1145/3339252.3341477](https://doi.org/10.1145/3339252.3341477). Packet-Order Channel: Sections 3–5 define message-ordering channels and evaluate the paper’s protocol-independent detection approach.
+- **Overview.** Nitish Salwan, Sandeep Singh, Suket Arora and Amarpreet Singh, “An Insight to Covert Channels,” arXiv, 2013. [doi:10.48550/arxiv.1306.2252](https://doi.org/10.48550/arxiv.1306.2252). Overview: The overview sections distinguish storage and timing carriers and supply the terminology used in the opening model.
+
+<!-- END GENERATED FURTHER READING -->
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Stego Suite](https://systemslibrarian.github.io/crypto-lab-stego-suite/)
+- [Subliminal Channels](https://systemslibrarian.github.io/crypto-lab-subliminal-channels/)
+- [Anamorphic Channel](https://systemslibrarian.github.io/crypto-lab-anamorphic/)
+- [J-UNIWARD](https://systemslibrarian.github.io/crypto-lab-j-uniward/)
+- [Timing Side-Channel](https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/)
+- [Sphinx Mix](https://systemslibrarian.github.io/crypto-lab-sphinx-mix/)
+
+<!-- END GENERATED RELATED DEMOS -->

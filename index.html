@@ -43,38 +43,85 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="app-header">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">CC</div>
-      <div class="brand-text">
-        <h1>Covert Channel Studio</h1>
-        <p><a class="brand-home" href="https://crypto-lab.systemslibrarian.dev/">Crypto Lab</a> · hidden communication in protocols, timing &amp; media</p>
-      </div>
-    </div>
+  <header class="app-header cl-topbar">
+    <a class="brand" href="https://crypto-lab.systemslibrarian.dev/">
+      <span class="brand-mark" aria-hidden="true">CL</span>
+      <span class="brand-text">
+        <span class="brand-title">Crypto Lab</span>
+        <span class="brand-sub">systemslibrarian.dev</span>
+      </span>
+    </a>
     <div class="header-controls" id="header-controls"></div>
   </header>
 
-  <aside class="challenge-callout" aria-label="Challenge entry">
-    <a href="#challenge"><span aria-hidden="true">🎯</span> Challenge — write your own attack in Python and measure it <span aria-hidden="true">→</span></a>
-  </aside>
-
-  <div class="app-body">
-    <nav class="sidebar" id="nav" aria-label="Exhibit sections"></nav>
-    <main class="app-main" id="main" tabindex="-1"></main>
-  </div>
-
-  <div id="lecture-reading" class="lecture-reading-host" aria-live="off"></div>
-
-  <footer class="app-footer" id="footer"></footer>
-
-  <noscript>
-    <div class="noscript-note">
-      <h2>JavaScript is required</h2>
-      <p>Covert Channel Studio is an interactive simulation that runs entirely in your
-      browser with no backend. Please enable JavaScript to explore the exhibit. All
-      activity is local — nothing is sent over the network.</p>
+  <!-- One column: the hero, the exhibits and the three closing blocks share its left and right edges. -->
+  <div class="page-column">
+    <div class="cl-hero">
+      <div class="cl-hero-main">
+        <h1 class="cl-hero-title">Covert Channel Studio</h1>
+        <p class="cl-hero-sub">Hidden communication in protocols, timing &amp; media</p>
+        <p class="cl-hero-desc">See how covert channels work, how they differ from ordinary tunneling and steganography, and, just as importantly, how defenders detect them, in a simulation that runs entirely in your browser.</p>
+      </div>
+      <aside class="cl-hero-why" aria-label="Why it matters">
+        <span class="cl-hero-why-label">WHY IT MATTERS</span>
+        <p class="cl-hero-why-text">Hidden information does not always live in a packet payload. It can live in a field value, in an ordering, in a protocol’s structure, or simply in when something happens. Hiding content is not the same as hiding the existence or purpose of communication.</p>
+      </aside>
     </div>
-  </noscript>
+
+    <aside class="challenge-callout" aria-label="Challenge entry">
+      <a href="#challenge"><span aria-hidden="true">🎯</span> Challenge — write your own attack in Python and measure it <span aria-hidden="true">→</span></a>
+    </aside>
+
+    <nav class="exhibit-strip" id="nav" aria-label="Exhibits"></nav>
+
+    <main class="app-main" id="main" tabindex="-1">
+      <noscript>
+        <div class="noscript-note">
+          <h2>JavaScript is required</h2>
+          <p>Covert Channel Studio is an interactive simulation that runs entirely in your
+          browser with no backend. Please enable JavaScript to explore the exhibit. All
+          activity is local — nothing is sent over the network.</p>
+        </div>
+      </noscript>
+    </main>
+
+    <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Overview.</strong> Steffen Wendzel, Sebastian Zander, Bernhard Fechner and Christian Herdin, “Pattern-Based Survey and Categorization of Network Covert Channel Techniques,” ACM Computing Surveys, vol. 47, no. 3, 2015, pp. 1–26. <a href="https://doi.org/10.1145/2684195" target="_blank" rel="noopener noreferrer">doi:10.1145/2684195</a>. Overview: Sections 3–5 organize network covert channels by the traffic property they manipulate and scope the countermeasure discussion.</li>
+      <li><strong>Timing Channel, Challenge.</strong> Serdar Cabuk, Carla E. Brodley and Clay Shields, “IP Covert Timing Channels: Design and Detection,” Proceedings of the 11th ACM Conference on Computer and Communications Security, 2004, pp. 178–187. <a href="https://doi.org/10.1145/1030083.1030108" target="_blank" rel="noopener noreferrer">doi:10.1145/1030083.1030108</a>. Timing Channel: Sections 3–5 define the timing-channel regularity statistic and report its detector results under the paper’s own traffic datasets. Challenge: The paper shows that the regularity of a timing channel can tell it apart from other traffic, and measures how well two such tests work. The rates in this toy game say nothing about real networks.</li>
+      <li><strong>Timing Channel.</strong> Claude E. Shannon, “A Mathematical Theory of Communication,” The Bell System Technical Journal, vol. 27, 1948, pp. 379–423 and 623–656 (official saved article; no DOI pinned in the Master Catalog). <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Timing Channel: Parts I–II define channel capacity and the noisy-channel setting behind the exhibit’s capacity and reliability language.</li>
+      <li><strong>Packet-Order Channel.</strong> Steffen Wendzel, “Protocol-independent Detection of ‘Messaging Ordering’ Network Covert Channels,” Proceedings of the 14th International Conference on Availability, Reliability and Security, 2019, pp. 1–8. <a href="https://doi.org/10.1145/3339252.3341477" target="_blank" rel="noopener noreferrer">doi:10.1145/3339252.3341477</a>. Packet-Order Channel: Sections 3–5 define message-ordering channels and evaluate the paper’s protocol-independent detection approach.</li>
+      <li><strong>Overview.</strong> Nitish Salwan, Sandeep Singh, Suket Arora and Amarpreet Singh, “An Insight to Covert Channels,” arXiv, 2013. <a href="https://doi.org/10.48550/arxiv.1306.2252" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.1306.2252</a>. Overview: The overview sections distinguish storage and timing carriers and supply the terminology used in the opening model.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-stego-suite/">Stego Suite</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-subliminal-channels/">Subliminal Channels</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-anamorphic/">Anamorphic Channel</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-j-uniward/">J-UNIWARD</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/">Timing Side-Channel</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-sphinx-mix/">Sphinx Mix</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
+    <footer class="scripture-footer">
+      <p class="footer-links" id="footer"></p>
+      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+    </footer>
+  </div>
 
   <script type="module" src="/js/app.js"></script>
 </body>

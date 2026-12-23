@@ -10,10 +10,10 @@ const expected = [
 
 test('Further reading is visible on initial load outside main in pinned order', async ({ page }) => {
   await page.goto('/crypto-lab-covert-channel-studio/');
-  const section = page.locator('#lecture-reading');
+  const section = page.locator('#further-reading');
   await expect(section).toBeVisible();
   await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
-  await expect(page.locator('main #lecture-reading')).toHaveCount(0);
+  await expect(page.locator('main #further-reading')).toHaveCount(0);
   const links = section.locator('a');
   await expect(links).toHaveCount(expected.length);
   for (let index = 0; index < expected.length; index += 1) {
@@ -22,4 +22,33 @@ test('Further reading is visible on initial load outside main in pinned order', 
   }
   await page.goto('/crypto-lab-covert-channel-studio/#challenge');
   await expect(section).toBeVisible();
+});
+
+test('both Further reading addresses land on the list, under the header, with the open exhibit kept', async ({ page }) => {
+  const section = page.locator('#further-reading');
+  // The top of the section is on screen and not behind the sticky header.
+  const landed = () => expect.poll(() => page.evaluate(() => {
+    const top = document.getElementById('further-reading').getBoundingClientRect().top;
+    const header = document.querySelector('.app-header').getBoundingClientRect().bottom;
+    return top >= header && top < window.innerHeight;
+  })).toBe(true);
+  for (const address of ['lecture-reading', 'further-reading']) {
+    // A fresh load each time: going from one fragment to another would only fire hashchange.
+    await page.goto('about:blank');
+    await page.goto(`/crypto-lab-covert-channel-studio/#${address}`);
+    await expect(page).toHaveURL(/#further-reading$/);
+    await expect(section).toBeInViewport();
+    await landed();
+  }
+  // On an open page the exhibit the reader was on stays open.
+  await page.locator('#nav .nav-link[data-section="dns"]').click();
+  await expect(page).toHaveURL(/#dns$/);
+  await page.evaluate(() => { window.location.hash = '#lecture-reading'; });
+  await expect(page).toHaveURL(/#further-reading$/);
+  await landed();
+  await expect(page.locator('#main #sec-dns')).toBeVisible();
+  // The strip still leads back to it, and the address says so.
+  await page.locator('#nav .nav-link[data-section="dns"]').click();
+  await expect(page).toHaveURL(/#dns$/);
+  await expect(page.locator('#main #sec-dns')).toBeInViewport();
 });

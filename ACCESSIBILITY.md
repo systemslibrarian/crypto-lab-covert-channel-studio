@@ -21,12 +21,19 @@ that is being carried rather than fixed.
 | `test/disclosure.test.js` | Disclosure widgets' exposed state |
 | `e2e/a11y.spec.js` | The real browser: axe-core WCAG 2.0/2.1 A+AA over all 25 sections, the skip link's focus order, and every form control's accessible name coming from a real labelling mechanism rather than a `placeholder` |
 
-All of those measure **settled** states. The finding below is the one place where a state
-that is neither settled nor designed can be measured at all.
+All of those measure **settled** states. The finding below was the one place where a state
+that is neither settled nor designed could be measured at all.
 
-## Carried finding: SC 1.4.3, one transient frame in the sidebar route-change transition
+## Closed finding: SC 1.4.3, one transient frame in the old sidebar's route-change transition
 
-**Status:** measured, non-conformant for about one display frame, deliberately not changed.
+**Status:** closed on 2026-12-23, when the numbered exhibit strip replaced the sidebar. A strip
+cell has no transition, and the open exhibit is marked by an accent underline and an accent
+number on the cell's ordinary fill, so the frame described below no longer exists. The strip's
+settled pairings are held by `test/contrast.test.js` and `e2e/a11y.spec.js`. The rest of this
+section is kept as the record of the old sidebar; its present tense and line numbers describe the
+stylesheets of 2026-11-16.
+
+**Status then:** measured, non-conformant for about one display frame, deliberately not changed.
 Re-audited 2026-11-16.
 
 ### The pairing
@@ -153,7 +160,7 @@ So the frame is carried, and the browser gate waits it out rather than measuring
 axe-core would otherwise catch or miss this frame depending on how fast the machine is,
 turning the gate into a coin toss.
 
-### What would change this decision
+### What would have changed this decision
 
 Any of these, and the finding should be re-opened rather than re-carried:
 

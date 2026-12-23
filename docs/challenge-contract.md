@@ -40,4 +40,4 @@ Why the game is built this way (each point removes a way to win without any timi
 
 ## Source scope
 
-Cabuk, Brodley and Shields ("IP Covert Timing Channels: Design and Detection", CCS 2004) show in their abstract that the regularity of a timing channel can tell it apart from other traffic, and present two such tests with measures of their efficiency. The rates of this toy game say nothing about real networks. Catalog IDs and verified identifiers are in `js/reading.js` and the README.
+Cabuk, Brodley and Shields ("IP Covert Timing Channels: Design and Detection", CCS 2004) show in their abstract that the regularity of a timing channel can tell it apart from other traffic, and present two such tests with measures of their efficiency. The rates of this toy game say nothing about real networks. Catalog IDs and verified identifiers are in `src/reading.json` and the README.

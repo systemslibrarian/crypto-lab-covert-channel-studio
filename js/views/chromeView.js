@@ -1,6 +1,6 @@
 /**
  * views/chromeView.js — the app chrome: the header's global controls, the
- * sidebar navigation, and the footer.
+ * exhibit strip, and the footer line.
  *
  * These three used to be private functions inside app.js. They are here because
  * app.js calls boot() at import time and reads `location` / `history`, so no
@@ -72,48 +72,36 @@ function seedField(seed, onSeed) {
 }
 
 /**
- * The sidebar's grouped section links, numbered in reading order.
- * `aria-current="page"` is set by app.js as the route changes, not here.
- * @param {{id:string,label:string,group:string,icon?:string}[]} sections
+ * The exhibit strip: every section in reading order, numbered from 01, with the
+ * Challenge last. The number is aria-hidden, so each button is named by its
+ * title alone. `aria-current="page"` is set by app.js as the route changes, not
+ * here.
+ * @param {{id:string,label:string}[]} sections
  * @param {Function} [onSelect] called with a section id
- * @returns {Node[]} one `.nav-group` per group
+ * @returns {Node[]} the strip's one list
  */
-export function navGroups(sections, onSelect) {
-  const groups = [];
-  const byGroup = new Map();
-  for (const s of sections) {
-    if (!byGroup.has(s.group)) { byGroup.set(s.group, []); groups.push(s.group); }
-    byGroup.get(s.group).push(s);
-  }
-  let index = 0;
-  return groups.map((g) => {
-    const groupEl = div({ class: 'nav-group' }, el('p', { class: 'nav-group-title', text: g }));
-    for (const s of byGroup.get(g)) {
-      index += 1;
-      const idx = index;
-      groupEl.appendChild(el('button', {
-        class: 'nav-link', type: 'button', dataset: { section: s.id },
+export function exhibitStrip(sections, onSelect) {
+  return [
+    el('ol', { attrs: { role: 'list' } }, ...sections.map((s, i) => el('li', {},
+      el('button', {
+        class: 'nav-link exhibit-strip-item', type: 'button', dataset: { section: s.id },
         on: { click: () => onSelect && onSelect(s.id) },
       },
-        span({ class: 'nav-index', text: String(idx).padStart(2, '0') }),
-        s.icon ? span({ class: 'nav-icon', 'aria-hidden': 'true', text: s.icon }) : null,
-        span({ text: s.label })));
-    }
-    return groupEl;
-  });
+        span({ class: 'exhibit-strip-num', 'aria-hidden': 'true', text: String(i + 1).padStart(2, '0') }),
+        span({ text: s.label }))))),
+  ];
 }
 
 /**
- * The footer: attribution line plus the standing "nothing is sent" note.
+ * The line above the verse in the footer: attribution plus the standing
+ * "nothing is sent" note.
  * @param {string} version
  * @returns {Node[]}
  */
 export function footerContent(version) {
   return [
-    div({},
-      span({ text: 'Covert Channel Studio · an educational Crypto-Lab exhibit. ' }),
-      span({ class: 'mono', text: `v${version} · MIT licensed.` })),
-    div({ class: 'foot-note' },
-      span({ text: 'Everything here is simulated in your browser — no packets, DNS queries, or images are ever sent over the network.' })),
+    span({ text: 'Covert Channel Studio · an educational Crypto-Lab exhibit. ' }),
+    span({ class: 'mono', text: `v${version} · MIT licensed.` }),
+    span({ text: ' Everything here is simulated in your browser — no packets, DNS queries, or images are ever sent over the network.' }),
   ];
 }

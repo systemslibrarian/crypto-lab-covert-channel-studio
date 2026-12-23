@@ -708,8 +708,8 @@ test('contrast: a control that draws a border draws a visible one (SC 1.4.11)', 
   };
 
   // An inset box-shadow is an edge exactly as a border is, and this stylesheet
-  // uses it as one deliberately: the segmented control's selected state and the
-  // sidebar's current-page item both draw their indicator that way. A control
+  // uses it as one deliberately: the segmented control's selected state draws
+  // its indicator that way. A control
   // whose ring clears 3:1 has a visible boundary whatever its border does.
   const insetRingColor = (decls) => {
     const v = decls['box-shadow'];
