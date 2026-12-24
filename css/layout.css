@@ -161,6 +161,8 @@
 
 /* ---- Main / sections ------------------------------------------------------ */
 .app-main { min-width: 0; }
+/* Focus set while the page opens, not by a key: see hideArrivalRing() in js/app.js. */
+.app-main.is-arrival:focus-visible { outline: none; }
 
 .section[hidden] { display: none; }
 

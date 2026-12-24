@@ -214,6 +214,36 @@ test('the skip link is first in the focus order and lands focus on main', async 
   expect(trouble).toEqual([]);
 });
 
+test('opening the page draws no focus ring around the exhibit; the keyboard still gets one', async ({ page }) => {
+  const main = page.locator('#main');
+
+  // The Overview: a plain page load leaves focus where the browser put it.
+  await page.goto('/crypto-lab-covert-channel-studio/');
+  await expect(page.locator('#main #sec-overview')).toBeVisible();
+  await expect(main).not.toBeFocused();
+  await expect(main).toHaveCSS('outline-style', 'none');
+
+  // The skip link, used from the keyboard, shows where focus went.
+  await page.keyboard.press('Tab');
+  await expect(page.locator('a.skip-link')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(main).toBeFocused();
+  await expect(main).toHaveCSS('outline-style', 'solid');
+
+  // An exhibit's own address: focus is in the exhibit, without the ring...
+  await page.goto('about:blank');
+  await page.goto('/crypto-lab-covert-channel-studio/#dns');
+  await expect(page.locator('#main #sec-dns')).toBeVisible();
+  await expect(main).toBeFocused();
+  await expect(main).toHaveCSS('outline-style', 'none');
+
+  // ...until focus has left it once.
+  await page.locator('a.skip-link').focus();
+  await page.keyboard.press('Enter');
+  await expect(main).toBeFocused();
+  await expect(main).toHaveCSS('outline-style', 'solid');
+});
+
 test('the skip link moves focus into main WITHOUT navigating away from the section', async ({ page }) => {
   const trouble = watchForTrouble(page);
 

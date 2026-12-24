@@ -281,6 +281,22 @@ function onStateChange(state, meta = {}) {
   syncUrl();
 }
 
+/**
+ * Opening an exhibit's own address moves focus to #main, so that Tab goes on from
+ * there, but the reader pressed no key: draw no focus ring around the whole exhibit
+ * (css/layout.css) until focus has left #main once. After that the ring shows
+ * whenever the browser calls the focus visible, as after the skip link. A window
+ * that loses focus also fires `blur`, but leaves #main the active element.
+ */
+function hideArrivalRing() {
+  mainEl.classList.add('is-arrival');
+  mainEl.addEventListener('blur', function onBlur() {
+    if (document.activeElement === mainEl) return;
+    mainEl.classList.remove('is-arrival');
+    mainEl.removeEventListener('blur', onBlur);
+  });
+}
+
 function boot() {
   // Apply any seed/mode from the incoming URL before building the header so the
   // controls reflect the shared state. No subscribers yet, so these don't render.
@@ -296,10 +312,10 @@ function boot() {
   window.addEventListener('hashchange', applyHash);
 
   const start = VALID.has(section) ? section : 'overview';
-  // The Overview opens at the top of the page, with the hero in view; a link to
-  // any other exhibit opens at that exhibit.
-  if (start === getState().section) renderSection(start, { scroll: false });
-  else setSection(start);
+  // The Overview opens at the top of the page, with the hero in view and focus
+  // left alone; a link to any other exhibit opens at that exhibit, with focus there.
+  if (start === getState().section) renderSection(start, { scroll: false, focus: false });
+  else { hideArrivalRing(); setSection(start); }
   if (!landOnReading()) syncUrl();
 }
 
