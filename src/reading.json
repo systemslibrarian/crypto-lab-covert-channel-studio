@@ -1,6 +1,13 @@
 [
   {
     "label": "Overview",
+    "citation": "Butler W. Lampson, “A Note on the Confinement Problem,” Communications of the ACM, vol. 16, no. 10, 1973, pp. 613–615.",
+    "doi": "10.1145/362375.362389",
+    "checkedUtc": "2026-12-24",
+    "note": "Overview: Poses the confinement problem, keeping a running program from passing information to any program other than its caller, and marks out its boundaries with examples; the problem behind this lab’s definition of a covert channel."
+  },
+  {
+    "label": "Overview",
     "citation": "Steffen Wendzel, Sebastian Zander, Bernhard Fechner and Christian Herdin, “Pattern-Based Survey and Categorization of Network Covert Channel Techniques,” ACM Computing Surveys, vol. 47, no. 3, 2015, pp. 1–26.",
     "doi": "10.1145/2684195",
     "catalogId": "ARX-1406.2901v2",
@@ -14,6 +21,14 @@
     "catalogId": "CL11033",
     "checkedUtc": "2026-12-12",
     "note": "Timing Channel: Sections 3–5 define the timing-channel regularity statistic and report its detector results under the paper’s own traffic datasets. Challenge: The paper shows that the regularity of a timing channel can tell it apart from other traffic, and measures how well two such tests work. The rates in this toy game say nothing about real networks."
+  },
+  {
+    "label": "Timing Channel",
+    "citation": "Steven Gianvecchio and Haining Wang, “Detecting Covert Timing Channels: An Entropy-Based Approach,” Proceedings of the 14th ACM Conference on Computer and Communications Security, 2007, pp. 307–316.",
+    "doi": "10.1145/1315245.1315284",
+    "catalogId": "CL11029",
+    "checkedUtc": "2026-12-24",
+    "note": "Timing Channel: Detects covert timing channels by the change they make to the entropy and conditional entropy of a traffic process, the approach behind the Timing Channel detector and the Challenge’s reference detector."
   },
   {
     "label": "Timing Channel",
@@ -33,6 +48,14 @@
     "catalogId": "ARX-2103.00499v1",
     "checkedUtc": "2026-12-12",
     "note": "Packet-Order Channel: Sections 3–5 define message-ordering channels and evaluate the paper’s protocol-independent detection approach."
+  },
+  {
+    "label": "Image Steganography",
+    "citation": "Andreas Westfeld and Andreas Pfitzmann, “Attacks on Steganographic Systems: Breaking the Steganographic Utilities EzStego, Jsteg, Steganos, and S-Tools—and Some Lessons Learned,” Information Hiding (IH 1999), Lecture Notes in Computer Science, vol. 1768, 2000, pp. 61–76.",
+    "doi": "10.1007/10719724_5",
+    "catalogId": "CL18608",
+    "checkedUtc": "2026-12-24",
+    "note": "Image Steganography: Breaks the steganographic tools EzStego, Jsteg, Steganos and S-Tools, and is the source of the chi-square pairs-of-values attack that the Image Steganography exhibit runs against LSB embedding."
   },
   {
     "label": "Overview",

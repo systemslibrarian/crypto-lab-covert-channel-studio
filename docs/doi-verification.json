@@ -1,7 +1,19 @@
 {
-  "checkedUtc": "2026-12-12",
-  "scope": "The DOI entries of src/reading.json. The DOI metadata was checked on 12 December 2026; DataCite was used for the arXiv DOI after Crossref returned 404. These facts were recorded in js/reading.js before the list moved to src/reading.json; nothing was checked again for this file. The full title of 10.1145/1030083.1030108, with “Design and Detection”, was taken from OpenAlex in the Challenge review of 23 December 2026. The Shannon entry has no DOI pinned in the Master Catalog and links its official saved article.",
+  "checkedUtc": "2026-12-24",
+  "scope": "The DOI entries of src/reading.json. The DOI metadata was checked on 12 December 2026; DataCite was used for the arXiv DOI after Crossref returned 404. These facts were recorded in js/reading.js before the list moved to src/reading.json; nothing was checked again for this file. The full title of 10.1145/1030083.1030108, with “Design and Detection”, was taken from OpenAlex in the Challenge review of 23 December 2026. The Shannon entry has no DOI pinned in the Master Catalog and links its official saved article. The three records checked on 24 December 2026 were verified against OpenAlex, the source each record’s metadataSource names.",
   "records": [
+    {
+      "doi": "10.1145/362375.362389",
+      "title": "A note on the confinement problem",
+      "authors": [
+        "Butler W. Lampson"
+      ],
+      "year": 1973,
+      "venue": "Communications of the ACM, vol. 16, no. 10, pp. 613–615",
+      "citation": "Butler W. Lampson, “A Note on the Confinement Problem,” Communications of the ACM, vol. 16, no. 10, 1973, pp. 613–615.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/362375.362389"
+    },
     {
       "doi": "10.1145/2684195",
       "title": "Pattern-Based Survey and Categorization of Network Covert Channel Techniques",
@@ -34,6 +46,20 @@
       "checkedUtc": "2026-12-12"
     },
     {
+      "doi": "10.1145/1315245.1315284",
+      "title": "Detecting covert timing channels: an entropy-based approach",
+      "authors": [
+        "Steven Gianvecchio",
+        "Haining Wang"
+      ],
+      "year": 2007,
+      "venue": "Proceedings of the 14th ACM conference on Computer and communications security, pp. 307–316",
+      "catalogId": "CL11029",
+      "citation": "Steven Gianvecchio and Haining Wang, “Detecting Covert Timing Channels: An Entropy-Based Approach,” Proceedings of the 14th ACM Conference on Computer and Communications Security, 2007, pp. 307–316.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1315245.1315284"
+    },
+    {
       "doi": "10.1145/3339252.3341477",
       "title": "Protocol-independent Detection of ‘Messaging Ordering’ Network Covert Channels",
       "authors": [
@@ -45,6 +71,20 @@
       "citation": "Steffen Wendzel, “Protocol-independent Detection of ‘Messaging Ordering’ Network Covert Channels,” Proceedings of the 14th International Conference on Availability, Reliability and Security, 2019, pp. 1–8.",
       "metadataSource": "Crossref",
       "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.1007/10719724_5",
+      "title": "Attacks on Steganographic Systems",
+      "authors": [
+        "Andreas Westfeld",
+        "Andreas Pfitzmann"
+      ],
+      "year": 2000,
+      "venue": "Lecture Notes in Computer Science (Information Hiding), pp. 61–76",
+      "catalogId": "CL18608",
+      "citation": "Andreas Westfeld and Andreas Pfitzmann, “Attacks on Steganographic Systems: Breaking the Steganographic Utilities EzStego, Jsteg, Steganos, and S-Tools—and Some Lessons Learned,” Information Hiding (IH 1999), Lecture Notes in Computer Science, vol. 1768, 2000, pp. 61–76.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/10719724_5"
     },
     {
       "doi": "10.48550/arxiv.1306.2252",

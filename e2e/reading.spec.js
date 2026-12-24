@@ -1,10 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 const expected = [
+  ['doi:10.1145/362375.362389', 'https://doi.org/10.1145/362375.362389'],
   ['doi:10.1145/2684195', 'https://doi.org/10.1145/2684195'],
   ['doi:10.1145/1030083.1030108', 'https://doi.org/10.1145/1030083.1030108'],
+  ['doi:10.1145/1315245.1315284', 'https://doi.org/10.1145/1315245.1315284'],
   ['Official source (no DOI)', 'https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf'],
   ['doi:10.1145/3339252.3341477', 'https://doi.org/10.1145/3339252.3341477'],
+  ['doi:10.1007/10719724_5', 'https://doi.org/10.1007/10719724_5'],
   ['doi:10.48550/arxiv.1306.2252', 'https://doi.org/10.48550/arxiv.1306.2252'],
 ];
 

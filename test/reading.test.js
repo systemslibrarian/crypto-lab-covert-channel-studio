@@ -10,9 +10,12 @@ const cardSource = read('js/reading.js');
 const index = read('index.html');
 const readme = read('README.md');
 const expectedDois = [
+  '10.1145/362375.362389',
   '10.1145/2684195',
   '10.1145/1030083.1030108',
+  '10.1145/1315245.1315284',
   '10.1145/3339252.3341477',
+  '10.1007/10719724_5',
   '10.48550/arxiv.1306.2252',
 ];
 const SHANNON = 'https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf';
@@ -34,8 +37,10 @@ test('Further reading pins the reviewed DOI set and the official Shannon source'
 
 test('every entry keeps its catalog id, check date and verification record', () => {
   assert.deepEqual(list.map((entry) => entry.catalogId),
-    ['ARX-1406.2901v2', 'CL11033', 'CL18624', 'ARX-2103.00499v1', 'ARX-1306.2252v1']);
-  for (const entry of list) assert.equal(entry.checkedUtc, '2026-12-12', entry.citation);
+    // Lampson 1973 is not in the Master Catalog, so its entry has no catalog id.
+    [undefined, 'ARX-1406.2901v2', 'CL11033', 'CL11029', 'CL18624', 'ARX-2103.00499v1', 'CL18608', 'ARX-1306.2252v1']);
+  assert.deepEqual(list.map((entry) => entry.checkedUtc),
+    ['2026-12-24', '2026-12-12', '2026-12-12', '2026-12-24', '2026-12-12', '2026-12-12', '2026-12-24', '2026-12-12']);
   assert.deepEqual(verification.records.map((record) => record.doi), expectedDois);
   for (const record of verification.records) {
     assert.equal(record.citation, list.find((entry) => entry.doi === record.doi).citation);
@@ -46,8 +51,8 @@ test('Further reading is mounted outside main and every named exhibit exists', (
   const mainEnd = index.indexOf('</main>');
   const readingAt = index.indexOf('id="further-reading"');
   assert.ok(mainEnd > 0 && readingAt > mainEnd, 'Further reading follows and is outside main');
-  for (const id of ['sec-overview', 'sec-timing', 'sec-ordering', 'challenge']) {
-    const sources = `${index}\n${read('js/views/overviewView.js')}\n${read('js/views/timingView.js')}\n${read('js/views/orderingView.js')}\n${read('js/views/studentChallengeView.js')}`;
+  for (const id of ['sec-overview', 'sec-timing', 'sec-ordering', 'sec-stego', 'challenge']) {
+    const sources = `${index}\n${read('js/views/overviewView.js')}\n${read('js/views/timingView.js')}\n${read('js/views/orderingView.js')}\n${read('js/views/stegoView.js')}\n${read('js/views/studentChallengeView.js')}`;
     assert.match(sources, new RegExp(`id: ['"]${id}['"]|id="${id}"`), id);
   }
   // Notes name exhibits by the titles the strip shows, never by an id.
