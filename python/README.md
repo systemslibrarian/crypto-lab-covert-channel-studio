@@ -31,7 +31,7 @@ def adversary(oracle) -> int:
 
 - `oracle.sample(None)` may be called once per game. It returns a dict with `trace` (a list of 88 numbers), `unit` (`"milliseconds"`) and `length` (`88`).
 - Return `1` for covert or `0` for clean. `True` and `False` count as `1` and `0`, as on the page.
-- The game ends with an error, and the run stops with no success rate, if your program calls `sample` a second time or with anything other than `None`, returns anything else, raises an error or calls `exit()`. This also happens when your program catches the error. On the page, a game that takes more than 4 seconds is stopped too.
+- The game ends with an error, and the run stops with no success rate, if your program calls `sample` a second time or with anything other than `None`, returns anything else, raises an error or calls `exit()`. This also happens when your program catches the error. As on the page, a program that uses more than 4 seconds in one game is stopped too.
 
 You win a game when your answer is the hidden class. A program that always returns the same answer wins half of the games.
 
@@ -47,8 +47,9 @@ You win a game when your answer is the hidden class. A program that always retur
 - `starters/adversary.py` is the starter. `solutions/timing_detector.py` is the worked solution.
 - `labkit/detector.py` is a Python copy of the lab's timing detector.
 - `labkit/game.py` makes the games, with the lab's own generator (mulberry32 with a fresh seed for every gap). It also rebuilds the Validation Lab's fixed 32-trace corpus, which the game does not use.
+- `labkit/separate_process.py` runs your program in its own Python process.
 - `labkit/helpers.py` has the same helpers as the page (`hex`, `xor`, `blocks`, `concat`, `equal`, `complement`, `fill`).
 - `fixtures/vectors.json` holds values that the page's tests and this kit's tests both reproduce.
-- `tests/test_kit.py` checks the kit: `python3 -m unittest discover -s tests`.
+- `tests/` checks the kit: `python3 -m unittest discover -s tests`.
 
-The kit runs on your computer, so your program could read the game's memory there. That proves nothing: the page keeps the hidden class out of reach of your program.
+As on the page, your program runs in its own Python process. The hidden class stays in the other process.
