@@ -165,4 +165,17 @@ test.describe.serial('Python timing Challenge', () => {
     await expect(page.locator('#student-code')).toBeVisible();
     await run(page, 10);
   });
+
+  test('coming back with the Challenge open gives a panel that runs, with the student\'s program in it', async ({ page }) => {
+    await enter(page);
+    const source = 'def adversary(oracle) -> int:\n    oracle.sample(None)\n    return 1  # my own program\n';
+    await page.locator('#student-code').fill(source);
+    await page.evaluate(() => {
+      window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+      window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    });
+    await expect(page.locator('#student-code')).toHaveCount(1);
+    await expect(page.locator('#student-code')).toHaveValue(source);
+    await run(page, 10);
+  });
 });

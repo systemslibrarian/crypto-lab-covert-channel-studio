@@ -310,6 +310,11 @@ function boot() {
   wireSkipLink();
   subscribe(onStateChange);
   window.addEventListener('hashchange', applyHash);
+  // Back can bring this very page to life again. The Challenge panel shut itself
+  // down when the page was left, so draw an open Challenge again with a new one.
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted && current.id === 'challenge') renderSection('challenge', { scroll: false, focus: false });
+  });
 
   const start = VALID.has(section) ? section : 'overview';
   // The Overview opens at the top of the page, with the hero in view and focus

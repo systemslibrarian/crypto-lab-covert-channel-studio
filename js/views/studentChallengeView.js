@@ -9,13 +9,25 @@ let mounted = null;
 
 // The panel shuts itself down when the browser leaves the page. If Back brings
 // the same page to life again, the kept panel would never run another program,
-// so forget it: opening the section then mounts a working one.
-window.addEventListener('pagehide', () => { mounted = null; });
+// so forget it, but keep the student's program: the next draw (js/app.js draws an
+// open Challenge again at once) mounts a working panel and puts the program back.
+let draft = null;
+window.addEventListener('pagehide', () => {
+  if (!mounted) return;
+  draft = mounted.node.querySelector('#student-code')?.value ?? null;
+  mounted = null;
+});
 
 export function renderStudentChallengeView() {
   if (!mounted) {
     const node = el('section', { class: 'section student-workspace-host', id: 'challenge' });
     mounted = { node, workspace: mountTimingChallenge(node) };
+    const code = node.querySelector('#student-code');
+    if (code && draft !== null && draft !== code.value) {
+      code.value = draft;
+      code.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    draft = null;
   }
   return { node: mounted.node, refresh: null };
 }

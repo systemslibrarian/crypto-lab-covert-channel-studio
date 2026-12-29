@@ -15,6 +15,8 @@ All notable changes to Covert Channel Studio. The format is loosely based on
 ### Fixed
 - Opening a shared-program link while the page is open no longer throws away the program in the
   editor: the panel offers the shared one and waits.
+- Coming back with the browser's Back button while the Challenge is open now gives a panel that runs,
+  with the student's program still in it.
 
 ## [Unreleased] — 2026-12-23 — The shared Crypto Lab page layout
 
