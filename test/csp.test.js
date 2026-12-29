@@ -3,13 +3,15 @@
  *
  * The shared Python runner boots an opaque-origin srcdoc frame. A parent CSP is
  * inherited by that frame and can only make its own policy stricter, so the
- * outer page must permit the inline bootstrap, blob worker, eval used by
- * Pyodide, and WebAssembly compilation. The frame then applies its own tighter
- * policy with connect-src 'none'. This gate pins that narrow compatibility
- * boundary and still forbids remote script/runtime origins.
+ * outer page must permit the frame's bootstrap script, its blob worker and
+ * WebAssembly compilation. The frame then applies its own tighter policy with
+ * connect-src 'none'. The bootstrap is the same on every load, so the page names
+ * it by hash, as it does its own theme pin: neither 'unsafe-inline' nor
+ * 'unsafe-eval' is needed, and this gate forbids both, with every remote origin.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -21,12 +23,26 @@ function cspContent() {
   return m[1];
 }
 
-test('the outer policy permits the shared opaque Python sandbox bootstrap', () => {
+const sha256 = (text) => `'sha256-${createHash('sha256').update(text, 'utf8').digest('base64')}'`;
+
+/** The hash of the runner's bootstrap, read from the shared component that this lab has pinned. */
+function sandboxHash() {
+  const source = readFileSync(new URL('../node_modules/crypto-lab-hidden-bit/src/student/python/sandbox.ts', import.meta.url), 'utf8');
+  const m = source.match(/PYTHON_SANDBOX_SCRIPT_HASH = '(sha256-[^']+)'/);
+  assert.ok(m, 'the shared component must publish the hash of its bootstrap script');
+  return `'${m[1]}'`;
+}
+
+/** script-src in full: this site, the theme pin, the runner's bootstrap, WebAssembly and blob workers. */
+const scriptSrc = (themePin) => `script-src 'self' ${sha256(themePin)} ${sandboxHash()} 'wasm-unsafe-eval' blob:;`;
+
+test('the outer policy names its two inline scripts by hash and permits nothing unsafe', () => {
   const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>(.*?)<\/script>/gs)].map((m) => m[1]);
   const csp = cspContent();
   assert.equal(scripts.length, 1, 'only the non-secret dark-theme pin may be inline in index.html');
-  assert.match(csp, /script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:/,
-    'the inherited outer policy must permit exactly the shared sandbox bootstrap capabilities');
+  assert.ok(csp.includes(scriptSrc(scripts[0])),
+    'script-src must name the theme pin and the shared sandbox bootstrap by their current hashes, and nothing more');
+  assert.doesNotMatch(csp, /'unsafe-inline'|'unsafe-eval'/, 'no directive may allow arbitrary inline script, inline style or eval');
   assert.doesNotMatch(csp, /script-src[^;]*https?:/, 'scripts and the Python runtime must never come from a remote origin');
 });
 
@@ -87,6 +103,7 @@ test('served page carries the declared CSP boundary (opt-in via CSP_CHECK_URL)',
   const csp = served.match(/http-equiv="Content-Security-Policy"\s*content="([^"]*)"/s);
   assert.ok(csp, 'the served page carries no <meta> CSP');
   assert.equal(scripts.length, 1, 'served page must contain only the theme-pin inline script');
-  assert.match(csp[1], /script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:/);
+  assert.ok(csp[1].includes(scriptSrc(scripts[0])), 'the served policy must name the served theme pin and the sandbox bootstrap');
+  assert.doesNotMatch(csp[1], /'unsafe-inline'|'unsafe-eval'/);
   assert.match(served, /<html[^>]*\bdata-theme="dark"/, 'the served page must carry the theme pin');
 });

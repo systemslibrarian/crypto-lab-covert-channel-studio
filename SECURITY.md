@@ -47,7 +47,9 @@ Its attack surface is deliberately minimal:
 - **Content-Security-Policy** delivered via a `<meta http-equiv>` tag restricts
   downloads to the site's own origin and workers to same-origin or blob URLs. The shared
   Python runner uses an opaque-origin `srcdoc` frame, so the inherited outer policy permits
-  its inline bootstrap, blob worker, Pyodide eval and WebAssembly compilation. Inside that
+  its bootstrap script, blob worker and WebAssembly compilation. Only two inline scripts may
+  run, the theme pin and that bootstrap, each named by its SHA-256 hash; the policy allows
+  neither `'unsafe-inline'` nor `'unsafe-eval'`. Inside that
   frame, a second stricter CSP sets `connect-src 'none'`; the page fetches the exact pinned,
   self-hosted runtime bytes and passes them into the sandbox. `test/csp.test.js` pins this
   boundary, forbids remote script/runtime origins and fails on inline `on*=` handlers.
@@ -65,7 +67,7 @@ Its attack surface is deliberately minimal:
   quiz answers, etc.) is rendered via `textContent` and programmatic DOM construction —
   never via unsafe `innerHTML`.
 - **Pinned runtime dependencies.** The shared Challenge component is pinned to an immutable
-  Git commit and identifies release `2026.12.10.1`; Pyodide is pinned at `314.0.8` and its
+  Git commit and identifies release `2026.12.28.1`; Pyodide is pinned at `314.0.8` and its
   assets are included in the Vite build rather than loaded from a CDN.
 
 ## Responsible use

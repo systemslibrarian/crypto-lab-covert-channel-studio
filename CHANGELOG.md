@@ -3,6 +3,19 @@
 All notable changes to Covert Channel Studio. The format is loosely based on
 [Keep a Changelog](https://keepachangelog.com/), and the project uses semantic-ish versioning.
 
+## [Unreleased] — 2026-12-29 — A stricter script policy
+
+### Changed
+- `script-src` no longer allows `'unsafe-inline'` or `'unsafe-eval'`. It names the page's two
+  inline scripts, the theme pin and the Python runner's bootstrap, by their SHA-256 hashes, and
+  `test/csp.test.js` recomputes both.
+- The shared Challenge component is now release `2026.12.28.1`, whose bootstrap script is the same
+  on every load, so a hash can name it.
+
+### Fixed
+- Opening a shared-program link while the page is open no longer throws away the program in the
+  editor: the panel offers the shared one and waits.
+
 ## [Unreleased] — 2026-12-23 — The shared Crypto Lab page layout
 
 ### Changed

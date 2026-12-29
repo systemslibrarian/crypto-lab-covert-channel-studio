@@ -39,7 +39,7 @@ test.describe.serial('Python timing Challenge', () => {
     await expect(page.locator('#challenge h2')).toHaveText('Challenge');
     await expect(page.locator('.challenge-kind')).toHaveText('Distinguish');
     await expect(page.locator('.challenge-level')).toHaveText('Advanced');
-    await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
+    await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.28.1');
     await expect(page.locator('#challenge')).toHaveAttribute('data-pyodide-version', '314.0.8');
     await expect(page.locator('#student-code')).toHaveValue(/^def adversary\(oracle\) -> int:/);
     expect(await page.locator('[data-challenge-part]').evaluateAll((nodes) => nodes.map((node) => node.dataset.challengePart))).toEqual([
@@ -135,6 +135,24 @@ test.describe.serial('Python timing Challenge', () => {
     await page.locator('#nav .nav-link[data-section="challenge"]').click();
     await expect(page.locator('#student-code')).toHaveValue(source);
     await expect(page.locator('#student-completed')).toHaveText('10');
+  });
+
+  test('a shared link opened over the student\'s own program offers itself and replaces nothing', async ({ page }) => {
+    await enter(page);
+    await loadWorked(page);
+    const worked = await page.locator('#student-code').inputValue();
+    await page.locator('#student-share').click();
+    const link = await page.locator('#student-share-link').inputValue();
+    const source = 'def adversary(oracle) -> int:\n    oracle.sample(None)\n    return 1  # my own program\n';
+    await page.locator('#student-code').fill(source);
+    // From another section too: the link opens the Challenge, and the panel it finds is the student's.
+    await page.locator('#nav .nav-link[data-section="timing"]').click();
+    await expect(page.locator('#main #sec-timing')).toBeVisible();
+    await page.evaluate((hash) => { window.location.hash = hash; }, new URL(link).hash);
+    await expect(page.locator('#student-share-status')).toContainText('Your own program is still in the editor');
+    await expect(page.locator('#student-code')).toHaveValue(source);
+    await page.locator('#student-share-load').click();
+    await expect(page.locator('#student-code')).toHaveValue(worked);
   });
 
   test('after the browser left the page and came back, opening the section gives a panel that runs', async ({ page }) => {
