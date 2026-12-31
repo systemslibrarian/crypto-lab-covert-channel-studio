@@ -126,6 +126,12 @@ The invariant `theoretical ≥ raw ≥ goodput` holds by construction; ordering 
 `theoretical ≫ raw` (the toy encoder trades capacity for simplicity), and normalisation/heavy jitter
 is where `goodput ≪ raw`.
 
+For the noisy optical and cache carriers the page adds a fourth, conditional row, **Modelled BSC
+capacity** — `raw × (1 − H₂(p))` at the modelled error rate `p`, the most a binary symmetric channel
+with that noise could carry with ideal error correction. It sits outside the invariant: it is below
+raw whenever `p > 0`, and it is not ordered against goodput, because goodput (`raw × (1 − BER)`) counts
+bits that happened to arrive right and is not an error-free Shannon-capacity measurement.
+
 ## 8. The Validation Lab benchmark
 
 `js/analysis/validation.js` builds, for each detector, hundreds of **deterministic** clean and covert

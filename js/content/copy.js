@@ -130,7 +130,7 @@ export const COPY = {
       'encode a bit in the **order** of two interchangeable events',
       'explain why network reordering makes the channel collapse',
     ],
-    lede: 'A channel with no special value and no timing signature at all: the bit lives purely in the **order** of two otherwise interchangeable events.',
+    lede: 'No special payload value and no inter-arrival-gap pattern: the bit lives purely in the relative **order** of two otherwise interchangeable events. That relative order is why the taxonomy classifies this as a timing channel.',
     blocks: [
       { code: 'A then B  →  0\nB then A  →  1' },
       'It is elegant — and brittle. The moment the network is allowed to reorder packets, which real networks do, the bits scramble. Raise the reordering probability and watch reliability collapse.',

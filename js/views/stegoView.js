@@ -20,7 +20,9 @@ import { analyzeStego } from '../detectors/stegoDetector.js';
 import { round } from '../utils/statistics.js';
 import { setStego, VIEW_MODES } from '../state.js';
 
-const SAMPLE_SRC = 'assets/sample-cover-image.png';
+// Resolved through Vite so the production build emits (and hashes) the image; a
+// bare relative string is not emitted and 404s on the deployed page.
+const SAMPLE_SRC = new URL('../../assets/sample-cover-image.png', import.meta.url).href;
 const MAX_DIM = 160;
 let sampleRaster = null;
 let samplePromise = null;

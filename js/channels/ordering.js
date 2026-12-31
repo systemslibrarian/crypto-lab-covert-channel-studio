@@ -1,8 +1,10 @@
 /**
  * channels/ordering.js — SIMULATED covert PACKET-ORDERING channel.
  *
- * A channel that carries no value and no timing signature at all: the bit lives
- * purely in the ORDER of two otherwise interchangeable events.
+ * A channel that carries no special value and no inter-arrival-gap pattern: the
+ * bit lives purely in the relative ORDER of two otherwise interchangeable events.
+ * That relative order is itself timing, so the taxonomy files it as a timing
+ * channel (P10 PDU Order).
  *
  *   A then B  ->  bit 0
  *   B then A  ->  bit 1

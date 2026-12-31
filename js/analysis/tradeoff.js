@@ -100,15 +100,17 @@ export function computeTradeoff(channel, message, params = {}) {
       break;
     }
     case 'physical': {
-      // One OOK symbol carries one bit; the blink period sets the raw rate.
-      // The BSC capacity from the modelled noise is the theoretical ceiling.
+      // One OOK symbol carries one bit; the blink period sets the raw rate, which
+      // is also the structural maximum. The BSC capacity of the modelled noise
+      // is reported separately: a conditional model figure, not a ceiling here.
       const symbolMs = params.symbolMs ?? 20;
       const bitsPerSecond = 1000 / symbolMs;
       const ceiling = run.raw.capacityBitsPerSymbol;
       capacity = {
         bitsPerEvent: 1,
         bitsPerSecond,
-        theoreticalBps: bitsPerSecond * ceiling,
+        theoreticalBps: bitsPerSecond,
+        bscCapacityBps: bitsPerSecond * ceiling,
         eventLabel: 'blink',
       };
       reliability = { ber: run.bitErrorRate ?? 0 };
@@ -124,7 +126,8 @@ export function computeTradeoff(channel, message, params = {}) {
       capacity = {
         bitsPerEvent: 1,
         bitsPerSecond,
-        theoreticalBps: bitsPerSecond * ceiling,
+        theoreticalBps: bitsPerSecond,
+        bscCapacityBps: bitsPerSecond * ceiling,
         eventLabel: 'probe',
       };
       reliability = { ber: run.bitErrorRate ?? 0 };
@@ -139,6 +142,9 @@ export function computeTradeoff(channel, message, params = {}) {
   //   theoretical  — the structural maximum for this carrier
   //   raw          — what THIS encoder actually emits
   //   goodput      — bits/second recovered correctly, after errors/normalisation
+  // Optical and cache also carry bscCapacityBps, the Shannon capacity of a binary
+  // symmetric channel at the modelled error rate. It is conditional on that model
+  // and is not ordered against goodput, which is (1 - BER) x raw, not error-free.
   // For most channels theoretical == raw; ordering's toy encoder sits below its
   // permutation ceiling. goodput <= raw always, and collapses when a middlebox
   // or heavy jitter drives the bit-error rate up.

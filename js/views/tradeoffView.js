@@ -121,7 +121,7 @@ function buildNotebook(channel, message, t) {
   try { L.push(`- Captured: ${new Date().toISOString()}`); } catch { /* no clock */ }
   L.push('', '## Result');
   L.push(`- Decoded: ${JSON.stringify(run.decodedText)}${run.bitErrors != null ? ` (${run.bitErrors} bit errors)` : ''}`);
-  L.push(`- Capacity (${round(t.capacity.bitsPerEvent, 2)}/${t.capacity.eventLabel}) — theoretical ${round(t.capacity.theoreticalBps, 1)} b/s · raw ${round(t.capacity.rawBps, 1)} b/s · effective goodput ${round(t.capacity.goodputBps, 1)} b/s`);
+  L.push(`- Capacity (${round(t.capacity.bitsPerEvent, 2)}/${t.capacity.eventLabel}) — theoretical ${round(t.capacity.theoreticalBps, 1)} b/s · raw ${round(t.capacity.rawBps, 1)} b/s · effective goodput ${round(t.capacity.goodputBps, 1)} b/s${t.capacity.bscCapacityBps !== undefined ? ` · modelled BSC capacity ${round(t.capacity.bscCapacityBps, 1)} b/s` : ''}`);
   if (t.capacity.ceilingBits !== undefined) L.push(`- Ordering capacity ceiling: ${t.capacity.ceilingBits} bits (⌊log2 n!⌋)`);
   L.push(`- Reliability: bit-error rate ${round((t.reliability.ber || 0) * 100, 0)}%`);
   L.push(`- Observability: ${t.observability.score}/100 (${t.observability.level})`);
@@ -137,13 +137,17 @@ function safeHref() {
   try { return location.href; } catch { return ''; }
 }
 
-/** Theoretical vs raw throughput vs effective goodput — three explicit numbers. */
+/** Theoretical vs raw throughput vs effective goodput — three explicit numbers,
+ *  plus the modelled BSC capacity for the noisy optical and cache carriers. */
 function capacityBreakdown(cap) {
   const rows = [
     ['Theoretical', cap.theoreticalBps, 'structural maximum for this carrier'],
     ['Raw throughput', cap.rawBps, 'what this encoder emits'],
-    ['Effective goodput', cap.goodputBps, 'recovered correctly, after errors/normalisation'],
+    ['Effective goodput', cap.goodputBps, 'raw × (1 − bit-error rate): bits that arrived right, not an error-free rate'],
   ];
+  if (cap.bscCapacityBps !== undefined) {
+    rows.push(['Modelled BSC capacity', cap.bscCapacityBps, 'raw × (1 − H₂(p)) at the modelled error rate p: what ideal error correction could deliver if the model holds']);
+  }
   return div({ class: 'cap-breakdown' },
     ...rows.map(([label, v, note]) => div({ class: 'cap-row' },
       span({ class: 'cap-label', text: label }),

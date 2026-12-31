@@ -265,10 +265,10 @@ the channel.
 
 ### Worksheet tasks
 
-**Task — How is a bit encoded with no special value and no timing signature?**
+**Task — How is a bit encoded with no special value and no inter-arrival-gap pattern?**
 *Model answer:* Purely in **order**: "A then B" = 0, "B then A" = 1. The two events are otherwise identical, so
 there is nothing in any single event to inspect — the information is in the sequence.
-*Talking point (sets up the Carrier Atlas):* "no timing signature" is how this lab describes the channel to a
+*Talking point (sets up the Carrier Atlas):* "no inter-arrival-gap pattern" is how this lab describes the channel to a
 student building it, and it is true in the sense that matters here — the *gaps* carry nothing, so a jitter-based
 detector has nothing to work with. The published catalog still classifies the channel as **timing** (P10 PDU
 Order), because the thing that varies is *when* each PDU appears relative to the others. Flag the tension rather
